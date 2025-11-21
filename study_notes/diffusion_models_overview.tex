@@ -1,0 +1,126 @@
+\documentclass[12pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{hyperref}
+\usepackage{setspace}
+\usepackage{amsmath,amssymb}
+
+
+\doublespacing
+
+\title{Diffusion Models Overview}
+\author{Christopher Betancur}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\tableofcontents
+\newpage
+
+\section{Introduction}
+Diffusion models learn how to undo noise that we added to images. We take an image, add a known amount of random noise to it,
+and train a model to tell us "what noise was added" at that noise level. As the model gets good at these small denoising
+steps, it will be able to denoise an image that is pure static/noise by applying those learned step over and overuntil the noise
+is turned into a realistic image.
+
+For example, given a grainy, snowy picture, the model will clean and remove a tiny amount of noise without smearing the real
+detail. If you repeat this clean up hundreds of times, you can turn pure noise into a realistic image. 
+
+\section{Denoising Diffusion Probabilistic Model}
+
+DDPM (Denoising Diffusion Probabilistic Model)~\cite{ho2020ddpm} is the 2020 paper that made diffusion popular and practical.
+It learns to predict and remove noise added in small steps.
+
+\subsection{Forward Diffusion}
+
+Forward diffusion is a simple, fixed procedure that takes a clean image sample $x_0$ and at each step $t$, keeps
+most of it and adds a tiny bit of Gaussian noise. After many steps, the sample image looks like pure noise. At step $t$ you produce $x_t$ from $x_{t-1}$ using:
+\[
+x_t = \sqrt{1-\beta_t}x_{t-1}+\sqrt{\beta_t}z,\quad \text{where } z \sim \mathcal{N}(0, I).
+\]
+
+The first term is where we slowly fades the original image and the second term is where we introduce more and more noise.
+The sample is $z\sim N(0,I)$ the noise sampled from the Gaussian distribution. The noise sampled is a vector with one entry per pixel $z_i$ for all pixels $x_{t-1}[i][j]$ 
+(Here I am assuming that the image is 2D but $x_t$ can be any dimensions $x_{t-1} \in \mathbb{R}^{W \times H}$). 
+
+Let $\alpha_t=1-\beta_t$ and $\bar{\alpha}_t=\prod_{s=1}^{t}\alpha_s$ which can be used to define the closed form of the forward process.
+\[
+x_t = \sqrt{\bar{\alpha}_t}x_{0}+\sqrt{1-\bar{\alpha}_t}\varepsilon,\quad \text{where } \varepsilon \sim \mathcal{N}(0, I).
+\]
+\noindent where:
+\begin{enumerate}
+    \item $\sqrt{\bar{\alpha}_t}$ is the fraction that determines how much of the original $x_0$ we keep which will shrink as $t$ gets larger.
+    \item $\sqrt{1-\bar{\alpha}_t}$ is the fraction of accumulated noise that the original image $x_0$ will have which grows as $t$ gets larger.
+    \item As $t$ increases, $x_t$  transitions smoothly from mostly data to mostly white noise.
+\end{enumerate}
+
+\subsection{Reverse(Denoising) Diffusion}
+
+The foward diffusion adds a tiny bit of white noise at each step. In the reversing process, the model learns how much white noise can be brushed away for each noise level $t$.
+To generate an image, we start at pure noise represented by image $x_T$ where $T$ is the last noise level and do hundreds of tiny, carefuly clean ups:
+\[
+x_T \implies x_{T-1} \implies \dots \implies x_0
+\]
+
+The question is, can we predict $x_{t-1}$ given the $x_t$ for any noise level $t$. Consider the following posteriors:
+\begin{enumerate}
+    \item The learned posterior which the model helped compute: $p_\theta(x_{t-1}|x_t)$
+    \item The Gaussian posterior $q(x_{t-1}|x_t,x_0)$ which is the distribution of all possible $x_{t-1}$ as the previous image given that we have $x_0$ as the original image and the current noisy image $x_t$.
+\end{enumerate}
+
+Our goal is to learn and approximate the learned posterior as much as possible to the true foward posterior.
+
+The way that we predict the previous image is by training the model to predict the noise $\varepsilon$ that was used to get from image $x_{t-1}$ to $x_t$. Once it predicts the noise, lets call it $\hat{\varepsilon}$, we can then compute the previous image. We train this model such that the loss is defined as:
+\[
+\mathbb{E}_{x_0, t, \varepsilon}
+  \bigl[
+    \| \varepsilon - \hat{\varepsilon} \|^2
+  \bigr],
+\quad \hat{\varepsilon} = \varepsilon_\theta(x_t, t)
+\]
+where in theory, we want the loss to be as close to $0$ as possible. However, it might not ever reach $0$ so we strive to only make the loss as small as possible.
+
+Consider the training data set $\mathcal{X}$, let us select an image $x_0\in\mathcal{X}$. At timestep $t$, let us apply foward diffusion to get $x_t$ by using the using the closed form defined previously:
+\[
+x_t = \sqrt{\bar{\alpha}_t}x_{0}+\sqrt{1-\bar{\alpha}_t}\varepsilon,\quad \text{where } \varepsilon \sim \mathcal{N}(0, I).
+\]
+Now let us predict the noise using a neural network $\hat{\varepsilon} = \varepsilon_\theta(x_t, t)$ ($\theta$ represents the weights used in the neural network). Using the expectation fomrula we defined previously we then compute the loss:
+\[
+\mathbb{E}_{x_0, t, \varepsilon}
+  \bigl[
+    \| \varepsilon - \hat{\varepsilon} \|^2
+  \bigr],
+\quad \hat{\varepsilon} = \varepsilon_\theta(x_t, t)
+\]
+Then we finally train and optimize the network based on the loss.
+
+
+\section{Denoising Diffusion Implicit Model}
+Text.
+
+\section{Experiments}
+Text.
+
+\section{Conclusion}
+Text.
+
+\begin{thebibliography}{9}
+
+\bibitem{ho2020ddpm}
+Jonathan Ho, Ajay Jain, and Pieter Abbeel.
+\newblock Denoising diffusion probabilistic models.
+\newblock \emph{arXiv:2006.11239}, 2020.
+
+\bibitem{song2020ddim}
+Jiaming Song, Chenlin Meng, and Stefano Ermon.
+\newblock Denoising diffusion implicit models.
+\newblock \emph{arXiv:2010.02502}, 2020.
+
+\end{thebibliography}
+
+
+\end{document}
