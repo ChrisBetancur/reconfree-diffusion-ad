@@ -100,7 +100,68 @@ Then we finally train and optimize the network based on the loss.
 
 
 \section{Denoising Diffusion Implicit Model}
-Text.
+DDIM is a way to use a trained diffusion model that removes the randomness from the reverse process and lets you take fewer, more direct steps from pure noise to a clean image.
+
+In a DDIM model, the way you train it is the same as the DDPM model because DDIM does not change the foward noising process or the objective. It still assumes that the same
+$q(x_t | x_0)$ and trains the same noise-prediction network with the same MSE noise loss as DDPM. The only thing DDIM changes is how you run the reverse process at sampling time (deterministic/fewer steps)
+so you can reuse the exact same trained model.
+
+\subsection{Reverse (Denoising) Diffusion}
+The goals is to go from a noisier sample $x_t$ to a less noisy sample $x_s$ in one formula, using only the model. From $x_t$ and the model we can estimate
+what the sample should look like:
+\[
+\hat{x}_0=\frac{1}{\sqrt{\bar{\alpha}_t}}(x_t-\sqrt{1-\bar{\alpha}_t}\varepsilon_\theta(x_t,t))
+\]
+\noindent which is the formula of the foward diffusion $x_t = \sqrt{\bar{\alpha}_t}x_{0}+\sqrt{1-\bar{\alpha}_t}\varepsilon$ rearranged to isolate $x_0$. We write it as $\hat{x}_0$ since the noise is being predicted, we will not get exactly the same noise as the original, therefore this is a slightly
+different version of the original, therefore this is a slightly different version of the original $x_0$.
+
+By definition in DDPM, at an earlier timestep $s<t$ the same clean image would be used to define $x_s$:
+\[
+x_s = \sqrt{\bar{\alpha}_s}x_{0}+\sqrt{1-\bar{\alpha}_s}\varepsilon,\quad \text{where } \varepsilon \sim \mathcal{N}(0, I).
+\]
+but the issue is that we do not know how the original $x_0$ looks like so we utilize the model's best guess of what the original image looks like $\hat{x}_0$. So at level $s$, $x_s$ will look like:
+\[
+x_s = \sqrt{\bar{\alpha}_s}x_{0}+(\text{some noise at level }s)
+\]
+
+Instead of using one noise term in $\sqrt{1-\bar{\alpha}_t}\varepsilon$ \, DDIM will build the noise at level $s$ out of two pieces:
+\begin{enumerate}
+  \item One piece along the model's predicted noise direction $\varepsilon_\theta(x_t,t)$.
+  \item One piece of fresh Gaussian noise $z\sim\mathcal{N}(0,I)$ with variance that you choose.
+\end{enumerate}
+
+At level $s$, the total noise strength must still match the DDPM marginal which has the total variance $1-\bar{\alpha}_s$. So DDIM writes the noise part of $x_s$ as:
+\[
+(\text{variance from aligned noise})+(\text{variance from extra noise})=1-\bar{\alpha}_s
+\]
+
+From $x_t$ we can estimate the clean image $\hat{x}_0 \approx x_0$ and estimate the predicted noise at time $t$, $\varepsilon_\theta(x_t,t) \approx \varepsilon$.
+DDIM will choose the following then:
+\[
+\hat{x}_s = \sqrt{\bar{\alpha}_s}\hat{x}_{0}+\sqrt{1-\bar{\alpha}_s-\sigma_t^2}\varepsilon_\theta(x_t,t)+\sigma_tz,\quad \text{where } z \sim \mathcal{N}(0, I).
+\]
+
+In the formula, we are at some current diffusion time $t$ and we want to move to an earlier time $s$ where $s<t$. The $\sigma_t$
+is influenced by a user defined hyperparameter $\eta$ that adds Gaussian noise:
+\[
+\sigma_t^2=\eta^2\frac{1-\bar{\alpha}_s}{1-\bar{\alpha}_t}(1-\frac{\bar{\alpha}_t}{\bar{\alpha}_s}) \quad \text{where } \eta \in [0,1]
+\]
+
+Given the hyperparameter $\eta$, consider the following cases:
+\begin{enumerate}
+  \item $\eta=0 \implies $ Deterministic behaviour because the Gaussian distribution (removes randomness that $z$) is eleminated.
+  \item $\eta=1 \implies $ Use the full variance for that jump where behaviour is stochastic (similar to how DDPM is)
+  \item $0<\eta<1 \implies $ A little randomness but still mostly deterministic.
+\end{enumerate}
+
+For any timestep $s$ we decide to use, the original image $\hat{x}_0^s$ we computed, the $\hat{x}_0^s$ will start to converge closer and closer to looking like a clean sample $\hat{x}_0^0$.
+
+
+As we move from higher-noise timesteps to lower-noise timesteps, we repeatedly compute an estimate $\hat{x}_0^s$ of the clean image from the current image $\hat{x}_s$. Since $x_s$ becomes less 
+noisy over time, these estimates $\hat{x}_0^s$ tend to look more like a clean sample from the data distribution and the final latent $\hat{x}_0$ is what we use as the output sample.
+
+
+
 
 \section{Experiments}
 Text.
