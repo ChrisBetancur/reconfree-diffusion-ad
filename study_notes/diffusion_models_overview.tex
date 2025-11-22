@@ -88,7 +88,7 @@ Consider the training data set $\mathcal{X}$, let us select an image $x_0\in\mat
 \[
 x_t = \sqrt{\bar{\alpha}_t}x_{0}+\sqrt{1-\bar{\alpha}_t}\varepsilon,\quad \text{where } \varepsilon \sim \mathcal{N}(0, I).
 \]
-Now let us predict the noise using a neural network $\hat{\varepsilon} = \varepsilon_\theta(x_t, t)$ ($\theta$ represents the weights used in the neural network). Using the expectation fomrula we defined previously we then compute the loss:
+Now let us predict the noise using a neural network $\hat{\varepsilon} = \varepsilon_\theta(x_t, t)$ ($\theta$ 
 \[
 \mathbb{E}_{x_0, t, \varepsilon}
   \bigl[
@@ -98,6 +98,12 @@ Now let us predict the noise using a neural network $\hat{\varepsilon} = \vareps
 \]
 Then we finally train and optimize the network based on the loss.
 
+When we finish training the model, we want to know sample by testing an image that is just noise and eliminate the noise step by step until a plausible image is generated.
+Given some noisy sample $x_T~\mathcal{N}(0,I)$, for $t=T,T-1,...1$:
+\begin{enumerate}
+    \item Use the trained network to predict the noise at this time step: $\hat{\varepsilon} = \varepsilon_\theta(x_t, t)$
+    \item Compute the mean of the reverse Gaussian for the previous state $x_{t-1}$ using the foward schedule parameters 
+\end{enumerate}
 
 \section{Denoising Diffusion Implicit Model}
 Text.
