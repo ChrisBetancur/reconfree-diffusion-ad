@@ -1,6 +1,6 @@
 # Fdb version 4
-["pdflatex"] 1763778290.32194 "/Users/betama/UNI_YEAR5/reconfree-diffusion-ad/study_notes/diffusion_models_overview.tex" "diffusion_models_overview.pdf" "diffusion_models_overview" 1763778290.50799 0
-  "/Users/betama/UNI_YEAR5/reconfree-diffusion-ad/study_notes/diffusion_models_overview.tex" 1763778289.95738 10231 a9061aae2018e31730a7cdd4ccdb5588 ""
+["pdflatex"] 1763839237.42832 "/Users/betama/UNI_YEAR5/reconfree-diffusion-ad/study_notes/diffusion_models_overview.tex" "diffusion_models_overview.pdf" "diffusion_models_overview" 1763839237.66201 0
+  "/Users/betama/UNI_YEAR5/reconfree-diffusion-ad/study_notes/diffusion_models_overview.tex" 1763839236.94358 12073 7745ebdff96b595d1f2ad4c9468bf6d6 ""
   "/usr/local/texlive/2025basic/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm" 1246382020 1004 54797486969f23fa377b128694d548df ""
   "/usr/local/texlive/2025basic/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex8.tfm" 1246382020 988 bdf658c3bfc2d96d3c8b02cfc1c94c20 ""
   "/usr/local/texlive/2025basic/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam10.tfm" 1246382020 916 f87d7c45f9c908e672703b83b72241a3 ""
@@ -88,10 +88,10 @@
   "/usr/local/texlive/2025basic/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1758769081 276405 24734284400add54a9b50bcf1a91a10f ""
   "/usr/local/texlive/2025basic/texmf-var/web2c/pdftex/pdflatex.fmt" 1741448339 2663854 a6f6b8c904d47faabe5d94cfdac61310 ""
   "/usr/local/texlive/2025basic/texmf.cnf" 1741448314 628 81d1ada0f601fb1ffa62f1323192d946 ""
-  "diffusion_models_overview.aux" 1763778290.47895 1220 13157b906d727651446293a8c7bf86d9 "pdflatex"
-  "diffusion_models_overview.out" 1763778290.47939 1328 8981b2a0aa270232d64eb8e44eb185ee "pdflatex"
-  "diffusion_models_overview.tex" 1763778289.95738 10231 a9061aae2018e31730a7cdd4ccdb5588 ""
-  "diffusion_models_overview.toc" 1763778290.47951 658 8abbae6f3f7ad19cdef091591bb584f1 "pdflatex"
+  "diffusion_models_overview.aux" 1763839237.61653 1005 72cba3272980063402a5e6430061533a "pdflatex"
+  "diffusion_models_overview.out" 1763839237.61729 1137 95782f69f7035fae5f757dfc392aa860 "pdflatex"
+  "diffusion_models_overview.tex" 1763839236.94358 12073 7745ebdff96b595d1f2ad4c9468bf6d6 ""
+  "diffusion_models_overview.toc" 1763839237.6182 525 0179fcc9c1095fbcf870d52f192c81d5 "pdflatex"
   (generated)
   "diffusion_models_overview.aux"
   "diffusion_models_overview.log"

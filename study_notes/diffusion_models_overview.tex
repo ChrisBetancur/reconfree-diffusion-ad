@@ -72,7 +72,7 @@ The question is, can we predict $x_{t-1}$ given the $x_t$ for any noise level $t
     \item The Gaussian posterior $q(x_{t-1}|x_t,x_0)$ which is the distribution of all possible $x_{t-1}$ as the previous image given that we have $x_0$ as the original image and the current noisy image $x_t$.
 \end{enumerate}
 
-Our goal is to learn and approximate the learned posterior as much as possible to the true foward posterior.
+Our goal is to learn and approximate the model posterior $p_\theta(x_{t-1}|x_t)$ as much as possible to the true foward posterior $q(x_{t-1}|x_t)$ which is derived from $q(x_{t-1}|x_t,x_0)$.
 
 The way that we predict the previous image is by training the model to predict the noise $\varepsilon$ that was used to get from image $x_{t-1}$ to $x_t$. Once it predicts the noise, lets call it $\hat{\varepsilon}$, we can then compute the previous image. We train this model such that the loss is defined as:
 \[
@@ -102,11 +102,19 @@ When we finish training the model, we want to know sample by testing an image th
 Given some noisy sample $x_T~\mathcal{N}(0,I)$, for $t=T,T-1,...1$:
 \begin{enumerate}
     \item Use the trained network to predict the noise at this time step: $\hat{\varepsilon} = \varepsilon_\theta(x_t, t)$
-    \item Compute the mean of the reverse Gaussian for the previous state $x_{t-1}$ using the foward schedule parameters 
+    \item Compute the mean of the reverse Gaussian $p_\theta(x_{t-1}\mid x_t)$:
+        \[
+        \mu_\theta(x_t,t)
+        = \frac{1}{\sqrt{\alpha_t}}
+        \left(
+          x_t - \frac{\beta_t}{\sqrt{1-\bar{\alpha}_t}}\,\varepsilon_\theta(x_t,t)
+        \right).
+        \]
+
 \end{enumerate}
 
 \section{Denoising Diffusion Implicit Model}
-DDIM is a way to use a trained diffusion model that removes the randomness from the reverse process and lets you take fewer, more direct steps from pure noise to a clean image.
+  DDIM is a way to use a trained diffusion model that removes the randomness from the reverse process and lets you take fewer, more direct steps from pure noise to a clean image.
 
 In a DDIM model, the way you train it is the same as the DDPM model because DDIM does not change the foward noising process or the objective. It still assumes that the same
 $q(x_t | x_0)$ and trains the same noise-prediction network with the same MSE noise loss as DDPM. The only thing DDIM changes is how you run the reverse process at sampling time (deterministic/fewer steps)
@@ -121,13 +129,16 @@ what the sample should look like:
 \noindent which is the formula of the foward diffusion $x_t = \sqrt{\bar{\alpha}_t}x_{0}+\sqrt{1-\bar{\alpha}_t}\varepsilon$ rearranged to isolate $x_0$. We write it as $\hat{x}_0$ since the noise is being predicted, we will not get exactly the same noise as the original, therefore this is a slightly
 different version of the original, therefore this is a slightly different version of the original $x_0$.
 
-By definition in DDPM, at an earlier timestep $s<t$ the same clean image would be used to define $x_s$:
+From the DDPM forward process, we know its closed-form marginal:
+for any fixed timestep $s<t$:
 \[
 x_s = \sqrt{\bar{\alpha}_s}x_{0}+\sqrt{1-\bar{\alpha}_s}\varepsilon,\quad \text{where } \varepsilon \sim \mathcal{N}(0, I).
 \]
-but the issue is that we do not know how the original $x_0$ looks like so we utilize the model's best guess of what the original image looks like $\hat{x}_0$. So at level $s$, $x_s$ will look like:
+In generation we do not know $x_0$, so we replace it by the model's guess of what the original image looks like
+$\hat{x}_0(x_t,t)$ and construct an approximate sample at level $s$ by
+starting from
 \[
-x_s = \sqrt{\bar{\alpha}_s}x_{0}+(\text{some noise at level }s)
+\hat{x}_s = \sqrt{\bar{\alpha}_s}\hat{x}_0+(\text{some noise at level }s)
 \]
 
 Instead of using one noise term in $\sqrt{1-\bar{\alpha}_t}\varepsilon$ \, DDIM will build the noise at level $s$ out of two pieces:
@@ -147,11 +158,36 @@ DDIM will choose the following then:
 \hat{x}_s = \sqrt{\bar{\alpha}_s}\hat{x}_{0}+\sqrt{1-\bar{\alpha}_s-\sigma_t^2}\varepsilon_\theta(x_t,t)+\sigma_tz,\quad \text{where } z \sim \mathcal{N}(0, I).
 \]
 
+Given a current state $x_t$, the network predicts $\varepsilon_\theta(x_t,t) \approx \varepsilon$, where $\varepsilon \sim \mathcal{N}(0,I)$ is the underlying noise from the forward process and $z \sim \mathcal{N}(0, I)$ is fresh Gaussian noise we add, such that $\varepsilon$ and $z$ are independent standard normals. Since they are standard normal, they each have mean $0$ and variance $1$ per coordinate.
+
+For any random variable $X$ and constant $c$, $\mathrm{Var}(cX)=c^2\mathrm{Var}(X)$. Given $\mathrm{Var}(X+Y)=\mathrm{Var}(X)+\mathrm{Var}(Y)+2\mathrm{Cov}(X,Y)$, if both $X,Y$ are independent then $\mathrm{Cov}(X,Y)=0 \implies \mathrm{Var}(X+Y)=\mathrm{Var}(X)+\mathrm{Var}(Y)$.
+
+Given this background knowledge, we can prove that the noise from the formula used is equal to $1-\bar{\alpha}_s$. Let $a=\sqrt{1-\bar{\alpha}_s-\sigma_t^2}$ and $b=\sigma_t$, and consider
+$\varepsilon_\theta(x_t,t)$ and $z$ independent with $z \sim \mathcal{N}(0,I)$. The noise term is
+\[
+\text{Noise}=a\varepsilon_\theta(x_t,t) + bz
+\]
+so
+\[
+\mathrm{Var}(\text{Noise}) = \mathrm{Var}(a\varepsilon_\theta(x_t,t)) + \mathrm{Var}(bz) + 2ab\,\mathrm{Cov}(\varepsilon_\theta(x_t,t), z).
+\]
+Since the noises are independent, $\mathrm{Cov}(\varepsilon_\theta(x_t,t), z) = 0$, hence
+\[
+\mathrm{Var}(\text{Noise}) = a^2 + b^2
+= (\sqrt{1-\bar{\alpha}_s-\sigma_t^2})^2 + \sigma_t^2
+= 1-\bar{\alpha}_s-\sigma_t^2 + \sigma_t^2
+= 1-\bar{\alpha}_s.
+\]
+
+We can therefore conclude that the DDIM update uses a noise term whose total variance at level $s$ is exactly $1-\bar{\alpha}_s$, matching the variance of the forward distribution $q(x_s \mid x_0)$ which is $1-\bar{\alpha}_s$.
+
 In the formula, we are at some current diffusion time $t$ and we want to move to an earlier time $s$ where $s<t$. The $\sigma_t$
 is influenced by a user defined hyperparameter $\eta$ that adds Gaussian noise:
 \[
 \sigma_t^2=\eta^2\frac{1-\bar{\alpha}_s}{1-\bar{\alpha}_t}(1-\frac{\bar{\alpha}_t}{\bar{\alpha}_s}) \quad \text{where } \eta \in [0,1]
 \]
+
+
 
 Given the hyperparameter $\eta$, consider the following cases:
 \begin{enumerate}
@@ -162,18 +198,9 @@ Given the hyperparameter $\eta$, consider the following cases:
 
 For any timestep $s$ we decide to use, the original image $\hat{x}_0^s$ we computed, the $\hat{x}_0^s$ will start to converge closer and closer to looking like a clean sample $\hat{x}_0^0$.
 
-
 As we move from higher-noise timesteps to lower-noise timesteps, we repeatedly compute an estimate $\hat{x}_0^s$ of the clean image from the current image $\hat{x}_s$. Since $x_s$ becomes less 
 noisy over time, these estimates $\hat{x}_0^s$ tend to look more like a clean sample from the data distribution and the final latent $\hat{x}_0$ is what we use as the output sample.
 
-
-
-
-\section{Experiments}
-Text.
-
-\section{Conclusion}
-Text.
 
 \begin{thebibliography}{9}
 
