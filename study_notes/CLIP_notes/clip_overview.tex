@@ -1,0 +1,76 @@
+\documentclass[12pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{setspace}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+
+
+
+\doublespacing
+
+\title{Contrastive Language-Image Pretraining Models Overview}
+\author{Christopher Betancur}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\tableofcontents
+\newpage
+
+\section{Introduction}
+Clip is two neural networks trained together:
+\begin{enumerate}
+    \item One takes images as input.
+    \item One takes text prompts as input.
+\end{enumerate}
+
+These neural networks serve as encoders, where it encodes the image or text into a vector. Both encoders are trained such that their
+map into the same $d$-dimensional embedding space which gives us the ability to compare images and text prompts via they embeddings.
+
+\section{Training}
+Training is done in batches of $N$ pairs:
+\[B={(I_1,T_1),(I_2,T_2),...,(I_N,T_N)}\]
+
+When training, $I_i \leftrightarrow T_j$ is a correct match if and only if $i=j$; otherwise it is considered a mismatch.
+Given a pair, we compute the similarity using a defined procedure (typically using cosine similarity) where this procedure will
+return the similarity $s$. If $s$ approaches $\infty$ then the pair are more and more closer to being a match and if it approaches $-\infty$ then 
+it is more and more likely the pair is a mismatch.
+
+\subsection{Cosine Similarity}
+To compute the similarity, we utilize cosine similarity. Given the pair $(I, T)$, Cosine will return the similarity score $s \in [-1,1]$ where $s$:
+\begin{enumerate}
+    \item $s(I,T) \approx 1$, then we say that $I$ and $T$ are semantically similar.
+    \item $s(I,T) \approx 0$, then we say that $I$ and $T$ are unrelated.
+    \item $s(I,T) \approx -1$, then we say that $I$ and $T$ are strongly dissimilar.
+\end{enumerate} 
+
+\section{How CLIP is used for zero-shot classification}
+The paper suggests CLIP was trained on 400M pairs of images and text. Due to the heavy training, it can be used 
+in a zero-shot use. This means that we are able to feed any pair of images and text prompts and compute the similarity score between
+the pair.
+
+\section{CLIP in Stable Diffusion}
+
+\begin{thebibliography}{9}
+
+
+
+\bibitem{radford2021clip}
+A.~Radford, J.~W.~Kim, C.~Hallacy, A.~Ramesh, G.~Goh, S.~Agarwal, G.~Sastry,
+A.~Askell, P.~Mishkin, J.~Clark, G.~Krueger, and I.~Sutskever,
+``Learning Transferable Visual Models From Natural Language Supervision,''
+in \emph{Proceedings of the 38th International Conference on Machine Learning (ICML)}, 
+PMLR 139, pp.~8748--8763, 2021. 
+Available: \url{https://arxiv.org/abs/2103.00020}.
+
+
+
+\end{thebibliography}
+
+
+\end{document}
