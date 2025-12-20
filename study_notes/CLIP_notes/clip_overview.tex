@@ -56,6 +56,37 @@ the pair.
 
 \section{CLIP in Stable Diffusion}
 
+
+Stable Diffusion is a text-conditioned latent diffusion model (LDM) that generates images from text prompts
+by denoising latent representations guided by CLIP-style text embeddings.
+
+A latent diffusion model is just a diffuison model where you don't diffuse on the pixels directly, you diffuse 
+on a compressed latent representation of the image. It uses a variational autoencoder (VAE) where it is a neural network trained to:
+\begin{enumerate}
+    \item Encode images to a latent tensor.
+    \item Decode latent tensor to a reconstructed image.
+\end{enumerate}
+
+The stable diffusion model uses a DDPM style training and DDPM/DDIM style sampling.
+
+The CLIP integration in thise case is that we will feed a text prompt to the network that predicts noise.
+However, we don't feed the text directly, we utilize the CLIP text encoder to get a latent representation of the text.
+
+The idea is that Stable diffusion learns a conditional distribution $P(x|c)$, where $x$ is the image and $c$ is the text prompt embedding. During
+sample in latent sampling, the denoiser $\varepsilon_\theta(z_t,t,c)$ uses the text prompt condition to predict noise such that it is consistent
+with the prompt. So we reconstruct an image from the conditional distribution $P(x|c)$, which typically concentrates the probability of certain specific images being chosen therefore making it a more narrow, focused distribution than $P(x)$
+
+Without the text prompt, the model reduces to a standard unconditional diffusion model that simply reconstructs an image from the broad distribution. So we start
+from noise and can end up in many possible images making the relationship between noise to images one-to-many. If we use conditions, we try to reduce the set of images that it can reconstruct
+making the relationship more narrow.
+
+Stable Diffusion utlizes CLIP's text encoder because CLIP's text encoder is trained to produce text embeddings that align with visual concepts. It does not use CLIP's image encoder due different objectives.
+The image encoder from CLIP is designed in a way to preserve enough information to match to different prompts but it loses signficant information where we lose some details that can help us reconstruct the 
+original image. Diffusion needs a latent where each point corresponds to a concrete, recoverable image, not just a category label.
+
+
+
+
 \begin{thebibliography}{9}
 
 

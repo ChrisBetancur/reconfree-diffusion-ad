@@ -60,7 +60,7 @@ x_t = \sqrt{\bar{\alpha}_t}x_{0}+\sqrt{1-\bar{\alpha}_t}\varepsilon,\quad \text{
 
 \subsection{Reverse(Denoising) Diffusion}
 
-The foward diffusion adds a tiny bit of white noise at each step. In the reversing process, the model learns how much white noise can be brushed away for each noise level $t$.
+The forward diffusion adds a tiny bit of white noise at each step. In the reversing process, the model learns how much white noise can be brushed away for each noise level $t$.
 To generate an image, we start at pure noise represented by image $x_T$ where $T$ is the last noise level and do hundreds of tiny, carefuly clean ups:
 \[
 x_T \implies x_{T-1} \implies \dots \implies x_0
