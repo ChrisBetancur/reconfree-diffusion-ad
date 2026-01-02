@@ -1,0 +1,177 @@
+\documentclass[12pt,letterpaper]{article}
+
+% ---------- Formatting ----------
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{setspace}
+\setstretch{1.0} % single-spaced
+
+% Times New Roman-like text/math
+\usepackage{newtxtext,newtxmath}
+
+% ---------- Header ----------
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{(Page \thepage\ of \pageref{LastPage})}
+\fancyhead[R]{Betancur, Christopher}
+\setlength{\headheight}{14pt}
+
+% Ensure numbering up to two levels
+\setcounter{secnumdepth}{2}
+
+\begin{document}
+
+% ---------- Title Page (all centered) ----------
+\begin{titlepage}
+\centering
+
+{\Large \textbf{Noise-Residual Anomaly Detection with Frozen Diffusion Models}\par}
+\vspace{1.25em}
+
+{\large Thesis Proposal (CS4490Z)\par}
+\vspace{2.25em}
+
+{\large Christopher Betancur\par}
+\vspace{1.25em}
+
+{\large CS4490Z\par}
+{\large Department of Computer Science\par}
+{\large Western University\par}
+\vspace{1.25em}
+
+{\large \today\par}
+\vspace{2.25em}
+
+{\large Supervisor: Dr.\ Yalda Mohsenzadeh\par}
+{\large Course Instructor: Professor N.\ H.\ Madhavji\par}
+
+\end{titlepage}
+
+
+% ---------- 1. Structured Abstract ----------
+\section{Structured Abstract}
+
+
+
+% ---------- 2. Background and Related Work ----------
+\section{Background and Related Work}
+
+% ---------- 3. Detailed proposal ----------
+\section{Detailed Proposal}
+
+\subsection{Research Goal and Objectives}
+
+The goal is to develop a method to detect anomalies in industrial images using frozen, pretrained stable diffusion models (zero-shot). The anomalies will be scored using noise-prediction residual rather than 
+reconstruction of the image. Strategies to extract patches from the images and scoring based on patches will be evaluated to determine if it improves anomaly detection compared to whole image scoring. We will quantify
+how much of an effect does text prompts have in residual-based anomaly scoring by comparing no prompt vs prompt variants and measuring sensitivity to prompt specificity.
+
+The following are the research questions for this investigation:
+
+\begin{enumerate}
+    \item RQ1: Can a frozen pretrained diffusion model’s noise-prediction residual be used as an anomaly score for an industrial anomaly detection dataset without RGB reconstruction, and does it support both image-level detection and patch-based representation of the image?
+    \item RQ2: Do patch-based strategies improve anomaly localization and detection accuracy compared to the whole-image scoring, and which patching method provides the best accuracy-compute tradeoff (fixed grid vs ViT-token/attention heatmaps vs region proposals)?
+    \item RQ3: RQ3: Will text prompts improve the noise-residual anomaly detection compared to no prompt, and how sensitive is it to prompt specificity?
+\end{enumerate}
+
+
+\subsection{Research Approach and Methodology}
+
+\subsubsection{Overview}
+Baseline Model will utilize noise-prediction residual of a pretrained frozen diffusion model $(\varepsilon - \varepsilon_\theta(x,t))$ to determine anomalies without any patching.  The higher the difference between the predicted noise and the actual true noise used then the higher the chance the image has an anomaly.
+
+For the baseline model and all other variants, will use the same fixed strategy in computing the anomaly detection score. We will fix the following:
+\begin{enumerate}
+    \item Fix what timesteps we decide to compute the residuals from (e.g. fixed set of timesteps, fixed distribution, fixed single timestep)
+    \item Fix the number of times we compute a score for a given image. This is because given a single score computation, we might have an unlucky noise draw that could give us a false positive. So we compute the score multiple times and average the score to give a more accurate score. (Monte Carlo integration)
+    \item Fix how we compute the residual.
+\end{enumerate}
+This baseline model will have two variations: baseline 1 will have no prompts (pass empty string) and baseline 2 will have a fixed class of prompts. For both baselines we keep the same fixed strategy highlighted above. Using two baselines isolates the effect of prompt conditioning. We can determine how much of an effect prompts actually have in improving accuracy and it gives us an idea of how effective noise-prediction residuals are in predicting anomalies on their own.
+
+For the variants models we will test and experiment using different patching techniques. Specifically, we will test the patching techniques: Region-based patching and ViT patch-token. For each patch we compute the anomaly score by using the same fixed method used in the baseline models. We will 
+The following are the variants we will test:
+\begin{enumerate}
+    \item Divide the image into grids and for each image tile, compute the ViT patch-token which will then be passed into the stable diffusion model
+    \item Split the image by regions and each region will be considered a patch that will be passed on to the stable diffusion model.
+    \item Splits the image by regions then convert each regions into ViT patch-tokens that will be passed on to the model.
+\end{enumerate}
+
+These variants will then be compared to the baseline models and to each other to determine how well they performed.
+
+\subsubsection{Setup and Score Definition}
+\paragraph{Dataset}
+The paper will utilize a industrial anomaly-detection benchmark dataset, MVTec AD. MVTec AD dataset contains 5354 images where the images are divided into 15 different categories. Each category
+contains a set of images for training and another smaller set of images of testing. For this paper, we will use the testing dataset to help measure performance of the various models we used.
+
+\paragraph{Diffusion Model Usage}
+Let the pretrained diffusion model be a stable diffusion model where we specifically use epsilon-prediction. Recall when training a diffusion model, the forward noising process is used across a fixed set of timesteps $T$.
+
+Just like in the stable diffusion paper, let us define an encoder to encode images to latents $z_0=\mathcal{E}(x_0)$ where $x_0$ is the clean, original image. 
+Then we can introduce noise 
+\[z_t=\sqrt{\bar{\alpha}_t}z_0+\sqrt{1-\bar{\alpha}_t}\varepsilon\]
+
+at current timestep $t\in T$, $z_t$ is the noised latent of $z_0$ at the current timestep $t$ and $\varepsilon \sim \mathcal{N}(0,I)$.
+
+When using stable diffusion, the model will predict the noise we used in forward diffusion $\varepsilon_\theta(z_t, t, c)$, where $c$ is the text prompt for the stable diffusion model since it uses CLIP.
+During forward diffusion, will get sample noise from a normal distribution, $\varepsilon \sim \mathcal{N}(0,I)$ to help slowly corrupt the image.
+Given the true noise used in forward diffusion $\varepsilon$ and the predicted noise $\varepsilon_\theta(z_t, t, c)$, we will compute the residual score:
+\[
+S(x_0;c) = \mathbb{E}_{t,\varepsilon \sim \mathcal{N}(0,I)}
+  \bigl[
+    \frac{1}{d}\| \varepsilon - \varepsilon_\theta(z_t, t, c) \|^2
+  \bigr]
+  = \frac{1}{|T|K}\sum_{t \in T} {\sum_{k=1}^{K}{
+    \bigl[
+    \frac{1}{d}\| \varepsilon_{t,k} - \varepsilon_\theta(z_{t,k}, t, c) \|^2
+    \bigr]
+  }}
+\]
+where $d$ is the number of elements in the latent, $K$ is the number of times we compute a score for a given image (Monte-Carlo integration) and we sample $t$ uniformly over $T$.
+
+So $S(x_0;c)$ is the score given to us by averaging the residuals for all timesteps we computed a residuals using epsilon-prediction. This allows us to get a single score for an image.
+
+Usually, this residual score is used to train a diffusion model but in this case, the model has already been trained. Instead, we use it as an indicator to determine whether the image inputted to the diffusion model has an anomaly or not. If the model is unable to predict
+the noise used in forward diffusion then we say it has a higher chance of having an anomaly. If the residual score $S$ given the original image and text prompt is larger then that means that the current image has a higher chance of an anomaly; otherwise it has a lower chance of an anomaly.
+
+\paragraph{CLIP Text Prompts}
+Stable Diffusion conditions the denoiser via text embeddings $c$ produced by a frozen text encoder (CLIP/OpenCLIP, depending on the Stable Diffusion checkpoint). For each image, we compute $c=\text{TextEnc}(\text{prompt})$ and pass $c$ to the U-Net through cross-attention.
+
+The baselines will be evaluated on two prompt settings while keeping the scoring rule fixed:
+\begin{enumerate}
+  \item  \emph{Empty Prompt}: The prompts will all be an empty string which will allow one baseline to only determine anomalies based on the residuals computed.
+  \item \emph{Fixed prompt set}: A fixed set of text prompts will be used. Different templates will be tested (e.g., a photo of a \texttt{CLASS} or a clean photo of \texttt{OBJECT}).
+\end{enumerate}
+
+Multiple fixed text prompt sets (including the empty prompt set) will be made and compared. To compare and select the best performing text prompts, we will fix the seed of how the noise is sampled so that for every set of text prompts,
+we will have the same noise $\varepsilon_{t,k}$ applied and therefore helping reduce variance.
+
+Once we compute the performances of all sets, we can compare how accurate each set performed where we can determine, how well does the empty string prompts compare to the other sets and what text prompt set performed the best by using AUROC/AUPRO.
+
+\paragraph{Patches}
+To support localization (RQ2), we compute anomaly scores on spatial subsets of the image. Let $M_p \in \{0,1\}^{H\times W}$ denote a binary mask for patch/region $p$ (defined either on pixels or on the corresponding latent grid). For a given timestep $t$ and noise draw $\varepsilon$, we compute a \emph{masked residual}:
+\[
+S_p = \frac{1}{\sum M_p}\left\| M_p \odot \left(\varepsilon - \varepsilon_\theta(x_t,t,c)\right)\right\|_2^2,
+\]
+and aggregate across fixed timesteps $\mathcal{T}$ and $K$ Monte-Carlo draws as in the image-level score. This yields a patch-level anomaly map which we upsample to pixel space for evaluation.
+
+\textbf{Grid patches.} We partition the image into a fixed $G\times G$ grid and define one mask per tile. This produces uniform coverage and a predictable compute cost.
+
+\textbf{Region-based patches.} We generate candidate regions using a region proposal/segmentation method (e.g., SAM-based masks). Each region mask defines $M_p$. Overlapping regions are combined into a final pixel-level anomaly map by max-aggregation or by averaging scores per pixel across all covering regions.
+
+\textbf{ViT patch-token guided patches (proposal, not conditioning).} We use a ViT to obtain patch-token activations/attention heatmaps and select the top-$m$ most suspicious spatial locations as candidate patches. Importantly, the ViT tokens are \emph{not} passed into the frozen diffusion model; they only determine which spatial masks $M_p$ we score with diffusion residuals. This reduces compute by focusing diffusion scoring on likely-defective areas while keeping the diffusion model unchanged.
+
+\textbf{Image-level aggregation from patches.} To compare with whole-image scoring, we convert patch scores to a single image score using $\max_p S_p$ or top-$k$ averaging. We report both image-level metrics (e.g., AUROC) and localization metrics on the resulting anomaly map.
+
+
+% ---------- 4. Novelty and impact ----------
+\section{Novelty and Impact}
+
+
+
+% ---------- 5. References ----------
+\section{References}
+\bibliographystyle{apalike}
+\bibliography{references}
+
+\end{document}
