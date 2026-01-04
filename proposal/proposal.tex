@@ -70,11 +70,12 @@ how much of an effect does text prompts have in residual-based anomaly scoring b
 The following are the research questions for this investigation:
 
 \begin{enumerate}
-    \item RQ1: Can a frozen pretrained diffusion model’s noise-prediction residual be used as an anomaly score for an industrial anomaly detection dataset without RGB reconstruction, and does it support both image-level detection and patch-based representation of the image?
-    \item RQ2: Do patch-based strategies improve anomaly localization and detection accuracy compared to the whole-image scoring, and which patching method provides the best accuracy-compute tradeoff (fixed grid vs ViT-token/attention heatmaps vs region proposals)?
+    \item RQ1: Can a frozen pretrained diffusion model’s noise-prediction residual be used as a zero-shot anomaly score for an MVTec AD (image-level) without RGB reconstruction?
+    \item RQ2: Do patch-based strategies improve anomaly detection accuracy compared to the whole-image scoring?
     \item RQ3: RQ3: Will text prompts improve the noise-residual anomaly detection compared to no prompt, and how sensitive is it to prompt specificity?
 \end{enumerate}
 
+For RQ2, if time permits, which patching method provides the best accuracy-compute tradeoff (fixed grid vs ViT-token/attention heatmaps vs region proposals)?
 
 \subsection{Research Approach and Methodology}
 
@@ -134,7 +135,27 @@ So $S(x_0;c)$ is the score given to us by averaging the residuals for all timest
 Usually, this residual score is used to train a diffusion model but in this case, the model has already been trained. Instead, we use it as an indicator to determine whether the image inputted to the diffusion model has an anomaly or not. If the model is unable to predict
 the noise used in forward diffusion then we say it has a higher chance of having an anomaly. If the residual score $S$ given the original image and text prompt is larger then that means that the current image has a higher chance of an anomaly; otherwise it has a lower chance of an anomaly.
 
-\paragraph{CLIP Text Prompts}
+
+
+\subsection{Experimental Design}
+
+\subsubsection{Evaluation Metrics}
+
+
+\subsubsection{Experiments on Epsilon-Residual}
+To analyze the effectivness of the noise residual, we will use the baseline model 1 where the timestep strategy,
+the number of Monte-Carlo samples, how the residual is computed are fixed and all text prompts used are empty.
+AUROC/AUPRC will be then applied to help evaluate the performance but we need to also compute how stable the the model is.
+
+The anomaly score is stochastic in nature due to how the score is computed which may give us false readings. 
+Let $S(x_0;c) = \mathbb{E}_{t,\varepsilon \sim \mathcal{N}(0,I)}$ be the ideal score we are trying to pursue but in the real world,
+we introduce random noise and it is never uniform so we would get a score with noise, $\hat{S}(x_0;c)$. If we run multiple times, we could get a lucky seed that gives a score $\hat{S}(x_0;c) \approx S(x_0;c)$ and there could seeds where the score is way off.
+If the score $\hat{S}(x_0;c)$ is inconsistent and fluctuates across runs then this will lead to unstable AUROC/AUPRC results therefore the conclusions we derive from those results will be unreliable.
+
+To combat this, we need a metric that will report the stability of the model. 
+
+
+\subsubsection{Experiments on CLIP Text Prompts}
 Stable Diffusion conditions the denoiser via text embeddings $c$ produced by a frozen text encoder (CLIP/OpenCLIP, depending on the Stable Diffusion checkpoint). For each image, we compute $c=\text{TextEnc}(\text{prompt})$ and pass $c$ to the U-Net through cross-attention.
 
 The baselines will be evaluated on two prompt settings while keeping the scoring rule fixed:
@@ -146,14 +167,39 @@ The baselines will be evaluated on two prompt settings while keeping the scoring
 Multiple fixed text prompt sets (including the empty prompt set) will be made and compared. To compare and select the best performing text prompts, we will fix the seed of how the noise is sampled so that for every set of text prompts,
 we will have the same noise $\varepsilon_{t,k}$ applied and therefore helping reduce variance.
 
-Once we compute the performances of all sets, we can compare how accurate each set performed where we can determine, how well does the empty string prompts compare to the other sets and what text prompt set performed the best by using AUROC/AUPRO.
+Once we compute the performances of all sets of prompts, we can compare how accurate each set performed where we can determine. For every set of string prompts (including the empty string set), compute the residual score using a baseline model that does not use patches and then compute the AUROC/AUPRC.
+AUROC/AUPRC (will be used in ) will help us determine how well and accurate a given string prompt set performed compared to the rest where we can select and use the best one for the next experiments. Most importantly, we can also measure how significant of an impact the text prompt had versus without one (empty string prompt).
+This will help us answer RQ3 because we will be able to measure the sensitivity of prompt effectivness in anomaly detection.
+
+
+
+
+
+
+\subsection{Metrics}
+
+
+
+
+
+
+
 
 \paragraph{Patches}
+Once we are able to lock in the best text prompt using the above strategy, we will use that pa
+
+
+
 To support localization (RQ2), we compute anomaly scores on spatial subsets of the image. Let $M_p \in \{0,1\}^{H\times W}$ denote a binary mask for patch/region $p$ (defined either on pixels or on the corresponding latent grid). For a given timestep $t$ and noise draw $\varepsilon$, we compute a \emph{masked residual}:
 \[
 S_p = \frac{1}{\sum M_p}\left\| M_p \odot \left(\varepsilon - \varepsilon_\theta(x_t,t,c)\right)\right\|_2^2,
 \]
 and aggregate across fixed timesteps $\mathcal{T}$ and $K$ Monte-Carlo draws as in the image-level score. This yields a patch-level anomaly map which we upsample to pixel space for evaluation.
+
+
+
+
+
 
 \textbf{Grid patches.} We partition the image into a fixed $G\times G$ grid and define one mask per tile. This produces uniform coverage and a predictable compute cost.
 
