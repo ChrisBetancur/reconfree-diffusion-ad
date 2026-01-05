@@ -71,9 +71,11 @@ The following are the research questions for this investigation:
 
 \begin{enumerate}
     \item RQ1: Can a frozen pretrained diffusion model’s noise-prediction residual be used as a zero-shot anomaly score for an MVTec AD (image-level) without RGB reconstruction?
-    \item RQ2: Do patch-based inference strategies improve anomaly localization and detection accuracy over whole-image scoring?
+    \item RQ2: How do choices in the residual-based scoring procedure (timestep selection/schedule, normalization, etc) affect anomaly detection performance and stability/reliability?
     \item RQ3: Will text prompts improve the noise-residual anomaly detection compared to no prompt, and how sensitive is it to prompt specificity?
 \end{enumerate}
+
+If time permits, we will answer the following question as well: Do patch-based inference strategies improve anomaly localization and detection accuracy over whole-image scoring?
 
 
 \subsection{Research Approach and Methodology}
@@ -89,7 +91,7 @@ For the baseline model and all other variants, will use the same fixed strategy 
 \end{enumerate}
 This baseline model will have two variations: baseline 1 will have no prompts (pass empty string) and baseline 2 will have a fixed class of prompts. For both baselines we keep the same fixed strategy highlighted above. Using two baselines isolates the effect of prompt conditioning. We can determine how much of an effect prompts actually have in improving accuracy and it gives us an idea of how effective noise-prediction residuals are in predicting anomalies on their own.
 
-For the variant models, we will simply divide the image into various sized patches then feed them to the model. The affects of the patches and the different sizes patches will be analyzed along with comparing their performances to the baseline model.
+If time permits, we will have variant models that will use patching strategies. We will simply divide the image into various sized patches then feed them to the model. The affects of the patches and the different sizes patches will be analyzed along with comparing their performances to the baseline model.
 
 \subsubsection{Setup and Score Definition}
 \paragraph{Dataset}
