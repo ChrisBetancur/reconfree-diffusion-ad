@@ -71,11 +71,10 @@ The following are the research questions for this investigation:
 
 \begin{enumerate}
     \item RQ1: Can a frozen pretrained diffusion model’s noise-prediction residual be used as a zero-shot anomaly score for an MVTec AD (image-level) without RGB reconstruction?
-    \item RQ2: Do patch-based strategies improve anomaly detection accuracy compared to the whole-image scoring?
-    \item RQ3: RQ3: Will text prompts improve the noise-residual anomaly detection compared to no prompt, and how sensitive is it to prompt specificity?
+    \item RQ2: Do patch-based inference strategies improve anomaly localization and detection accuracy over whole-image scoring?
+    \item RQ3: Will text prompts improve the noise-residual anomaly detection compared to no prompt, and how sensitive is it to prompt specificity?
 \end{enumerate}
 
-For RQ2, if time permits, which patching method provides the best accuracy-compute tradeoff (fixed grid vs ViT-token/attention heatmaps vs region proposals)?
 
 \subsection{Research Approach and Methodology}
 
@@ -90,15 +89,7 @@ For the baseline model and all other variants, will use the same fixed strategy 
 \end{enumerate}
 This baseline model will have two variations: baseline 1 will have no prompts (pass empty string) and baseline 2 will have a fixed class of prompts. For both baselines we keep the same fixed strategy highlighted above. Using two baselines isolates the effect of prompt conditioning. We can determine how much of an effect prompts actually have in improving accuracy and it gives us an idea of how effective noise-prediction residuals are in predicting anomalies on their own.
 
-For the variants models we will test and experiment using different patching techniques. Specifically, we will test the patching techniques: Region-based patching and ViT patch-token. For each patch we compute the anomaly score by using the same fixed method used in the baseline models. We will 
-The following are the variants we will test:
-\begin{enumerate}
-    \item Divide the image into grids and for each image tile, compute the ViT patch-token which will then be passed into the stable diffusion model
-    \item Split the image by regions and each region will be considered a patch that will be passed on to the stable diffusion model.
-    \item Splits the image by regions then convert each regions into ViT patch-tokens that will be passed on to the model.
-\end{enumerate}
-
-These variants will then be compared to the baseline models and to each other to determine how well they performed.
+For the variant models, we will simply divide the image into various sized patches then feed them to the model. The affects of the patches and the different sizes patches will be analyzed along with comparing their performances to the baseline model.
 
 \subsubsection{Setup and Score Definition}
 \paragraph{Dataset}
@@ -139,7 +130,7 @@ the noise used in forward diffusion then we say it has a higher chance of having
 
 \subsection{Experimental Design}
 
-\subsubsection{Evaluation Metrics}
+\subsubsection{Global Evaluation Metrics}
 
 
 \subsubsection{Experiments on Epsilon-Residual}
@@ -148,11 +139,22 @@ the number of Monte-Carlo samples, how the residual is computed are fixed and al
 AUROC/AUPRC will be then applied to help evaluate the performance but we need to also compute how stable the the model is.
 
 The anomaly score is stochastic in nature due to how the score is computed which may give us false readings. 
-Let $S(x_0;c) = \mathbb{E}_{t,\varepsilon \sim \mathcal{N}(0,I)}$ be the ideal score we are trying to pursue but in the real world,
-we introduce random noise and it is never uniform so we would get a score with noise, $\hat{S}(x_0;c)$. If we run multiple times, we could get a lucky seed that gives a score $\hat{S}(x_0;c) \approx S(x_0;c)$ and there could seeds where the score is way off.
+Let 
+\[S(x_0;c) = \mathbb{E}_{t,\varepsilon}
+  \bigl[
+    \frac{1}{d}\| \varepsilon - \varepsilon_\theta(z_t, t, c) \|^2
+  \bigr]\]
+be the ideal score we are trying to pursue. In the real world, we only obtain a finite-sample Monte-Carlo estimate of this expectation, denoted by $\hat{S}(x_0;c)$.
+If we run the method multiple times with different random seeds, we may obtain a seed such that $\hat{S}(x_0;c) \approx S(x_0;c)$, while other seeds can deviate more due to the stochastic nature of how the residual is computed.
 If the score $\hat{S}(x_0;c)$ is inconsistent and fluctuates across runs then this will lead to unstable AUROC/AUPRC results therefore the conclusions we derive from those results will be unreliable.
 
-To combat this, we need a metric that will report the stability of the model. 
+We need a way to measure how reliable and stable the model is so we can determine if this method of anomaly detection is worth investigating.
+Let $r \in {1,2,...,R}$ be the rerun index and $R$ be the number of times we will evaluate the entire test set (same mode, same $K$, etc where only the randomness of the noise changes).
+
+For each rerun $r$, we will compute all scores using Monte Carlo and then will be computed into AUROC/AUPRC at index $r$. Therefore, we should obtain vectors:
+\[\{AUROC^{(r)}\}^R_{r=1}, \{AUPRC^{(r)}\}^R_{r=1}\]
+Then from all of the reruns, we can compute the mean $\mu_{AUROC}, \mu_{AUPRC}$ and the standard deviation $\sigma_{AUROC}, \sigma_{AUPRC}$. We also compute the spread $W_{AUROC}=p95(AUROC)-p5(AUROC)$ and $W_{AUPRC}=p95(AUPRC)-p5(AUPRC)$ where $p5$ and $p95$ denote the 5th and 95th percentiles across reruns. This
+way we are eliminating the extreme outliers. Based on these three metrics, we can study how stable this model is in detecting anomalies along with how accurate it is. 
 
 
 \subsubsection{Experiments on CLIP Text Prompts}
@@ -171,43 +173,38 @@ Once we compute the performances of all sets of prompts, we can compare how accu
 AUROC/AUPRC (will be used in ) will help us determine how well and accurate a given string prompt set performed compared to the rest where we can select and use the best one for the next experiments. Most importantly, we can also measure how significant of an impact the text prompt had versus without one (empty string prompt).
 This will help us answer RQ3 because we will be able to measure the sensitivity of prompt effectivness in anomaly detection.
 
+\subsubsection{Experiments on Patching Methods}
 
+Whole-image residual scoring can dilute small defects when the anomaly occupies a small spatial fraction of the image.
+To improve localization and image-level detection, we will evaluate window-based (patch-based) residual scoring, inspired by
+sliding-window aggregation strategies used in patch-based anomaly methods.
 
-
-
-
-\subsection{Metrics}
-
-
-
-
-
-
-
-
-\paragraph{Patches}
-Once we are able to lock in the best text prompt using the above strategy, we will use that pa
-
-
-
-To support localization (RQ2), we compute anomaly scores on spatial subsets of the image. Let $M_p \in \{0,1\}^{H\times W}$ denote a binary mask for patch/region $p$ (defined either on pixels or on the corresponding latent grid). For a given timestep $t$ and noise draw $\varepsilon$, we compute a \emph{masked residual}:
+Let $z_0=\mathcal{E}(x_0)\in\mathbb{R}^{4\times h\times w}$ be the encoded latent. For a window size
+$p\times p$ (in latent coordinates) and stride $s$, define a set of window indices $\mathcal{I}$ and crops
+$z_0^{(i)}=\text{Crop}(z_0; i)$ for $i\in\mathcal{I}$. For each crop and timestep/noise draw, we compute
 \[
-S_p = \frac{1}{\sum M_p}\left\| M_p \odot \left(\varepsilon - \varepsilon_\theta(x_t,t,c)\right)\right\|_2^2,
+z^{(i)}_{t,k}=\sqrt{\bar{\alpha}_t}\, z^{(i)}_0 + \sqrt{1-\bar{\alpha}_t}\,\varepsilon^{(i)}_{t,k},\quad
+\varepsilon^{(i)}_{t,k}\sim\mathcal{N}(0,I),
 \]
-and aggregate across fixed timesteps $\mathcal{T}$ and $K$ Monte-Carlo draws as in the image-level score. This yields a patch-level anomaly map which we upsample to pixel space for evaluation.
+\[
+r^{(i)}_{t,k}(u,v)=\frac{1}{4}\left\|\varepsilon^{(i)}_{t,k}(:,u,v)-\varepsilon_\theta\!\left(z^{(i)}_{t,k},t,c\right)(:,u,v)\right\|_2^2,
+\]
+and average across timesteps and Monte-Carlo samples to obtain a window anomaly map
+\[
+R^{(i)}(u,v)=\frac{1}{|T|K}\sum_{t\in T}\sum_{k=1}^K r^{(i)}_{t,k}(u,v).
+\]
 
+To reduce boundary artifacts, we aggregate overlapping windows using a spatial weighting mask $w(u,v)$ (e.g., a cosine/Hann mask)
+and optionally only trust the central region of each window (ignore a border margin $m$). The full latent anomaly map is
+\[
+R(u,v)=\frac{\sum_{i\in\mathcal{I}} w_i(u,v)\, \text{Paste}\!\left(R^{(i)}\right)(u,v)}
+{\sum_{i\in\mathcal{I}} w_i(u,v)}.
+\]
+We upsample $R$ to image resolution (factor 8) to obtain a pixel-level anomaly heatmap.
 
-
-
-
-
-\textbf{Grid patches.} We partition the image into a fixed $G\times G$ grid and define one mask per tile. This produces uniform coverage and a predictable compute cost.
-
-\textbf{Region-based patches.} We generate candidate regions using a region proposal/segmentation method (e.g., SAM-based masks). Each region mask defines $M_p$. Overlapping regions are combined into a final pixel-level anomaly map by max-aggregation or by averaging scores per pixel across all covering regions.
-
-\textbf{ViT patch-token guided patches (proposal, not conditioning).} We use a ViT to obtain patch-token activations/attention heatmaps and select the top-$m$ most suspicious spatial locations as candidate patches. Importantly, the ViT tokens are \emph{not} passed into the frozen diffusion model; they only determine which spatial masks $M_p$ we score with diffusion residuals. This reduces compute by focusing diffusion scoring on likely-defective areas while keeping the diffusion model unchanged.
-
-\textbf{Image-level aggregation from patches.} To compare with whole-image scoring, we convert patch scores to a single image score using $\max_p S_p$ or top-$k$ averaging. We report both image-level metrics (e.g., AUROC) and localization metrics on the resulting anomaly map.
+For image-level anomaly detection, we will compare different reductions of $R$ such as mean$(R)$, max$(R)$, and top-$q\%$ mean
+(which is less sensitive to anomaly size). Patch parameters $(p,s,m)$ will be varied to study trade-offs between localization,
+stability, and computational cost.
 
 
 % ---------- 4. Novelty and impact ----------
