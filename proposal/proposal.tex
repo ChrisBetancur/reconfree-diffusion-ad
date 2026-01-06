@@ -81,15 +81,15 @@ If time permits, we will answer the following question as well: Do patch-based i
 \subsection{Research Approach and Methodology}
 
 \subsubsection{Overview}
-Baseline Model will utilize noise-prediction residual of a pretrained frozen diffusion model $(\varepsilon - \varepsilon_\theta(x,t))$ to determine anomalies without any patching.  The higher the difference between the predicted noise and the actual true noise used then the higher the chance the image has an anomaly.
+The diffusion anomaly detector that will be created will utilize noise-prediction residual of a pretrained frozen diffusion model $(\varepsilon - \varepsilon_\theta(x,t))$ to determine anomalies without any patching.  The higher the difference between the predicted noise and the actual true noise used then the higher the chance the image has an anomaly.
 
-For the baseline model and all other variants, will use the same fixed strategy in computing the anomaly detection score. We will fix the following:
+The anomal detector will need to define the following:
 \begin{enumerate}
-    \item Fix what timesteps we decide to compute the residuals from (e.g. fixed set of timesteps, fixed distribution, fixed single timestep)
-    \item Fix the number of times we compute a score for a given image. This is because given a single score computation, we might have an unlucky noise draw that could give us a false positive. So we compute the score multiple times and average the score to give a more accurate score. (Monte Carlo integration)
-    \item Fix how we compute the residual.
+    \item What timesteps we decide to compute the residuals from (e.g. fixed set of timesteps, fixed distribution, fixed single timestep)
+    \item The number of times we compute a score for a given image. This is because given a single score computation, we might have an unlucky noise draw that could give us a false positive. So we compute the score multiple times and average the score to give a more accurate score. (Monte Carlo integration)
+    \item How we compute the residual.
 \end{enumerate}
-This baseline model will have two variations: baseline 1 will have no prompts (pass empty string) and baseline 2 will have a fixed class of prompts. For both baselines we keep the same fixed strategy highlighted above. Using two baselines isolates the effect of prompt conditioning. We can determine how much of an effect prompts actually have in improving accuracy and it gives us an idea of how effective noise-prediction residuals are in predicting anomalies on their own.
+The anomaly detector will have two variations: baseline strategy will have no prompts (pass empty string) and the next variation of the strategy will have a fixed class of prompts. The baseline strategy and the variation that utilizes CLIP we keep the same fixed strategy highlighted above. This will help isolate the effect of prompt conditioning. We can determine how much of an effect prompts actually have in improving accuracy and it gives us an idea of how effective noise-prediction residuals are in predicting anomalies on their own.
 
 If time permits, we will have variant models that will use patching strategies. We will simply divide the image into various sized patches then feed them to the model. The affects of the patches and the different sizes patches will be analyzed along with comparing their performances to the baseline model.
 
@@ -99,13 +99,13 @@ The paper will utilize a industrial anomaly-detection benchmark dataset, MVTec A
 contains a set of images for training and another smaller set of images of testing. For this paper, we will use the testing dataset to help measure performance of the various models we used.
 
 \paragraph{Diffusion Model Usage}
-Let the pretrained diffusion model be a stable diffusion model where we specifically use epsilon-prediction. Recall when training a diffusion model, the forward noising process is used across a fixed set of timesteps $T$.
+Let the pretrained diffusion model be a stable diffusion model where we specifically use epsilon-prediction. Recall when training a diffusion model, the forward noising process is used across a fixed set of timesteps $\mathcal{T}$.
 
 Just like in the stable diffusion paper, let us define an encoder to encode images to latents $z_0=\mathcal{E}(x_0)$ where $x_0$ is the clean, original image. 
 Then we can introduce noise 
 \[z_t=\sqrt{\bar{\alpha}_t}z_0+\sqrt{1-\bar{\alpha}_t}\varepsilon\]
 
-at current timestep $t\in T$, $z_t$ is the noised latent of $z_0$ at the current timestep $t$ and $\varepsilon \sim \mathcal{N}(0,I)$.
+at current timestep $t\in \mathcal{T}$, $z_t$ is the noised latent of $z_0$ at the current timestep $t$ and $\varepsilon \sim \mathcal{N}(0,I)$.
 
 When using stable diffusion, the model will predict the noise we used in forward diffusion $\varepsilon_\theta(z_t, t, c)$, where $c$ is the text prompt for the stable diffusion model since it uses CLIP.
 During forward diffusion, will get sample noise from a normal distribution, $\varepsilon \sim \mathcal{N}(0,I)$ to help slowly corrupt the image.
@@ -115,15 +115,15 @@ S(x_0;c) = \mathbb{E}_{t,\varepsilon \sim \mathcal{N}(0,I)}
   \bigl[
     \frac{1}{d}\| \varepsilon - \varepsilon_\theta(z_t, t, c) \|^2
   \bigr]
-  = \frac{1}{|T|K}\sum_{t \in T} {\sum_{k=1}^{K}{
+  = \frac{1}{|T|K}\sum_{t \in \mathcal{T}} {\sum_{k=1}^{K}{
     \bigl[
     \frac{1}{d}\| \varepsilon_{t,k} - \varepsilon_\theta(z_{t,k}, t, c) \|^2
     \bigr]
   }}
 \]
-where $d$ is the number of elements in the latent, $K$ is the number of times we compute a score for a given image (Monte-Carlo integration) and we sample $t$ uniformly over $T$.
+where $d$ is the number of elements in the latent which is used to compute the MSE over all elements in the latent, $K$ is the number of times we compute a score for a given image (Monte-Carlo integration).
 
-So $S(x_0;c)$ is the score given to us by averaging the residuals for all timesteps we computed a residuals using epsilon-prediction. This allows us to get a single score for an image.
+So $S(x_0;c)$ is the score given to us by averaging the residuals for all timesteps in the set $\mathcal{T}$ we computed a residuals using epsilon-prediction. This allows us to get a single score for an image.
 
 Usually, this residual score is used to train a diffusion model but in this case, the model has already been trained. Instead, we use it as an indicator to determine whether the image inputted to the diffusion model has an anomaly or not. If the model is unable to predict
 the noise used in forward diffusion then we say it has a higher chance of having an anomaly. If the residual score $S$ given the original image and text prompt is larger then that means that the current image has a higher chance of an anomaly; otherwise it has a lower chance of an anomaly.
@@ -132,10 +132,7 @@ the noise used in forward diffusion then we say it has a higher chance of having
 
 \subsection{Experimental Design}
 
-\subsubsection{Global Evaluation Metrics}
-
-
-\subsubsection{Experiments on Epsilon-Residual}
+\subsubsection{Evaluation Protocol}
 To analyze the effectivness of the noise residual, we will use the baseline model 1 where the timestep strategy,
 the number of Monte-Carlo samples, how the residual is computed are fixed and all text prompts used are empty.
 AUROC/AUPRC will be then applied to help evaluate the performance but we need to also compute how stable the the model is.
@@ -158,6 +155,74 @@ For each rerun $r$, we will compute all scores using Monte Carlo and then will b
 Then from all of the reruns, we can compute the mean $\mu_{AUROC}, \mu_{AUPRC}$ and the standard deviation $\sigma_{AUROC}, \sigma_{AUPRC}$. We also compute the spread $W_{AUROC}=p95(AUROC)-p5(AUROC)$ and $W_{AUPRC}=p95(AUPRC)-p5(AUPRC)$ where $p5$ and $p95$ denote the 5th and 95th percentiles across reruns. This
 way we are eliminating the extreme outliers. Based on these three metrics, we can study how stable this model is in detecting anomalies along with how accurate it is. 
 
+This is how we will evaluate the following experiments, we will evaluate based on performance and stability.
+
+\subsubsection{Experiments on Feasibility of Noise-Residual in Anomaly Detection}
+The goal for this experiment is to establish whether a frozen- pretrained diffusion model using noise-residuals as the anomaly score.
+For this, we will need to commit to a fixed set of configurations:
+\begin{enumerate}
+    \item Fix the timestep strategy 
+    \item Fix the number of times we compute a score for a given image (Number of Monte Carlo trial runs)
+    \item Fix how to residual is computed
+\end{enumerate}
+
+In this experiment, we will use the baseline strategy highlighted in the overview where we will not use text prompts (empty string prompts will be used) to isolate the effect of the noise-residual scores.
+For the residual computation, we will utilize MSE which was referenced in the overview:
+\[\frac{1}{d}\| \varepsilon_{t,k} - \varepsilon_\theta(z_{t,k}, t, c) \|^2\]
+
+We will fix the number of Monte Carlo trial runs to $K=8$ because it is a reasonably high number to determine stability via our evaluation protocal.
+The timestep strategy will consist of picking timesteps evenly between the constraint $t_{min}=0.2T$ and $t_{max}=0.8T$ where $T=$ is the max number of timesteps, which is represented by:
+\[\mathcal{T}=\{ t_j\in {1,2,...,T} \mid round(t_j=0.2T+(j-1)\frac{0.8T-0.2T}{m-1}), j=1,2,...,m\} \]
+where we round $t_j$ to the nearest integer and $m$ is the number of timesteps we want to sample. What this does is between each sample is the midpoint between two other samples timesteps.
+
+The reason why we define the min and max is because we want to avoid extreme ends of the diffusion process. If the timestep $t$ we choose is very small, the latent will be very close to the original so the residuals scores will reflect that so it may give us false positives.
+If the timestep $t$ is the large then it may have the opposite effect where it almost pure noise so the residual score may give us false negatives.
+
+These strategies are not defined to be the best and most optimal, they are defined so that we can measure and study how well the noise-residual is at detecting anomalies. 
+After fixing the configuration used, we will then evaluate the performance using the protocol which will help us to answer RQ1.
+
+
+\subsubsection{Experiments on Different Configurations}
+To study different design choices, we will start by using the same baseline configuration for the first experiment but change only the one factor we are studying for.
+There will three experiments done because we will study the effects of different timestep strategies, number of Monte Carlo runs, and how the residual are computed.
+
+\paragraph{Experiment on Number of Monte Carlo Runs} The experiment will start by fixing the following by copying the baseline strategies:
+\begin{enumerate}
+    \item Timestep strategy: \[\mathcal{T}=\{ t_j\in {1,2,...,T} \mid round(t_j=0.2T+(j-1)\frac{0.8T-0.2T}{m-1}), j=1,2,...,m\} \]
+    \item How to residual is computed: \[\frac{1}{d}\| \varepsilon_{t,k} - \varepsilon_\theta(z_{t,k}, t, c) \|^2\]
+\end{enumerate}
+then we will study $K \in {1,4,8,16}$ and if enough computational power, we can compute $K \in {1,2,4,8,16,32}$.
+
+\paragraph{Experiment on Timestep Design Choices} Now we will fix the following design choices:
+\begin{enumerate}
+    \item Fix the $K=8$
+    \item How to residual is computed: \[\frac{1}{d}\| \varepsilon_{t,k} - \varepsilon_\theta(z_{t,k}, t, c) \|^2\]
+\end{enumerate}
+then we will test different timestep strategies given that $T$ is the max number of timesteps.
+\begin{enumerate}
+  \item Test the baseline strategy and test the following $m\in{2,5,10,15}$ (this will vary once again due to computational cost)
+  \item Test only timesteps $t$ that satisfy, $t=round(nT)$ where $n\in(0,1)$. We can test 3 different candidates for the knob $n\in{0.2,0.5.8}$
+  \item Test only timesteps $t$ that satisfy, $t=round(nT)$ and $t=round(mT)$ where $n,m\in(0,1)$. We can test 3 different candidates for the knob $n\in{0.2,0.5.8}$
+\end{enumerate}
+
+\paragraph{Experiment on Noise-Residual} Now we will fix the following design choices:
+\begin{enumerate}
+    \item Fix the $K=8$
+    \item Timestep strategy: \[\mathcal{T}=\{ t_j\in {1,2,...,T} \mid round(t_j=0.2T+(j-1)\frac{0.8T-0.2T}{m-1}), j=1,2,...,m\} \]
+\end{enumerate}
+then we will test different noise-residual strategies.
+\begin{enumerate}
+    \item MSE: $\mathbb{E}_{t,\varepsilon}\bigl[\frac{1}{d}\| \varepsilon - \varepsilon_\theta(z_t, t, c) \|^2\bigr]$
+    \item MAE: $\frac{1}{d}\left\|\varepsilon_{t,k}-\varepsilon_\theta(z_{t,k},t,c)\right\|_1$
+    \item Huber: $\frac{1}{d}\sum_{i=1}^{d}\begin{cases}\frac{1}{2}e_{t,k,i}^2, & |e_{t,k,i}|\le \delta\\[4pt]\delta\left(|e_{t,k,i}|-\frac{1}{2}\delta\right), & |e_{t,k,i}|>\delta\end{cases}$
+\end{enumerate}
+
+MAE and Huber are chosen because MAE is less sensitive to extreme outliers (MSE squares the result and MAE does not) and Huber is the best both worlds where it squares the residual if it is below a certain threshold $\delta=1$ (this threshold will be fixed).
+
+These mini experiments will alow us to further understand the effect that these design choices may have in detecting anomalies further answering RQ2. 
+
+
+
 
 \subsubsection{Experiments on CLIP Text Prompts}
 Stable Diffusion conditions the denoiser via text embeddings $c$ produced by a frozen text encoder (CLIP/OpenCLIP, depending on the Stable Diffusion checkpoint). For each image, we compute $c=\text{TextEnc}(\text{prompt})$ and pass $c$ to the U-Net through cross-attention.
@@ -175,38 +240,7 @@ Once we compute the performances of all sets of prompts, we can compare how accu
 AUROC/AUPRC (will be used in ) will help us determine how well and accurate a given string prompt set performed compared to the rest where we can select and use the best one for the next experiments. Most importantly, we can also measure how significant of an impact the text prompt had versus without one (empty string prompt).
 This will help us answer RQ3 because we will be able to measure the sensitivity of prompt effectivness in anomaly detection.
 
-\subsubsection{Experiments on Patching Methods}
 
-Whole-image residual scoring can dilute small defects when the anomaly occupies a small spatial fraction of the image.
-To improve localization and image-level detection, we will evaluate window-based (patch-based) residual scoring, inspired by
-sliding-window aggregation strategies used in patch-based anomaly methods.
-
-Let $z_0=\mathcal{E}(x_0)\in\mathbb{R}^{4\times h\times w}$ be the encoded latent. For a window size
-$p\times p$ (in latent coordinates) and stride $s$, define a set of window indices $\mathcal{I}$ and crops
-$z_0^{(i)}=\text{Crop}(z_0; i)$ for $i\in\mathcal{I}$. For each crop and timestep/noise draw, we compute
-\[
-z^{(i)}_{t,k}=\sqrt{\bar{\alpha}_t}\, z^{(i)}_0 + \sqrt{1-\bar{\alpha}_t}\,\varepsilon^{(i)}_{t,k},\quad
-\varepsilon^{(i)}_{t,k}\sim\mathcal{N}(0,I),
-\]
-\[
-r^{(i)}_{t,k}(u,v)=\frac{1}{4}\left\|\varepsilon^{(i)}_{t,k}(:,u,v)-\varepsilon_\theta\!\left(z^{(i)}_{t,k},t,c\right)(:,u,v)\right\|_2^2,
-\]
-and average across timesteps and Monte-Carlo samples to obtain a window anomaly map
-\[
-R^{(i)}(u,v)=\frac{1}{|T|K}\sum_{t\in T}\sum_{k=1}^K r^{(i)}_{t,k}(u,v).
-\]
-
-To reduce boundary artifacts, we aggregate overlapping windows using a spatial weighting mask $w(u,v)$ (e.g., a cosine/Hann mask)
-and optionally only trust the central region of each window (ignore a border margin $m$). The full latent anomaly map is
-\[
-R(u,v)=\frac{\sum_{i\in\mathcal{I}} w_i(u,v)\, \text{Paste}\!\left(R^{(i)}\right)(u,v)}
-{\sum_{i\in\mathcal{I}} w_i(u,v)}.
-\]
-We upsample $R$ to image resolution (factor 8) to obtain a pixel-level anomaly heatmap.
-
-For image-level anomaly detection, we will compare different reductions of $R$ such as mean$(R)$, max$(R)$, and top-$q\%$ mean
-(which is less sensitive to anomaly size). Patch parameters $(p,s,m)$ will be varied to study trade-offs between localization,
-stability, and computational cost.
 
 
 % ---------- 4. Novelty and impact ----------
