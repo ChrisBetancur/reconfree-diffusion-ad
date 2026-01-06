@@ -58,6 +58,47 @@
 % ---------- 2. Background and Related Work ----------
 \section{Background and Related Work}
 
+\subsection{Industrial Visual Anomaly Detection}
+Industrial visual anomaly detection (AD) aims to identify whether a test image deviates from a notion of \emph{normality}, and often also to localize anomalous regions at the pixel or patch level. In many industrial settings, anomalies are rare, diverse, and costly to label, so the dominant benchmark setting is \emph{one-class} or \emph{unsupervised} AD: training uses only normal examples and evaluation is performed on a test set containing both normal and anomalous images. The MVTec AD dataset \cite{bergmann2019mvtec} is a widely used benchmark for this setting, spanning multiple object and texture categories and reporting image-level detection and (optionally) pixel-level localization.
+
+Most modern industrial AD pipelines share two practical constraints: (i) \emph{limited} normal training data per category (relative to typical large-scale recognition datasets), and (ii) a need for methods that generalize across diverse defect types without relying on defect-specific supervision. These constraints motivate approaches that leverage pretrained representations (e.g., ImageNet or foundation-model features), or pretrained generative models, rather than training large models from scratch.
+
+\subsection{Feature-Embedding Methods with Pretrained Backbones}
+A strong and widely adopted paradigm for industrial AD is to represent images by deep features extracted from pretrained networks and then detect anomalies as deviations in feature space. PaDiM \cite{defard2020padim} models the distribution of patch embeddings (often using a Gaussian model per spatial location) and scores anomalies by low likelihood under the learned normal embedding distribution. SPADE \cite{cohen2021spade} uses nearest-neighbor retrieval of similar normal images and computes multi-resolution correspondences to produce localization maps. PANDA \cite{reiss2021panda} studies how adapting pretrained features to the one-class setting can improve detection, while also noting collapse risks when fine-tuning on normal-only data. PatchCore \cite{roth2022patchcore} combines patch-level features with a memory bank and coreset subsampling to enable efficient nearest-neighbor scoring, and is a common high-performing baseline for both detection and localization.
+
+These embedding-based methods are typically fast at inference (relative to iterative generative sampling) and often achieve strong performance on MVTec AD. However, they rely on the choice of pretrained backbone and on design decisions such as which layers to use, how to aggregate patch scores, and how to store/approximate memory banks. They also do not directly model the image generation process; instead, they treat anomalies as outliers in a learned representation space.
+
+\subsection{Reconstruction- and Synthesis-Based Anomaly Detection}
+Another major family of approaches detects anomalies via \emph{reconstruction}: a model is trained to reconstruct normal images, and anomalies are expected to yield higher reconstruction error. Classical versions include autoencoders and GAN-based variants, while more recent methods incorporate stronger inductive biases for industrial defects. For example, discriminative reconstruction-based approaches such as DRAEM \cite{zadrozny2021draem} use synthetic anomaly generation during training and a reconstruction-plus-segmentation objective to improve localization.
+
+Reconstruction-based approaches can fail when the model generalizes too well and reconstructs anomalous content (reducing error), or when reconstructions drift to a different plausible normal mode that is not consistent with the input (creating false positives in subtle regions). These limitations are directly relevant to diffusion-based AD methods that rely on iterative denoising and reconstruction.
+
+\subsection{Self-Supervised Discriminative Training for Industrial AD}
+Self-supervised and distillation-based methods aim to learn features that separate normal from abnormal without explicit anomaly labels. CutPaste \cite{li2021cutpaste} synthesizes pseudo-anomalies by cutting and pasting patches to create a pretext discrimination task. STFPM \cite{wang2021stfpm} and related student--teacher approaches train a student network to match a teacher's representations on normal data and treat mismatches as anomalies. SimpleNet \cite{liu2023simplenet} proposes a lightweight design that can be competitive on industrial AD benchmarks.
+
+These methods often require per-category training and careful augmentation or training recipe choices. They serve as relevant baselines because your proposal targets \emph{zero-shot} performance with a frozen foundation model rather than per-category training.
+
+\subsection{Vision--Language Models and Prompting for Zero-/Few-Shot AD}
+Foundation models such as CLIP \cite{radford2021clip} enable zero-shot recognition via text prompts, and this has recently been extended to anomaly detection. WinCLIP \cite{jeong2023winclip} proposes a window/patch-based scoring strategy and a compositional prompt ensemble to perform zero-/few-shot anomaly classification and segmentation on industrial datasets. AA-CLIP \cite{ma2025aaclip} argues that vanilla CLIP is ``anomaly-unaware'' and introduces explicit normal/abnormal semantic anchors and controlled adaptation mechanisms to improve discrimination and localization.
+
+These works show that prompt design (templates, state words, and specificity) can materially affect anomaly detection performance, which motivates your RQ3 (prompt sensitivity) even when the underlying diffusion model is frozen. They also provide precedent for patch-based inference and aggregation strategies (image-level vs window-level vs patch-level), which aligns with your optional patch-based extension.
+
+\subsection{Diffusion Models and Latent Diffusion Foundations}
+Diffusion models learn to reverse a gradual noising process by training a denoiser to predict either the added noise ($\varepsilon$-prediction), the clean data, or a related parameterization \cite{ho2020ddpm,nichol2021improved,song2021sde}. Latent Diffusion Models (LDMs) \cite{rombach2022ldm} make diffusion practical for high-resolution imagery by running the diffusion process in a learned latent space produced by an autoencoder, and Stable Diffusion is a widely used instance of this approach with text conditioning through a frozen text encoder and cross-attention.
+
+Your proposal leverages the fact that diffusion denoisers are trained with an explicit noise-prediction objective. This makes the \emph{noise-prediction residual} a natural candidate signal to reuse at inference time without training on the target AD dataset.
+
+\subsection{Diffusion Models for Anomaly and Out-of-Distribution Detection}
+Diffusion-based anomaly detection methods most commonly follow a reconstruction-style pipeline: perturb an input towards an intermediate noise level and then iteratively denoise to produce a ``normal'' reconstruction; anomalies are scored by reconstruction error or related discrepancies. AnoDDPM \cite{wyatt2022anoddpm} studies DDPMs for anomaly detection and uses partial diffusion with structured noise choices. DiffAD \cite{zhang2023diffad} proposes an LDM-based reconstruction pipeline for industrial surface anomalies and introduces conditioning and architectural modifications to improve reconstruction-based scoring and localization.
+
+Beyond industrial AD, diffusion models have also been studied for out-of-distribution detection, often using the perspective that diffusion behaves like a denoising autoencoder with a controllable bottleneck determined by noise level \cite{graham2023ddpمود}. Related approaches such as diffusion inpainting for OOD detection (e.g., masking and mapping to the in-domain manifold) further highlight that diffusion models can act as ``projectors'' onto the training distribution \cite{liu2023lmd}.
+
+A limitation shared by many diffusion-AD methods is computational cost: iterative denoising requires multiple network evaluations per image and introduces additional design knobs (e.g., which noise level to start from). This has motivated reconstruction-free or single-/few-step variants. For example, InvAD \cite{sakai2025invad} proposes a reconstruction-free formulation based on latent inversion and likelihood under the prior, and RADAR \cite{moradi2025radar} targets single-step reconstruction-free anomaly detection and segmentation.
+
+\subsection{Positioning of the Proposed Work}
+In contrast to (i) feature-space nearest-neighbor methods (which do not use generative denoising dynamics), and (ii) diffusion reconstruction pipelines (which depend on iterative sampling and reconstruction fidelity), this proposal investigates whether a \emph{frozen, pretrained} diffusion model can provide a useful anomaly score directly from the \emph{noise-prediction residual} in latent space. The core hypothesis is that anomalies will induce systematically larger denoising residuals under certain timestep selections and aggregation strategies, without requiring RGB-space reconstructions. This focuses the study on reliability/stability of the residual-based score (RQ2) and on whether text-conditioning improves or destabilizes scoring (RQ3), while maintaining a zero-shot setting (RQ1).
+
+
 % ---------- 3. Detailed proposal ----------
 \section{Detailed Proposal}
 
@@ -76,7 +117,6 @@ The following are the research questions for this investigation:
 \end{enumerate}
 
 If time permits, we will answer the following question as well: Do patch-based inference strategies improve anomaly localization and detection accuracy over whole-image scoring?
-
 
 \subsection{Research Approach and Methodology}
 

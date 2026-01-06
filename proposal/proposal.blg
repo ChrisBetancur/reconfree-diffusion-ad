@@ -3,9 +3,29 @@ Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
 The top-level auxiliary file: proposal.aux
 The style file: apalike.bst
 Database file #1: references.bib
+Warning--I didn't find a database entry for "defard2020padim"
+Warning--I didn't find a database entry for "cohen2021spade"
+Warning--I didn't find a database entry for "reiss2021panda"
+Warning--I didn't find a database entry for "roth2022patchcore"
+Warning--I didn't find a database entry for "zadrozny2021draem"
+Warning--I didn't find a database entry for "li2021cutpaste"
+Warning--I didn't find a database entry for "wang2021stfpm"
+Warning--I didn't find a database entry for "liu2023simplenet"
+Warning--I didn't find a database entry for "radford2021clip"
+Warning--I didn't find a database entry for "jeong2023winclip"
+Warning--I didn't find a database entry for "ma2025aaclip"
+Warning--I didn't find a database entry for "ho2020ddpm"
+Warning--I didn't find a database entry for "nichol2021improved"
+Warning--I didn't find a database entry for "song2021sde"
+Warning--I didn't find a database entry for "wyatt2022anoddpm"
+Warning--I didn't find a database entry for "zhang2023diffad"
+Warning--I didn't find a database entry for "graham2023ddpمود"
+Warning--I didn't find a database entry for "liu2023lmd"
+Warning--I didn't find a database entry for "sakai2025invad"
+Warning--I didn't find a database entry for "moradi2025radar"
 You've used 6 entries,
             1935 wiz_defined-function locations,
-            502 strings with 4597 characters,
+            522 strings with 4888 characters,
 and the built_in function-call counts, 2186 in all, are:
 = -- 201
 > -- 91
@@ -44,3 +64,4 @@ warning$ -- 0
 while$ -- 14
 width$ -- 0
 write$ -- 76
+(There were 20 warnings)

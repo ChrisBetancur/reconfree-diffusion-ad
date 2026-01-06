@@ -1,14 +1,14 @@
 # Fdb version 4
-["bibtex proposal"] 1767682374.48107 "proposal.aux" "proposal.bbl" "proposal" 1767682374.74193 0
+["bibtex proposal"] 1767717221.49428 "proposal.aux" "proposal.bbl" "proposal" 1767717221.74958 0
   "./references.bib" 1767682329.33802 1600 395c150e92204bf48e71b6a36fc6ed8d ""
   "/usr/local/texlive/2025basic/texmf-dist/bibtex/bst/base/apalike.bst" 1292289607 24635 604dafcc79f521a11ea73e506e1fbd98 ""
-  "proposal.aux" 1767682374.67791 2530 a14282ff300c186b2f9a61cd97bd8058 "pdflatex"
+  "proposal.aux" 1767717221.68536 4259 5dfa31838a2df3ad7b4d20322be58dec "pdflatex"
   (generated)
   "proposal.bbl"
   "proposal.blg"
   (rewritten before read)
-["pdflatex"] 1767682374.49476 "/Users/betama/UNI_YEAR5/reconfree-diffusion-ad/proposal/proposal.tex" "proposal.pdf" "proposal" 1767682374.74201 0
-  "/Users/betama/UNI_YEAR5/reconfree-diffusion-ad/proposal/proposal.tex" 1767682373.17593 16878 94ac706c64f768cac2716104abf9b5de ""
+["pdflatex"] 1767717221.52316 "/Users/betama/UNI_YEAR5/reconfree-diffusion-ad/proposal/proposal.tex" "proposal.pdf" "proposal" 1767717221.7497 0
+  "/Users/betama/UNI_YEAR5/reconfree-diffusion-ad/proposal/proposal.tex" 1767717220.72441 26163 93920640e132f72724d5d737239cc1f0 ""
   "/usr/local/texlive/2025basic/texmf-dist/fonts/enc/dvips/newtx/ntx-ot1-tlf.enc" 1422827479 2083 60e36f8eac802fcaf19eabe2633b406e ""
   "/usr/local/texlive/2025basic/texmf-dist/fonts/tfm/public/cm/cmr12.tfm" 1136768653 1288 655e228510b4c2a1abe905c368440826 ""
   "/usr/local/texlive/2025basic/texmf-dist/fonts/tfm/public/newtx/NewTXMI.tfm" 1572128992 1408 ef71a9098da4d5a1a85b5920860b6731 ""
@@ -106,9 +106,9 @@
   "/usr/local/texlive/2025basic/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1767488706 418287 155d6c3c2035c2c7c90dc15e2958e98e ""
   "/usr/local/texlive/2025basic/texmf-var/web2c/pdftex/pdflatex.fmt" 1741448339 2663854 a6f6b8c904d47faabe5d94cfdac61310 ""
   "/usr/local/texlive/2025basic/texmf.cnf" 1741448314 628 81d1ada0f601fb1ffa62f1323192d946 ""
-  "proposal.aux" 1767682374.67791 2530 a14282ff300c186b2f9a61cd97bd8058 "pdflatex"
-  "proposal.bbl" 1767682374.49356 1427 8cf20e9a5b5ff3822df59d9e3d268ff9 "bibtex proposal"
-  "proposal.tex" 1767682373.17593 16878 94ac706c64f768cac2716104abf9b5de ""
+  "proposal.aux" 1767717221.68536 4259 5dfa31838a2df3ad7b4d20322be58dec "pdflatex"
+  "proposal.bbl" 1767717221.522 1427 8cf20e9a5b5ff3822df59d9e3d268ff9 "bibtex proposal"
+  "proposal.tex" 1767717220.72441 26163 93920640e132f72724d5d737239cc1f0 ""
   (generated)
   "proposal.aux"
   "proposal.log"
