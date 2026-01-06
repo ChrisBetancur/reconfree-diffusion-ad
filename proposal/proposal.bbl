@@ -1,0 +1,33 @@
+\begin{thebibliography}{}
+
+\bibitem[Bergmann et~al., 2019]{bergmann2019mvtec}
+Bergmann, P., Fauser, M., Sattlegger, D., and Steger, C. (2019).
+\newblock {MVTec AD} -- a comprehensive real-world dataset for unsupervised anomaly detection.
+\newblock In {\em Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)}.
+
+\bibitem[Davis and Goadrich, 2006]{davis2006prroc}
+Davis, J. and Goadrich, M. (2006).
+\newblock The relationship between precision-recall and {ROC} curves.
+\newblock In {\em Proceedings of the 23rd International Conference on Machine Learning (ICML)}.
+
+\bibitem[Fawcett, 2006]{fawcett2006roc}
+Fawcett, T. (2006).
+\newblock An introduction to {ROC} analysis.
+\newblock {\em Pattern Recognition Letters}, 27(8):861--874.
+
+\bibitem[Robert and Casella, 2004]{robert2004montecarlo}
+Robert, C.~P. and Casella, G. (2004).
+\newblock {\em Monte Carlo Statistical Methods}.
+\newblock Springer, 2 edition.
+
+\bibitem[Rombach et~al., 2022]{rombach2022ldm}
+Rombach, R., Blattmann, A., Lorenz, D., Esser, P., and Ommer, B. (2022).
+\newblock High-resolution image synthesis with latent diffusion models.
+\newblock In {\em Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)}.
+
+\bibitem[Unknown, 2024]{eccv2024_05481}
+Unknown (2024).
+\newblock Eccv 2024 paper id 05481.
+\newblock In {\em European Conference on Computer Vision (ECCV)}.
+
+\end{thebibliography}

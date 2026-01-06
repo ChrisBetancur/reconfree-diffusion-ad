@@ -96,7 +96,7 @@ If time permits, we will have variant models that will use patching strategies. 
 \subsubsection{Setup and Score Definition}
 \paragraph{Dataset}
 The paper will utilize a industrial anomaly-detection benchmark dataset, MVTec AD. MVTec AD dataset contains 5354 images where the images are divided into 15 different categories. Each category
-contains a set of images for training and another smaller set of images of testing. For this paper, we will use the testing dataset to help measure performance of the various models we used.
+contains a set of images for training and another smaller set of images of testing.
 
 \paragraph{Diffusion Model Usage}
 Let the pretrained diffusion model be a stable diffusion model where we specifically use epsilon-prediction. Recall when training a diffusion model, the forward noising process is used across a fixed set of timesteps $\mathcal{T}$.
@@ -135,7 +135,7 @@ the noise used in forward diffusion then we say it has a higher chance of having
 \subsubsection{Evaluation Protocol}
 To analyze the effectivness of the noise residual, we will use the baseline model 1 where the timestep strategy,
 the number of Monte-Carlo samples, how the residual is computed are fixed and all text prompts used are empty.
-AUROC/AUPRC will be then applied to help evaluate the performance but we need to also compute how stable the the model is.
+AUROC/AUPRC will be then applied to help evaluate the performance but we need to also compute how stable the anomaly detector is.
 
 The anomaly score is stochastic in nature due to how the score is computed which may give us false readings. 
 Let 
@@ -145,17 +145,21 @@ Let
   \bigr]\]
 be the ideal score we are trying to pursue. In the real world, we only obtain a finite-sample Monte-Carlo estimate of this expectation, denoted by $\hat{S}(x_0;c)$.
 If we run the method multiple times with different random seeds, we may obtain a seed such that $\hat{S}(x_0;c) \approx S(x_0;c)$, while other seeds can deviate more due to the stochastic nature of how the residual is computed.
-If the score $\hat{S}(x_0;c)$ is inconsistent and fluctuates across runs then this will lead to unstable AUROC/AUPRC results therefore the conclusions we derive from those results will be unreliable.
 
-We need a way to measure how reliable and stable the model is so we can determine if this method of anomaly detection is worth investigating.
-Let $r \in {1,2,...,R}$ be the rerun index and $R$ be the number of times we will evaluate the entire test set (same mode, same $K$, etc where only the randomness of the noise changes).
+To measure stability of the scoring procedure \emph{without using anomaly labels}, we will evaluate stability on the \emph{training split} (normal-only images). 
+This can be done without knowing the labels of the images, because what we are interested in is how much does the anomaly score vary, not if its correct.
+Let $r \in {1,2,...,R}$ be the rerun index and $R$ be the number of repeated scorings (same model, same $K$, same $\mathcal{T}$, etc where only the randomness of sampling changes). 
+For each normal training image $x$ we compute a vector of scores:
+\[
+\{\hat{S}^{(r)}(x;c)\}_{r=1}^{R}.
+\]
+We then compute per-image stability statistics:
+\[
+\mu_S(x)=\frac{1}{R}\sum_{r=1}^{R}\hat{S}^{(r)}(x;c), \quad
+\sigma_S(x)=\sqrt{\frac{1}{R-1}\sum_{r=1}^{R}\bigl(\hat{S}^{(r)}(x;c)-\mu_S(x)\bigr)^2}
+\]
 
-For each rerun $r$, we will compute all scores using Monte Carlo and then will be computed into AUROC/AUPRC at index $r$. Therefore, we should obtain vectors:
-\[\{AUROC^{(r)}\}^R_{r=1}, \{AUPRC^{(r)}\}^R_{r=1}\]
-Then from all of the reruns, we can compute the mean $\mu_{AUROC}, \mu_{AUPRC}$ and the standard deviation $\sigma_{AUROC}, \sigma_{AUPRC}$. We also compute the spread $W_{AUROC}=p95(AUROC)-p5(AUROC)$ and $W_{AUPRC}=p95(AUPRC)-p5(AUPRC)$ where $p5$ and $p95$ denote the 5th and 95th percentiles across reruns. This
-way we are eliminating the extreme outliers. Based on these three metrics, we can study how stable this model is in detecting anomalies along with how accurate it is. 
-
-This is how we will evaluate the following experiments, we will evaluate based on performance and stability.
+Based on these stability metrics (computed on train normals) alongside AUROC/AUPRC (computed on the test set), we can study how reliable the scoring procedure is and how accurate it is in detecting anomalies.
 
 \subsubsection{Experiments on Feasibility of Noise-Residual in Anomaly Detection}
 The goal for this experiment is to establish whether a frozen- pretrained diffusion model using noise-residuals as the anomaly score.
@@ -252,5 +256,6 @@ This will help us answer RQ3 because we will be able to measure the sensitivity 
 \section{References}
 \bibliographystyle{apalike}
 \bibliography{references}
+\nocite{*}
 
 \end{document}
