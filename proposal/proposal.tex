@@ -16,16 +16,23 @@
 \renewcommand{\headrulewidth}{0pt}
 \fancyhead[L]{(Page \thepage\ of \pageref{LastPage})}
 \fancyhead[R]{Betancur, Christopher}
+
+\fancyhfoffset[L]{0.75in}
+\fancyhfoffset[R]{0.75in}
+
 \setlength{\headheight}{14pt}
 
 % Ensure numbering up to two levels
 \setcounter{secnumdepth}{2}
 
+\newcommand{\absitem}[1]{\noindent\textbf{#1}\ }
+ 
+
 \begin{document}
 
 % ---------- Title Page (all centered) ----------
-\begin{titlepage}
-\centering
+\thispagestyle{fancy}
+\begin{center}
 
 {\Large \textbf{Noise-Residual Anomaly Detection with Frozen Diffusion Models}\par}
 \vspace{1.25em}
@@ -44,10 +51,12 @@
 {\large \today\par}
 \vspace{2.25em}
 
-{\large Supervisor: Dr.\ Yalda Mohsenzadeh\par}
-{\large Course Instructor: Professor N.\ H.\ Madhavji\par}
+{\large Project supervisor: Dr.\ Yalda Mohsenzadeh, Department of Computer Science\par}
+{\large Course instructor: Prof.\ N.\ H.\ Madhavji, Dept.\ of Computer Science\par}
 
-\end{titlepage}
+
+\end{center}
+\newpage
 
 
 % ---------- 1. Structured Abstract ----------
@@ -60,38 +69,30 @@ This proposal looks to answer whether noise-prediction residual of a frozen diff
 how do design choices such as timestep selection, number of noise draws, residual definition and 
 text-prompt conditioning affect detection accuracy and stability?
 
-\textbf{Principal idea(s):}
-We treat anomaly detection as a model-fit problem under the diffusion forward noising process: 
-if an image is out-of-distribution, the denoiser should predict the injected noise less accurately. 
-Given a clean image encoded to a latent, we sample Gaussian noise and timesteps and compute an anomaly score from 
-the mean squared error between true noise and predicted noise. We further test whether conditioning the denoiser 
-using a Contrastive Language--Image Pre-training (CLIP)-style text prompt changes residual-based anomaly sensitivity 
+Given a clean image encoded to a latent, Gaussian noise will be sampled on defined timesteps and then an anomaly score will be computed from 
+the residual between true noise and predicted noise. We further test whether conditioning the denoiser 
+using a Contrastive Language--Image Pre-training (CLIP)-style text prompt along with different design choices changes residual-based anomaly sensitivity 
 relative to an empty prompt.
 
-Anomaly detection 
-
-\textbf{Research Methodology:}
-This work is primarily an experimental Data Science study with a prototype scoring procedure. 
-Using MVTec AD, we compute one anomaly score per test image and evaluate image-level detection using area 
+Using MVTec AD dataset, one anomaly score is computed per test image and each anomaly score is evaluated image-level detection using area 
 under the receiver operating characteristic curve (AUROC) and area under the precision--recall curve (AUPRC). 
-Because scoring is stochastic, we also quantify score stability on the normal-only training split by repeating 
+Due to the stochastic nature of the score, the stability of the score is evaluated on training split by repeating 
 scoring under different random seeds and summarizing per-image variance. If time permits, we will test a simple 
 sliding-window patch variant that aggregates patch scores via top-$k$ pooling.
 
-\textbf{Anticipated type of results:}
-We expect quantitative results reporting detection performance and stability as a function of timesteps, number of noise draws, residual choice, and prompt templates.
+We expect results that quantify how well the anomaly detector performed and how stable the method is given the number of timesteps, 
+number of noise draws, residual choice, and prompt templates.
+The anticipated novelty is a training-free anomaly detector based on diffusion noise-residual scoring in latent space (no RGB reconstruction) along
+with an explicit study of prompt sensitivity and score stability using different design choices on an industrial dataset.
 
-\textbf{Anticipated Novelty:}
-The anticipated novelty is a training-free anomaly detector based on diffusion noise-residual scoring in latent space (no RGB reconstruction), plus an explicit study of prompt sensitivity and score stability.
+The scoring formulation, evaluation protocol, and experimental factors (timesteps, noise draws, prompt conditions, and optional patch aggregation) 
+have been specified and organized into a plan ready to be implemented.
+If successful, this thesis will provide one way to repurpose pretrained diffusion models for industrial anomaly detection in a zero-shot setting, 
+and clarifies when prompt conditioning, design choices helps or hurts reliability.
 
-\textbf{Progress thus far:}
-The scoring formulation, evaluation protocol, and experimental factors (timesteps, noise draws, prompt conditions, and optional patch aggregation) have been specified and organized into an implementable plan.
-
-\textbf{Anticipated impact of results:}
-If successful, this work provides a simple way to repurpose pretrained diffusion models for industrial anomaly detection without task-specific training, and clarifies when prompt conditioning helps or hurts reliability.
-
-\textbf{Limitations:}
-Potential limitations include computational cost from repeated noise draws, sensitivity to diffusion checkpoint and prompt choice, and variance in scores due to stochastic sampling.
+Potential limitations include limited experimental coverage due to computational cost. We cannot sweep through all timestep strategies, timestep-set sizes, or number of
+noise draws so we evaluate only on a restricted subset of configuartions. Through the restricted subset of confugrations we attempt to provide as much coverage as possible given the 
+limited computational budget.
 
 
 
@@ -165,7 +166,7 @@ Just like in the stable diffusion paper, let us define an encoder to encode imag
 Then we can introduce noise 
 \[z_t=\sqrt{\bar{\alpha}_t}z_0+\sqrt{1-\bar{\alpha}_t}\varepsilon\]~\cite{ho2020ddpm}
 
-at current timestep $t\in \mathcal{T}$, $z_t$ is the noised latent of $z_0$ at the current timestep $t$ and $\varepsilon \sim \mathcal{N}(0,I)$.
+at current timestep $t\in \mathcal{T}$, $z_t$ is the noised latent of $z_0$ at the current timestep $t$ and $\varepsilon \sim \mathcal{N}(0,I)$. 
 
 When using stable diffusion, the model will predict the noise used in forward diffusion $\varepsilon_\theta(z_t, t, c)$, where $c$ is the text prompt for the stable diffusion model since it uses a CLIP-style text encoder.
 During forward diffusion, will get sample noise from a normal distribution, $\varepsilon \sim \mathcal{N}(0,I)$ to help slowly corrupt the image.
@@ -305,7 +306,7 @@ Multiple fixed text prompt sets (including the empty prompt set) will be made an
 we will have the same noise $\varepsilon_{t,k}$ applied and therefore helping reduce variance.
 
 Once we compute the performances of all sets of prompts, we can compare how accurate each set performed where we can determine. For every set of string prompts (including the empty string set), compute the residual score using a baseline model that does not use patches and then compute the AUROC/AUPRC.
-AUROC/AUPRC (will be used in ) will help us determine how well and accurate a given string prompt set performed compared to the rest where we can select and use the best one for the next experiments. Most importantly, we can also measure how significant of an impact the text prompt had versus without one (empty string prompt).
+AUROC/AUPRC (will be used in ) will help us determine how well and accurate a given string prompt set performed compared to the rest. Most importantly, we can also measure how significant of an impact the text prompt had versus without one (empty string prompt).
 This will help us answer RQ3 because we will be able to measure the sensitivity of prompt effectivness in anomaly detection.
 
 
