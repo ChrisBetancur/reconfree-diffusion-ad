@@ -15,6 +15,21 @@ Fawcett, T. (2006).
 \newblock An introduction to {ROC} analysis.
 \newblock {\em Pattern Recognition Letters}, 27(8):861--874.
 
+\bibitem[Ho et~al., 2020]{ho2020ddpm}
+Ho, J., Jain, A., and Abbeel, P. (2020).
+\newblock Denoising diffusion probabilistic models.
+\newblock In {\em Advances in Neural Information Processing Systems (NeurIPS)}, volume~33, pages 6840--6851.
+
+\bibitem[Jeong et~al., 2023]{winclip2023}
+Jeong, J., Park, Y., Choi, J., and Lee, K.~M. (2023).
+\newblock Winclip: Zero-/few-shot anomaly classification and segmentation.
+\newblock {\em arXiv preprint arXiv:2303.14814}.
+
+\bibitem[Radford et~al., 2021]{radford2021clip}
+Radford, A., Kim, J.~W., Hallacy, C., Ramesh, A., Goh, G., Agarwal, S., Sastry, G., Askell, A., Mishkin, P., Clark, J., Krueger, G., and Sutskever, I. (2021).
+\newblock Learning transferable visual models from natural language supervision.
+\newblock In {\em Proceedings of the 38th International Conference on Machine Learning (ICML)}, volume 139 of {\em Proceedings of Machine Learning Research}, pages 8748--8763. PMLR.
+
 \bibitem[Robert and Casella, 2004]{robert2004montecarlo}
 Robert, C.~P. and Casella, G. (2004).
 \newblock {\em Monte Carlo Statistical Methods}.
@@ -25,9 +40,9 @@ Rombach, R., Blattmann, A., Lorenz, D., Esser, P., and Ommer, B. (2022).
 \newblock High-resolution image synthesis with latent diffusion models.
 \newblock In {\em Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)}.
 
-\bibitem[Unknown, 2024]{eccv2024_05481}
-Unknown (2024).
-\newblock Eccv 2024 paper id 05481.
-\newblock In {\em European Conference on Computer Vision (ECCV)}.
+\bibitem[Str{\"a}ter et~al., 2024]{strater2024generalad}
+Str{\"a}ter, L. P.~J., Salehi, M., Gavves, E., Snoek, C. G.~M., and Asano, Y.~M. (2024).
+\newblock Generalad: Anomaly detection across domains by attending to distorted features.
+\newblock In {\em Computer Vision -- ECCV 2024}, volume 15095 of {\em Lecture Notes in Computer Science}, pages 448--465. Springer.
 
 \end{thebibliography}
