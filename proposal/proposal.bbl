@@ -25,6 +25,11 @@ Jeong, J., Park, Y., Choi, J., and Lee, K.~M. (2023).
 \newblock Winclip: Zero-/few-shot anomaly classification and segmentation.
 \newblock {\em arXiv preprint arXiv:2303.14814}.
 
+\bibitem[Li et~al., 2023]{Li_2023_ICCV}
+Li, A.~C., Prabhudesai, M., Duggal, S., Brown, E., and Pathak, D. (2023).
+\newblock Your diffusion model is secretly a zero-shot classifier.
+\newblock In {\em Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)}, pages 2206--2217.
+
 \bibitem[Radford et~al., 2021]{radford2021clip}
 Radford, A., Kim, J.~W., Hallacy, C., Ramesh, A., Goh, G., Agarwal, S., Sastry, G., Askell, A., Mishkin, P., Clark, J., Krueger, G., and Sutskever, I. (2021).
 \newblock Learning transferable visual models from natural language supervision.
@@ -40,9 +45,19 @@ Rombach, R., Blattmann, A., Lorenz, D., Esser, P., and Ommer, B. (2022).
 \newblock High-resolution image synthesis with latent diffusion models.
 \newblock In {\em Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)}.
 
+\bibitem[Sakai and Hasegawa, 2025]{Sakai2025ReconstructionFree}
+Sakai, S. and Hasegawa, T. (2025).
+\newblock Reconstruction-free anomaly detection with diffusion models via direct latent likelihood evaluation.
+\newblock {\em CoRR}, abs/2504.05662.
+
 \bibitem[Str{\"a}ter et~al., 2024]{strater2024generalad}
 Str{\"a}ter, L. P.~J., Salehi, M., Gavves, E., Snoek, C. G.~M., and Asano, Y.~M. (2024).
 \newblock Generalad: Anomaly detection across domains by attending to distorted features.
 \newblock In {\em Computer Vision -- ECCV 2024}, volume 15095 of {\em Lecture Notes in Computer Science}, pages 448--465. Springer.
+
+\bibitem[Zhang et~al., 2025]{Zhang2025DZAD}
+Zhang, T., Gao, L., Li, X., and Gao, Y. (2025).
+\newblock {DZAD:} diffusion-based zero-shot anomaly detection.
+\newblock In {\em AAAI-25, Sponsored by the Association for the Advancement of Artificial Intelligence, February 25 - March 4, 2025, Philadelphia, PA, USA}, pages 10131--10138. AAAI Press.
 
 \end{thebibliography}

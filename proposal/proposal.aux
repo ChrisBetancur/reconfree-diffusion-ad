@@ -7,17 +7,23 @@
 \citation{radford2021clip}
 \citation{winclip2023}
 \citation{winclip2023}
+\citation{Zhang2025DZAD}
+\citation{Li_2023_ICCV}
 \@writefile{toc}{\contentsline {subsection}{\numberline {2.2}Stable Diffusion Models and CLIP}{3}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {2.3}Patched-based Anomaly Detection (Optional)}{3}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {3}Detailed Proposal}{3}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Research Goal and Objectives}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.4}Noise-Residual Diffusion Anomaly Detection}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.5}Reconstruction-free Diffusion Anomaly Detection}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {3}Detailed Proposal}{4}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Research Goal and Objectives}{4}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Research Approach and Methodology}{4}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{Overview}{4}{}\protected@file@percent }
 \citation{bergmann2019mvtec}
 \citation{ho2020ddpm}
 \citation{rombach2022ldm}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Research Approach and Methodology}{4}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{Overview}{4}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{Setup and Score Definition}{4}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Dataset}{4}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{Setup and Score Definition}{5}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Implementation commitments (reproducibility)}{5}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Dataset}{5}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Diffusion Model Usage}{5}{}\protected@file@percent }
 \citation{ho2020ddpm}
 \citation{winclip2023}
 \citation{strater2024generalad}
@@ -25,33 +31,37 @@
 \citation{davis2006prroc}
 \citation{fawcett2006roc}
 \citation{davis2006prroc}
-\@writefile{toc}{\contentsline {paragraph}{Diffusion Model Usage}{5}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Patch-Based Variants (Optional)}{5}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Experimental Design}{5}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{Evaluation Protocol}{5}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Patch-Based Variants (Optional)}{6}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Experimental Design}{6}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{Evaluation Protocol}{6}{}\protected@file@percent }
 \citation{robert2004montecarlo}
 \citation{bergmann2019mvtec}
-\@writefile{toc}{\contentsline {subsubsection}{Experiments on Feasibility of Noise-Residual in Anomaly Detection}{6}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{Experiments on Different Configurations}{7}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Experiment on Number of Noise Draws ($K$)}{7}{}\protected@file@percent }
-\citation{rombach2022ldm}
+\@writefile{toc}{\contentsline {subsubsection}{Experiments on Feasibility of Noise-Residual in Anomaly Detection}{7}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{Experiments on Different Configurations}{8}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Experiment on Number of Noise Draws ($K$)}{8}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Experiment on Timestep Design Choices}{8}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Experiment on Noise-Residual}{8}{}\protected@file@percent }
+\citation{rombach2022ldm}
+\@writefile{toc}{\contentsline {paragraph}{Experiment on Noise-Residual}{9}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{Experiments on CLIP Text Prompts}{9}{}\protected@file@percent }
 \bibstyle{apalike}
 \bibdata{references}
+\@writefile{toc}{\contentsline {section}{\numberline {4}Novelty and Impact}{10}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Anticipated novelty}{10}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Anticipated impact}{10}{}\protected@file@percent }
 \bibcite{bergmann2019mvtec}{Bergmann et~al., 2019}
 \bibcite{davis2006prroc}{Davis and Goadrich, 2006}
 \bibcite{fawcett2006roc}{Fawcett, 2006}
 \bibcite{ho2020ddpm}{Ho et~al., 2020}
 \bibcite{winclip2023}{Jeong et~al., 2023}
+\bibcite{Li_2023_ICCV}{Li et~al., 2023}
 \bibcite{radford2021clip}{Radford et~al., 2021}
-\@writefile{toc}{\contentsline {subsubsection}{Experiments on CLIP Text Prompts}{9}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {4}Novelty and Impact}{9}{}\protected@file@percent }
 \bibcite{robert2004montecarlo}{Robert and Casella, 2004}
 \bibcite{rombach2022ldm}{Rombach et~al., 2022}
+\bibcite{Sakai2025ReconstructionFree}{Sakai and Hasegawa, 2025}
 \bibcite{strater2024generalad}{Str{\"a}ter et~al., 2024}
+\bibcite{Zhang2025DZAD}{Zhang et~al., 2025}
 \citation{*}
-\newlabel{LastPage}{{4}{10}{}{section.4}{}}
-\gdef\lastpage@lastpage{10}
+\newlabel{LastPage}{{4.2}{12}{}{subsection.4.2}{}}
+\gdef\lastpage@lastpage{12}
 \gdef\lastpage@lastpageHy{}
-\gdef \@abspage@last{10}
+\gdef \@abspage@last{12}
