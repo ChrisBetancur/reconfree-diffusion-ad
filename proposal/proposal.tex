@@ -77,8 +77,8 @@ relative to an empty prompt.
 Using MVTec AD dataset, one anomaly score is computed per test image and each anomaly score is evaluated image-level detection using area 
 under the receiver operating characteristic curve (AUROC) and area under the precision--recall curve (AUPRC). 
 Due to the stochastic nature of the score, the stability of the score is evaluated on training split by repeating 
-scoring under different random seeds and summarizing per-image variance. If time permits, we will test a simple 
-sliding-window patch variant that aggregates patch scores via top-$k$ pooling.
+scoring under different random seeds and summarizing per-image variance. If time permits, we may include a small exploratory 
+patch-based extension as a design choice to consider. However, the thesis evaluation focuses on whole-image scoring.
 
 We expect results that quantify how well the anomaly detector performed and how stable the method is given the number of timesteps, 
 number of noise draws, residual choice, and prompt templates.
@@ -151,7 +151,8 @@ The following are the research questions for this investigation:
     \item RQ3: Will text prompts improve the noise-residual anomaly detection compared to no prompt, and how sensitive is it to prompt specificity?
 \end{enumerate}
 
-If time permits, we will answer the following question as well: Do patch-based inference strategies improve anomaly localization and detection accuracy over whole-image scoring?
+If time permits, we will run an exploratory patch-based variant (sliding-window scoring with a simple aggregation rule) 
+and report and measure the impact it has on image-level detection as preliminary results.
 
 \subsection{Research Approach and Methodology}
 
@@ -170,27 +171,27 @@ If time permits, we will have variant models that will use patching strategies. 
 
 \subsubsection{Setup and Score Definition}
 \paragraph{Implementation commitments (reproducibility)}
-All diffusion scoring experiments will use a fixed pretrained Stable Diffusion checkpoint (\texttt{[CHECKPOINT NAME]}) 
-implemented via \texttt{[LIBRARY, e.g., diffusers]} version \texttt{[VERSION]}. 
-Images are preprocessed using the checkpoint's standard pipeline (resize/crop to the checkpoint's 
-native resolution, normalize to the VAE expected range), encoded to latents via the model VAE, 
-and scaled using the checkpoint's latent scaling convention. Forward noising is implemented using 
-the scheduler's noise-addition rule (i.e., using scheduler-provided $\alpha_t,\sigma_t$ or the 
-library's \texttt{add\_noise} routine) to ensure $z_t$ matches the model's training parameterization.
+All diffusion scoring experiments will use a fixed pretrained Stable Diffusion checkpoint
+(SD1.5).
+We will restrict to \emph{epsilon-prediction} checkpoints only: prior to any experiments, we will verify that the
+loaded pipeline scheduler configuration has \texttt{prediction\_type = "epsilon"} (as opposed to
+\texttt{"v\_prediction"}). Checkpoints that are configured for \texttt{"v\_prediction"} will be excluded rather
+than reinterpreted, to avoid parameterization mismatch.
 
-Let the U-Net output be $p_\theta(z_t,t,c)$ and let the configuration-defined prediction type be either $\varepsilon$-prediction or $v$-prediction. We compute residuals in $\varepsilon$-space:
+Images are preprocessed using the checkpoint's standard pipeline (resize/crop to the checkpoint's native resolution,
+normalize to the VAE expected range), encoded to latents via the model VAE, and scaled using the checkpoint's latent
+scaling convention. Forward noising is implemented using the scheduler's noise-addition rule (e.g., the library's
+\texttt{add\_noise} routine) to ensure $z_t$ matches the checkpoint's training parameterization.
+
+Let the U-Net output be $p_\theta(z_t,t,c)$, which (by the epsilon-prediction restriction above) represents
+$\hat{\varepsilon}_\theta(z_t,t,c)$. The per-sample residual is then
 \[
-\hat{\varepsilon}_\theta(z_t,t,c)=
-\begin{cases}
-p_\theta(z_t,t,c), & \text{if $\varepsilon$-prediction}\\
-\sigma_t z_t + \alpha_t \hat{v}_\theta(z_t,t,c), & \text{if $v$-prediction}
-\end{cases}
+s(t,k)=\frac{1}{d}\left\|\varepsilon_{t,k}-p_\theta(z_{t,k},t,c)\right\|^2.
 \]
-where $\alpha_t,\sigma_t$ are taken from the scheduler at timestep $t$. The per-sample residual is then
-\[
-s(t,k)=\frac{1}{d}\left\|\varepsilon_{t,k}-\hat{\varepsilon}_\theta(z_{t,k},t,c)\right\|^2.
-\]
-Unless explicitly studied as a factor, classifier-free guidance will be disabled (guidance scale $=1$) to avoid confounding prompt effects. Timestep sets $\mathcal{T}$ are defined by selecting $m$ evenly spaced indices from the scheduler's discrete timestep array, restricted to the middle portion of the schedule (20\%--80\% by index) for consistency across runs.
+Unless explicitly studied as a factor, classifier-free guidance will be disabled (guidance scale $=1$) to avoid
+confounding prompt effects. Timestep sets $\mathcal{T}$ are defined by selecting $m$ evenly spaced indices from the
+scheduler's discrete timestep array, restricted to the middle portion of the schedule (20\%--80\% by index) for
+consistency across runs.
 
 
 \paragraph{Dataset}
