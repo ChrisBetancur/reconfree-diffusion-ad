@@ -1,6 +1,15 @@
 from enum import Enum, auto
-from diffusers import StableDiffusionPipeline
+from diffusers import StableDiffusionPipeline, EulerDiscreteScheduler
 import torch
+import yaml
+
+from .util import CoreLog
+from tqdm.auto import tqdm
+from PIL import Image
+
+import inspect
+
+
 '''
 
 timesteps
@@ -13,22 +22,195 @@ image_size
 class ResidualDefinitionType (Enum):
     DEFAULT = auto()
 
-class StableDiffusion_AD:
-    def __init__(self,
-                 image_test_batch: list, 
-                 image_W: int, 
-                 image_H: int,
-                 timesteps: list,
-                 max_timesteps: int, 
-                 guidance_scale: float, 
-                 residualDefinitionType: ResidualDefinitionType
-                 ):
-        self.m_image_test_batch = image_test_batch
-        self.m_image_W = image_W
-        self.m_image_H = image_H
-        self.m_timesteps = timesteps
-        self.m_max_timesteps = max_timesteps
-        self.m_guidance_scale = guidance_scale
-        self.m_residualDefinitionType = residualDefinitionType
+class TimestepStrategy (Enum):
+    DEFAULT = auto()
 
-        self.m_pipe = 
+class StableDiffusion_AD:
+    def __init__(self, log: CoreLog):
+
+        self.log = log
+
+        log.info("===StableDiffusion AD Model Class===")
+        '''self.image_test_batch = image_test_batch # Need to implemented special logging for image batches
+
+        self.image_W = image_W
+        self.image_H = image_H
+        self.timesteps = timesteps # Need to implemented special logging for timestep batches
+        self.max_timesteps = max_timesteps
+        self.guidance_scale = guidance_scale
+        self.residualDefinitionType = residualDefinitionType
+
+        self.log.info(f"image_W: {self.image_W}")
+        self.log.info(f"image_H: {self.image_H}")
+        self.log.info(f"max_timesteps: {self.max_timesteps}")
+        self.log.info(f"guidance_scale: {self.guidance_scale}")
+        self.log.info(f"residualDefinitionType: {self.residualDefinitionType}")'''
+
+
+        self.pipe = None
+        self.generator = None
+
+        # Stable Diffusion Configurations
+        self.model_id = None
+        self.revision = None
+        self.torch_dtype = None
+        self.torch_device = None
+        self.seed = None
+        self.padding = None
+        self.max_length = None
+        self.truncation = None
+        self.return_tensors = None
+
+    def configure_ad(self, config_filepath: str) -> None:
+        self.log.info("StableDiffusion AD Model Configurations:")
+        with open("config.yaml", "r", encoding="utf-8") as f:
+            cfg = yaml.safe_load(f)
+
+        # model configs
+        self.model_id = cfg["model"]["model_id"]
+        self.revision = cfg["model"]["revision"]
+        self.torch_dtype = cfg["model"]["torch_dtype"]
+        self.torch_device = cfg["model"]["torch_device"]
+        self.seed = cfg["model"]["seed"]
+
+
+        # model tokenizer configs
+        self.padding = cfg["model_tokenizer"]["padding"]
+        self.max_length = cfg["model_tokenizer"]["max_length"]
+        self.truncation = cfg["model_tokenizer"]["truncation"]
+        self.return_tensors = cfg["model_tokenizer"]["return_tensors"]
+
+        self.log.info("StableDiffusion AD Model Configurations {")
+
+        self.log.info("model:")
+        self.log.info(f"    model_id: {self.pipe}")
+        self.log.info(f"    revision: {self.revision}")
+        self.log.info(f"    torch_dtype: {self.torch_dtype}")
+        self.log.info(f"    torch_device: {self.torch_device}")
+        self.log.info(f"    seed: {self.seed}")
+
+
+        self.log.info("model_tokenizer:")
+        self.log.info(f"    padding: {self.padding}")
+        self.log.info(f"    max_length: {self.max_length}")
+        self.log.info(f"    truncation: {self.truncation}")
+        self.log.info(f"    return_tensors: {self.return_tensors}")
+        self.log.info("}")
+
+
+        self.pipe = StableDiffusionPipeline.from_pretrained(
+            self.model_id,
+            revision = self.revision,
+            torch_dtype = self.torch_dtype, 
+        ).to(self.torch_device)
+
+        # CURRENT SCHEDULER IS NOT WORKING FOR CUSTOMIZED TIMESTEPS, MAYBE THIS WORKS?
+        # NEED TO RESEARCH THIS SCHEDULER and why latents = latents * self.pipe.scheduler.init_noise_sigma is used
+
+        self.pipe.scheduler = EulerDiscreteScheduler.from_config(self.pipe.scheduler.config)    
+
+        self.generator = torch.Generator(device=self.torch_device).manual_seed(self.seed)  # Seed generator to create the initial latent noise
+
+
+        
+    def compute_anomaly_scores(
+        self,
+        image_test_batch: list, 
+        image_W: int, 
+        image_H: int,
+        text_prompt_batch: list,
+        guidance_scale: float, 
+        residualDefinitionType: ResidualDefinitionType,
+    )->list:
+        self.log.info(f"image_W: {image_W}")
+        self.log.info(f"image_H: {image_H}")
+        self.log.info(f"guidance_scale: {guidance_scale}")
+        self.log.info(f"residualDefinitionType: {residualDefinitionType}")
+
+        if len(image_test_batch) != len(text_prompt_batch):
+            self.log.error(f"Batch Shape Mismatch, image_test_batch.size={len(image_test_batch)} does not match timestep_batch.size={len(timestep_batch)}")
+            raise RuntimeError(f"Batch Shape Mismatch, image_test_batch.size={len(image_test_batch)} does not match timestep_batch.size={len(timestep_batch)}")
+
+        text_input = self.pipe.tokenizer(
+            text_prompt_batch, 
+            padding = self.padding, 
+            max_length = self.pipe.tokenizer.model_max_length, 
+            truncation = self.truncation, 
+            return_tensors = self.return_tensors
+        )
+
+        # We disble gradient computation because we are not training, therefore not necessary to use (it will potentially improve efficiency).
+        with torch.no_grad():
+            # 3D text embedding is located in [0]
+            output = self.pipe.text_encoder(text_input.input_ids.to(self.torch_device))
+            text_embeddings = output[0]
+
+        max_length = text_input.input_ids.shape[-1]
+
+        text_prompt_batch_size = len(text_prompt_batch)
+
+        uncond_input = self.pipe.tokenizer(
+            [""] * text_prompt_batch_size, # empty prompts for ALL padding added
+            padding = self.padding, 
+            max_length = self.pipe.tokenizer.model_max_length, 
+            truncation = self.truncation, 
+            return_tensors = self.return_tensors
+        )
+
+        uncond_embeddings = self.pipe.text_encoder(uncond_input.input_ids.to(self.torch_device))[0]
+
+        text_embeddings = torch.cat([uncond_embeddings, text_embeddings])
+
+        latents = torch.randn(
+            (text_prompt_batch_size, self.pipe.unet.config.in_channels, image_H // 8, image_W // 8),
+            generator=self.generator,
+            device=self.torch_device,
+        )
+        latents = latents * self.pipe.scheduler.init_noise_sigma
+        self.log.info(f"init_noise_sigma={self.pipe.scheduler.init_noise_sigma}")
+
+        self.pipe.scheduler.set_timesteps(25) # working
+
+        # 
+        self.pipe.scheduler.set_timesteps(25, device=self.torch_device)
+        num_train = int(getattr(self.pipe.scheduler.config, "num_train_timesteps", 1000))
+        max_timesteps = num_train - 1
+        timestep_batch = torch.linspace(num_train - 1, 0, steps=25).round().to(torch.long).tolist()
+        '''
+        self.log.info(f"len(timestep_batch)={len(timestep_batch)}")
+        self.log.info(f"len(scheduler.timesteps)={len(self.pipe.scheduler.timesteps)}")
+        self.log.info(f"first/last scheduler.timesteps = {self.pipe.scheduler.timesteps[0]} ... {self.pipe.scheduler.timesteps[-1]}")
+        '''
+
+        for t in tqdm(self.pipe.scheduler.timesteps):
+            # expand the latents if we are doing classifier-free guidance to avoid doing two forward passes.
+            latent_model_input = torch.cat([latents] * 2) # If we use CFG then we will have double amount of embedding for each prompt.
+            # If we dont use CFG then comment out this code.
+
+            latent_model_input = self.pipe.scheduler.scale_model_input(latent_model_input, timestep=t)
+
+            # predict the noise residual
+            with torch.no_grad():
+                noise_pred = self.pipe.unet(latent_model_input, t, encoder_hidden_states=text_embeddings).sample
+
+            # perform guidance
+            noise_pred_uncond, noise_pred_text = noise_pred.chunk(2)
+            noise_pred = noise_pred_uncond + guidance_scale * (noise_pred_text - noise_pred_uncond)
+
+            # compute the previous noisy sample x_t -> x_t-1
+            latents = self.pipe.scheduler.step(noise_pred, t, latents).prev_sample
+        
+
+
+
+        # JUST FOR TESTING
+        latents = 1 / 0.18215 * latents
+        with torch.no_grad():
+            image = self.pipe.vae.decode(latents).sample
+
+        image = (image / 2 + 0.5).clamp(0, 1).squeeze()
+        image = (image.permute(1, 2, 0) * 255).to(torch.uint8).cpu().numpy()
+        image = Image.fromarray(image)
+        image.show()
+
+
