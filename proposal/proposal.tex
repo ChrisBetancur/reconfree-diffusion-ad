@@ -62,21 +62,21 @@
 % ---------- 1. Structured Abstract ----------
 \section{Structured Abstract}
 
-Anomaly detection in a industrial setting are used to identify defects through images. 
-There has been many models such as latent diffusion models that have been shown to be effective in detecting anomalies.
-This proposal invesitigates whether a frozen, pretrained stable diffusion model can provide a reliable, training-free anomaly score using the MVTec Anomaly Detection (MVTec AD) benchmark dataset.
-This proposal looks to answer whether noise-prediction residual of a frozen diffusion model be used as a zero-shot anomaly score on MVTec AD without image reconstruction, 
-how do design choices such as timestep selection, number of noise draws, residual definition and 
-text-prompt conditioning affect detection accuracy and stability?
+Anomaly detection in industrial settings is used to identify defects in images. 
+There have been many models that have been shown to be successful at detecting anomalies.
+This proposal investigates whether a frozen, pretrained Stable Diffusion model can provide a reliable, training-free anomaly score using the MVTec Anomaly Detection (MVTec AD) benchmark dataset.
+This proposal looks to answer whether the noise-prediction residual of a frozen diffusion model can be used as a zero-shot anomaly score on MVTec AD without image reconstruction, 
+and how design choices such as timestep selection, number of noise draws, residual definition, and 
+text-prompt conditioning affect detection accuracy and stability.
 
-Given a clean image encoded to a latent, Gaussian noise will be sampled on defined timesteps and then an anomaly score will be computed from 
+Given a clean image encoded into a latent, Gaussian noise will be sampled at defined timesteps and then an anomaly score will be computed from 
 the residual between true noise and predicted noise. We further test whether conditioning the denoiser 
-using a Contrastive Language--Image Pre-training (CLIP)-style text prompt along with different design choices changes residual-based anomaly sensitivity 
+using a Contrastive Language--Image Pre-training (CLIP)-style text prompt, along with different design choices, changes residual-based anomaly sensitivity 
 relative to an empty prompt.
 
-Using MVTec AD dataset, one anomaly score is computed per test image and each anomaly score is evaluated image-level detection using area 
+Using the MVTec AD dataset, one anomaly score is computed per test image and each anomaly score is evaluated for image-level detection using area 
 under the receiver operating characteristic curve (AUROC) and area under the precision--recall curve (AUPRC). 
-Due to the stochastic nature of the score, the stability of the score is evaluated on training split by repeating 
+Due to the stochastic nature of the score, the stability of the score is evaluated on the training split by repeating 
 scoring under different random seeds and summarizing per-image variance. If time permits, we may include a small exploratory 
 patch-based extension as a design choice to consider. However, the thesis evaluation focuses on whole-image scoring.
 
@@ -88,47 +88,47 @@ with an explicit study of prompt sensitivity and score stability using different
 The scoring formulation, evaluation protocol, and experimental factors (timesteps, noise draws, prompt conditions, and optional patch aggregation) 
 have been specified and organized into a plan ready to be implemented.
 If successful, this thesis will provide one way to repurpose pretrained diffusion models for industrial anomaly detection in a zero-shot setting, 
-and clarifies when prompt conditioning, design choices helps or hurts reliability.
+and clarify when prompt conditioning and design choices help or hurt reliability.
 
-Potential limitations include limited experimental coverage due to computational cost. We cannot sweep through all timestep strategies, timestep-set sizes, or number of
-noise draws so we evaluate only on a restricted subset of configuartions. Through the restricted subset of confugrations we attempt to provide as much coverage as possible given the 
+Potential limitations include limited experimental coverage due to computational cost. We cannot sweep through all timestep strategies, timestep-set sizes, or numbers of
+noise draws, so we evaluate only on a restricted subset of configurations. Through this restricted subset of configurations, we attempt to provide as much coverage as possible given the 
 limited computational budget.
+
 
 % ---------- 2. Background and Related Work ----------
 \section{Background and Related Work}
-
 \subsection{Industrial Visual Anomaly Detection}
 The MVTec Anomaly Detection (MVTec AD) dataset~\cite{bergmann2019mvtec} will be used to evaluate and test the anomaly detector.
-MVTec is a dataset used for benchmarking anomaly detection methods where it contains 5,354 high-resolution color images spanning 15 categories of different objects and textures.
-The dataset contains a training set where it contains defect free images from all categories while in the test set, it contains both anomalous and normal images.
+MVTec is a dataset used for benchmarking anomaly detection methods, and it contains 5,354 high-resolution color images spanning 15 categories of different objects and textures.
+The dataset contains a training set that contains defect-free images from all categories, while the test set contains both anomalous and normal images.
 
-Even though the methods described in this proposal are training-free/zero-shot, both training and test sets are used. The training set is not used for training, it will be used to help test stability and reliability of the anomaly detector.
+Even though the methods described in this proposal are training-free/zero-shot, both training and test sets are used. The training set is not used for training; it will be used to help test the stability and reliability of the anomaly detector.
 The test set will be used to report the actual performance of anomaly detection using different metrics.
 
 \subsection{Stable Diffusion Models and CLIP}
-The anomaly detection methods proposed utilize the stable diffusion models defined in the paper High-Resolution Image Synthesis with Latent Diffusion Models~\cite{rombach2022ldm} where the images are encoded into latents, text-prompt conditioning is used and the noise-residuals are computed.
-The text prompts are used for helping condition the stable diffusion model using a CLIP style text encoder ~\cite{radford2021clip}. CLIP consists of two pretrained encoders that encode images and text prompts respectively into embeddings which gives us the ability to compare and align text prompts with images.
-In stable diffusion, uses the CLIP-style encoder for the text prompt only so that it can be used to help guide the model to an image that best matches the text prompt given. 
-WinCLIP proposes using CLIP for anomaly detection in a zero-shot/few-shot setting and it reports that text prompts do affect anomaly detection ~\cite{winclip2023}.
+The anomaly detection methods proposed utilize the stable diffusion models defined in the paper High-Resolution Image Synthesis with Latent Diffusion Models~\cite{rombach2022ldm}, where the images are encoded into latents, text-prompt conditioning is used, and the noise-residuals are computed.
+The text prompts are used to help condition the stable diffusion model using a CLIP-style text encoder~\cite{radford2021clip}. CLIP consists of two pretrained encoders that encode images and text prompts, respectively, into embeddings, which gives us the ability to compare and align text prompts with images.
+Stable diffusion uses the CLIP-style encoder for the text prompt only so that it can be used to help guide the model to an image that best matches the text prompt given. 
+WinCLIP proposes using CLIP for anomaly detection in a zero-shot/few-shot setting, and it reports that text prompts do affect anomaly detection~\cite{winclip2023}.
 
-\subsection{Patched-based Anomaly Detection (Optional)}
-Industrial defects are often small and localized. Many people have devised ways to detect these small defects via patchs in response to this issue.
-In this proposal, patching is a secondary objective so we will only consider a simple sliding-window variant~\cite{winclip2023} that produces overlapping patches and aggregates their diffusion-residual scores using the same top-$K$ rule.
+\subsection{Patch-based Anomaly Detection (Optional)}
+Industrial defects are often small and localized. Many people have devised ways to detect these small defects via patches in response to this issue.
+In this proposal, patching is a secondary objective, so we will only consider a simple sliding-window variant~\cite{winclip2023} that produces overlapping patches and aggregates their diffusion-residual scores using the same top-$K$ rule.
 
 \subsection{Noise-Residual Diffusion Anomaly Detection}
 The proposal is related to DZAD, which proposes a diffusion-based zero-shot anomaly detection methodology 
-that uses noise-residuals and does not require additional prompt input, and evaluating
+that uses noise-residuals and does not require additional prompt input, and evaluates
 on MVTec AD~\cite{Zhang2025DZAD} and many other datasets.
-In contrast, this proposal investigates whether a \emph{frozen} pretrained diffusion model can produce a 
-reliable noise-residual anomaly score \emph{without any training or fine-tuning}, and systematically, it will 
+However, in this proposal, we investigate whether a \emph{frozen} pretrained diffusion model can produce a 
+reliable noise-residual anomaly score \emph{without any training or fine-tuning}, and will systematically 
 study design choices (timestep selection, number of noise draws, residual definition) as well as 
 the impact of text prompts in CLIP-style fashion.
-DZAD is not perfectly zero-shot because there still exists certain trained components for detection/localization. 
-The emphasis that DZAD is making is on isolating the noise-residual signal itself and quantifying both performance and score stability 
+DZAD is not perfectly zero-shot because there still exist certain trained components for detection/localization. 
+DZAD emphasizes isolating the noise-residual signal itself and quantifying both performance and score stability 
 under different configurations.
 
 \subsection{Reconstruction-free Diffusion Anomaly Detection}
-Your Diffusion Model is Secretly a Zero-Shot Classifier uses a frozen, pretrained Stable Diffusion model to perform zero-shot classification without any additional training~\cite{Li_2023_ICCV}.
+\emph{Your Diffusion Model is Secretly a Zero-Shot Classifier} uses a frozen, pretrained Stable Diffusion model to perform zero-shot classification without any additional training~\cite{Li_2023_ICCV}.
 Both this proposal and Li et al.\ use the noise-prediction residual as a scoring signal and examine design choices such as timestep selection and Monte Carlo averaging.
 However, this proposal applies the residual-based scoring mechanism to anomaly detection on MVTec AD rather than classification.
 It includes a more in-depth study of design choices, including different sets of text prompts and timestep strategies.
@@ -157,45 +157,36 @@ and report and measure the impact it has on image-level detection as preliminary
 \subsection{Research Approach and Methodology}
 
 \subsubsection{Overview}
-The diffusion anomaly detector that will be created will utilize noise-prediction residual of a pretrained frozen diffusion model $(\varepsilon - \varepsilon_\theta(x,t))$ to determine anomalies without any patching.  The higher the difference between the predicted noise and the actual true noise used then the higher the chance the image has an anomaly.
+The diffusion anomaly detector that will be created will utilize noise-prediction residual of a pretrained frozen diffusion model $(\varepsilon - \varepsilon_\theta(x,t))$ to determine anomalies without any patching.  The greater the difference between the predicted noise and the actual true noise used, the higher the chance the image has an anomaly.
 
-The anomal detector will need to define the following:
+The anomaly detector will need to define the following:
 \begin{enumerate}
     \item What timesteps we decide to compute the residuals from (e.g. fixed set of timesteps, fixed distribution, fixed single timestep)
     \item The number of times we compute a score for a given image. This is because given a single score computation, we might have an unlucky noise draw that could give us a false positive. So we compute the score multiple times and average the score to get a more stable estimate (averaging over $K$ independent noise draws).
     \item How we compute the residual.
 \end{enumerate}
-The anomaly detector will have two variations: baseline strategy will have no prompts (pass empty string) and the next variation of the strategy will have a fixed class of prompts. The baseline strategy and the variation that utilizes CLIP we keep the same fixed strategy highlighted above. This will help isolate the effect of prompt conditioning. We can determine how much of an effect prompts actually have in improving accuracy and it gives us an idea of how effective noise-prediction residuals are in predicting anomalies on their own.
+The anomaly detector will have two variations: baseline strategy will have no prompts (pass empty string) and the next variation of the strategy will have a fixed class of prompts. We keep the scoring procedure fixed across the baseline and the prompt-conditioned variant. This will help isolate the effect of prompt conditioning. We can determine how much of an effect prompts actually have in improving accuracy and it gives us an idea of how effective noise-prediction residuals are in predicting anomalies on their own.
 
-If time permits, we will have variant models that will use patching strategies. We will simply divide the image into various sized patches then feed them to the model. The affects of the patches and the different sizes patches will be analyzed along with comparing their performances to the baseline model.
+If time permits, we will have variant models that will use patching strategies. We will simply divide the image into various sized patches then feed them to the model. The effects of the patches and the different sizes patches will be analyzed along with comparing their performances to the baseline model.
 
 \subsubsection{Setup and Score Definition}
 \paragraph{Implementation commitments (reproducibility)}
 All diffusion scoring experiments will use a fixed pretrained Stable Diffusion checkpoint
 (SD1.5).
 We will restrict to \emph{epsilon-prediction} checkpoints only: prior to any experiments, we will verify that the
-loaded pipeline scheduler configuration has \texttt{prediction\_type = "epsilon"} (as opposed to
-\texttt{"v\_prediction"}). Checkpoints that are configured for \texttt{"v\_prediction"} will be excluded rather
-than reinterpreted, to avoid parameterization mismatch.
+loaded pipeline scheduler configuration has \texttt{prediction\_type = "epsilon"} (ensuring that we don't use
+\texttt{"v\_prediction"}).
 
-Images are preprocessed using the checkpoint's standard pipeline (resize/crop to the checkpoint's native resolution,
-normalize to the VAE expected range), encoded to latents via the model VAE, and scaled using the checkpoint's latent
-scaling convention. Forward noising is implemented using the scheduler's noise-addition rule (e.g., the library's
-\texttt{add\_noise} routine) to ensure $z_t$ matches the checkpoint's training parameterization.
-
-Let the U-Net output be $p_\theta(z_t,t,c)$, which (by the epsilon-prediction restriction above) represents
-$\hat{\varepsilon}_\theta(z_t,t,c)$. The per-sample residual is then
+Let the U-Net output be $\varepsilon_\theta(z_t, t, c)$, which (by the epsilon-prediction restriction above). The per-sample residual is then
 \[
-s(t,k)=\frac{1}{d}\left\|\varepsilon_{t,k}-p_\theta(z_{t,k},t,c)\right\|^2.
+s(t,k)=\frac{1}{d}\| \varepsilon - \varepsilon_\theta(z_t, t, c) \|^2
 \]
+where $t$ represents the timestep at which we compute the residual one and $k$ is the current run that is being computed.
 Unless explicitly studied as a factor, classifier-free guidance will be disabled (guidance scale $=1$) to avoid
-confounding prompt effects. Timestep sets $\mathcal{T}$ are defined by selecting $m$ evenly spaced indices from the
-scheduler's discrete timestep array, restricted to the middle portion of the schedule (20\%--80\% by index) for
-consistency across runs.
-
+confounding prompt effects. Timestep sets $\mathcal{T}$ will be clearly defined further in the following sections.
 
 \paragraph{Dataset}
-The paper will utilize a industrial anomaly-detection benchmark dataset, MVTec AD ~\cite{bergmann2019mvtec}. MVTec AD dataset contains 5354 images where the images are divided into 15 different categories. Each category
+The paper will utilize an industrial anomaly-detection benchmark dataset, MVTec AD ~\cite{bergmann2019mvtec}. MVTec AD dataset contains 5354 images where the images are divided into 15 different categories. Each category
 contains a set of images for training and another smaller set of images of testing.
 
 \paragraph{Diffusion Model Usage}
@@ -209,14 +200,14 @@ Then we can introduce noise
 at current timestep $t\in \mathcal{T}$, $z_t$ is the noised latent of $z_0$ at the current timestep $t$ and $\varepsilon \sim \mathcal{N}(0,I)$. 
 
 When using stable diffusion, the model will predict the noise used in forward diffusion $\varepsilon_\theta(z_t, t, c)$, where $c$ is the text prompt for the stable diffusion model since it uses a CLIP-style text encoder.
-During forward diffusion, will get sample noise from a normal distribution, $\varepsilon \sim \mathcal{N}(0,I)$ to help slowly corrupt the image.
+During forward diffusion, we sample noise from a normal distribution, $\varepsilon \sim \mathcal{N}(0,I)$ to help slowly corrupt the image.
 Given the true noise used in forward diffusion $\varepsilon$ and the predicted noise $\varepsilon_\theta(z_t, t, c)$, we will compute the residual score:
 \[
 S(x_0;c) = \mathbb{E}_{t,\varepsilon \sim \mathcal{N}(0,I)}
   \bigl[
     \frac{1}{d}\| \varepsilon - \varepsilon_\theta(z_t, t, c) \|^2
   \bigr]
-  = \frac{1}{|T|K}\sum_{t \in \mathcal{T}} {\sum_{k=1}^{K}{
+  = \frac{1}{|\mathcal{T}|K}\sum_{t \in \mathcal{T}} {\sum_{k=1}^{K}{
     \bigl[
     \frac{1}{d}\| \varepsilon_{t,k} - \varepsilon_\theta(z_{t,k}, t, c) \|^2
     \bigr]
@@ -236,7 +227,7 @@ score using methods such as top-$K$ pooling (mean of the $K$ highest patch score
 \subsection{Experimental Design}
 
 \subsubsection{Evaluation Protocol}
-To analyze the effectivness of the noise residual, we will use the baseline model 1 where the timestep strategy,
+To analyze the effectiveness of the noise residual, we will use the baseline model 1 where the timestep strategy,
 the number of noise draws ($K$), how the residual is computed are fixed and all text prompts used are empty.
 AUROC~\cite{fawcett2006roc} and AUPRC~\cite{davis2006prroc} will be then applied to help evaluate the performance but we need to also compute how stable the anomaly detector is.
 AUROC measures how well the anomaly scores rank anomalous images above normal images across many thresholds~\cite{fawcett2006roc}. 
@@ -267,7 +258,7 @@ We then compute per-image stability statistics:
 Based on these stability metrics (computed on train normals) alongside AUROC/AUPRC (computed on the test set), we can study how reliable the scoring procedure is and how accurate it is in detecting anomalies.
 
 \subsubsection{Experiments on Feasibility of Noise-Residual in Anomaly Detection}
-The goal for this experiment is to establish whether a frozen- pretrained diffusion model using noise-residuals as the anomaly score.
+The goal for this experiment is to establish whether a frozen, pretrained diffusion model using noise-residuals as the anomaly score.
 For this, we will need to commit to a fixed set of configurations:
 \begin{enumerate}
     \item Fix the timestep strategy 
@@ -279,8 +270,8 @@ In this experiment, we will use the baseline strategy highlighted in the overvie
 For the residual computation, we will utilize MSE which was referenced in the overview:
 \[\frac{1}{d}\| \varepsilon_{t,k} - \varepsilon_\theta(z_{t,k}, t, c) \|^2\]
 
-We will fix the number of noise draws per image to $K=8$ because it is a reasonably high number to determine stability via our evaluation protocal.
-The timestep strategy will consist of picking timesteps evenly between the constraint $t_{min}=0.2T$ and $t_{max}=0.8T$ where $T=$ is the max number of timesteps, which is represented by:
+We will fix the number of noise draws per image to $K=8$ because it is a reasonably high number to determine stability via our evaluation-protocal.
+The timestep strategy will consist of picking timesteps evenly between the constraint $t_{min}=0.2T$ and $t_{max}=0.8T$ where $T$ is the max number of timesteps, which is represented by:
 \[\mathcal{T}=\{ t_j\in {1,2,...,T} \mid round(t_j=0.2T+(j-1)\frac{0.8T-0.2T}{m-1}), j=1,2,...,m\} \]
 where we round $t_j$ to the nearest integer and $m$ is the number of timesteps we want to sample. What this does is between each sample is the midpoint between two other samples timesteps.
 
@@ -293,7 +284,7 @@ After fixing the configuration used, we will then evaluate the performance using
 
 \subsubsection{Experiments on Different Configurations}
 To study different design choices, we will start by using the same baseline configuration for the first experiment but change only the one factor we are studying for.
-There will three experiments done because we will study the effects of different timestep strategies, the number of noise draws ($K$), and how the residual are computed.
+there will be three experiments done because we will study the effects of different timestep strategies, the number of noise draws ($K$), and how the residual are computed.
 
 \paragraph{Experiment on Number of Noise Draws ($K$)} The experiment will start by fixing the following by copying the baseline strategies:
 \begin{enumerate}
@@ -310,8 +301,8 @@ then we will study $K \in {1,4,8,16}$ and if enough computational power, we can 
 then we will test different timestep strategies given that $T$ is the max number of timesteps.
 \begin{enumerate}
   \item Test the baseline strategy and test the following $m\in{2,5,10,15}$ (this will vary once again due to computational cost)
-  \item Test only timesteps $t$ that satisfy, $t=round(nT)$ where $n\in(0,1)$. We can test 3 different candidates for the knob $n\in{0.2,0.5.8}$
-  \item Test only timesteps $t$ that satisfy, $t=round(nT)$ and $t=round(mT)$ where $n,m\in(0,1)$. We can test 3 different candidates for the knob $n\in{0.2,0.5.8}$
+  \item Test only timesteps $t$ that satisfy, $t=round(nT)$ where $n\in(0,1)$. We can test 3 different candidates for the knob $n\in{0.2,0.5,0.8}$
+  \item Test only timesteps $t$ that satisfy, $t=round(nT)$ and $t=round(mT)$ where $n,m\in(0,1)$. We can test 3 different candidates for the knob $n\in\{0.2,0.5,0.8\}$
 \end{enumerate}
 
 \paragraph{Experiment on Noise-Residual} Now we will fix the following design choices:
@@ -328,7 +319,7 @@ then we will test different noise-residual strategies.
 
 MAE and Huber are chosen because MAE is less sensitive to extreme outliers (MSE squares the result and MAE does not) and Huber is the best both worlds where it squares the residual if it is below a certain threshold $\delta=1$ (this threshold will be fixed).
 
-These mini experiments will alow us to further understand the effect that these design choices may have in detecting anomalies further answering RQ2. 
+These mini experiments will allow us to further understand the effect that these design choices may have in detecting anomalies further answering RQ2. 
 
 
 
@@ -343,11 +334,11 @@ The baselines will be evaluated on two prompt settings while keeping the scoring
 \end{enumerate}
 
 All prompt sets (including the empty prompt) will be defined 
-before any test-set evaluation. We will report results of how well the 
+before any test-set evaluation. We will report results of how well the method performs.
 For each set of prompts used, we compute the mean of all performance scores (AUROC/AUPRC) from each prompt within that set. That final 
-performance score will be reported as the avergage performance level for that set.
-To compare and study the effects of different types of text prompts, we will fix the seed of how the noise 
-is sampled so that for every set of text prompts along with timestep strategy. This will help us answer RQ3 because we will be able to measure the sensitivity of prompt 
+performance score will be reported as the average performance level for that set.
+To compare and study the effects of different types of text prompts, we will fix the random seed for noise 
+sampling for every set of text prompts and timestep strategy. This will help us answer RQ3 because we will be able to measure the sensitivity of prompt 
 effectiveness in anomaly detection.
 
 
@@ -359,37 +350,35 @@ effectiveness in anomaly detection.
 
 \subsection{Anticipated novelty}
 
-The main novelty the hope to achieve is designing an anomaly detector that repurposes a frozen, pretrained Stable diffusion
-model as a scoring function (utilizes specificaly the noise-residuals) without image reconstruction. While diffusion models
+The main novelty we hope to achieve is designing an anomaly detector that repurposes a frozen, pretrained Stable Diffusion
+model as a scoring function (utilizes specifically the noise-residuals) without image reconstruction. While diffusion models
 are typically optimized to minimize the same residual during training, this work uses that residual directly as a zero-shot anomaly score
-which is evaluated on MVTec AD.
+that is evaluated on MVTec AD.
 
 Another novelty that we hope to achieve is the controlled study of score stability for residual-based anomaly scoring
 under stochastic Monte Carlo estimation (noise draws and timestep sampling). 
 The proposal studies different design choices (timestep sets, number of noise draws, and noise-residual definitions) 
-and how impactful they are to improving the performance.
-However, one design choice, text prompt conditioning, is analyzed carefuly to determine the impact on its contribution to 
+and how impactful they are in improving performance.
+However, one design choice, text prompt conditioning, is analyzed carefully to determine its contribution to 
 detecting anomalies. If time permits, a simple patch-based extension (sliding-window patches with top-$K$ pooling) 
 will provide a minimal, still training-free 
 mechanism to test whether local scoring improves detection for small defects.
 
+
 \subsection{Anticipated impact}
 
 
-This thesis is expected to clarify whether and when diffusion noise-residuals is a reliable way of detecting anomalies
-on industrial images, and which implementation choices matter most. Beyond the basic performance metrics AUROC/AUPRC,
+This thesis is expected to clarify whether and when diffusion noise-residuals are a reliable way of detecting anomalies
+in industrial images, and which implementation choices matter most. Beyond the basic performance metrics AUROC/AUPRC,
 the stability analysis is intended to provide guidance for future diffusion-based anomaly 
-detection work. So it allows us to identify the impact of different decision choices on the stability of the scores.
+detection work. This allows us to identify the impact of different design choices on the stability of the scores.
 These results can serve as a strong baseline for later methods that may want to test different design choices and methods.
 
-One of the goals of this thesis is to help reduce the burden of deployin anomaly detectors in practice where samples with anomalies may be rare,
-expensive to label and etc.
+One of the goals of this thesis is to help reduce the burden of deploying anomaly detectors in practice where samples with anomalies may be rare
+and expensive to label.
 The main practical constraints are expected to be the computational cost (multiple timesteps and noise draws 
-per image) and potential domain mismatch between Stable Diffusion pretraining and industrial imagery which means that the
-experiments may not be as thorough as we would like it to be due to the limited computational budget.
-
-
-
+per image) and potential domain mismatch between Stable Diffusion pretraining and industrial imagery, which means that the
+experiments may not be as thorough as we would like them to be due to the limited computational budget.
 
 
 \bibliographystyle{apalike}

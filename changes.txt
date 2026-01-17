@@ -1,0 +1,14 @@
+DDPMPipeline → StableDiffusionPipeline
+UNet2DModel (unconditional) → UNet2DConditionModel / pipe.unet (text-conditioned; uses encoder_hidden_states=)
+No tokenizer/text encoder → CLIPTokenizer / pipe.tokenizer + CLIPTextModel / pipe.text_encoder
+No prompt embeddings → text_embeddings = text_encoder(tokenizer(prompt).input_ids)
+Single conditioning → add unconditional conditioning for CFG: uncond_embeddings from empty prompt
+One UNet pass per step → duplicate batch for CFG: latent_in = torch.cat([latents] * 2)
+No CFG mixing → CFG mixing: noise = noise_uncond + guidance_scale*(noise_text - noise_uncond)
+Pixel noise shape (B, 3, H, W) → latent noise shape (B, 4, H/8, W/8) (SD v1.x typical)
+Direct image output tensor → latent output + VAE decode: image = vae.decode(latents / scaling_factor)
+No VAE → add AutoencoderKL / pipe.vae (latent ↔ image)
+DDPMScheduler (typical in DDPM demo) → SD scheduler (often PNDMScheduler/DDIMScheduler/etc.; accessed via pipe.scheduler)
+No scale_model_input step → add latent_in = scheduler.scale_model_input(latent_in, t) (scheduler-dependent, commonly used in SD loops)
+Raw initial noise → scale initial latents by scheduler: latents *= scheduler.init_noise_sigma
+Hardcoded latent scaling constant (e.g., 1/0.18215) → config-driven scaling: 1 / vae.config.scaling_factor
