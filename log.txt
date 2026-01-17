@@ -1,22 +1,22 @@
-[2026-01-17 17:11:25] INFO: Program start
-[2026-01-17 17:11:25] INFO: ===StableDiffusion AD Model Class===
-[2026-01-17 17:11:25] INFO: StableDiffusion AD Model Configurations:
-[2026-01-17 17:11:25] INFO: StableDiffusion AD Model Configurations {
-[2026-01-17 17:11:25] INFO: model:
-[2026-01-17 17:11:25] INFO:     model_id: None
-[2026-01-17 17:11:25] INFO:     revision: f03de327dd89b501a01da37fc5240cf4fdba85a1
-[2026-01-17 17:11:25] INFO:     torch_dtype: float32
-[2026-01-17 17:11:25] INFO:     torch_device: cpu
-[2026-01-17 17:11:25] INFO:     seed: 123456789
-[2026-01-17 17:11:25] INFO: model_tokenizer:
-[2026-01-17 17:11:25] INFO:     padding: max_length
-[2026-01-17 17:11:25] INFO:     max_length: pipe.tokenizer.model_max_length
-[2026-01-17 17:11:25] INFO:     truncation: True
-[2026-01-17 17:11:25] INFO:     return_tensors: pt
-[2026-01-17 17:11:25] INFO: }
-[2026-01-17 17:11:25] INFO: image_W: 512
-[2026-01-17 17:11:25] INFO: image_H: 512
-[2026-01-17 17:11:25] INFO: guidance_scale: 7.5
-[2026-01-17 17:11:25] INFO: residualDefinitionType: ResidualDefinitionType.DEFAULT
-[2026-01-17 17:11:26] INFO: init_noise_sigma=14.614646911621094
-[2026-01-17 17:12:49] INFO: Program end
+[2026-01-17 17:27:47] INFO: Program start
+[2026-01-17 17:27:47] INFO: ===StableDiffusion AD Model Class===
+[2026-01-17 17:27:47] INFO: StableDiffusion AD Model Configurations:
+[2026-01-17 17:27:47] INFO: StableDiffusion AD Model Configurations {
+[2026-01-17 17:27:47] INFO: model:
+[2026-01-17 17:27:47] INFO:     model_id: None
+[2026-01-17 17:27:47] INFO:     revision: f03de327dd89b501a01da37fc5240cf4fdba85a1
+[2026-01-17 17:27:47] INFO:     torch_dtype: float32
+[2026-01-17 17:27:47] INFO:     torch_device: cpu
+[2026-01-17 17:27:47] INFO:     seed: 123456789
+[2026-01-17 17:27:47] INFO: model_tokenizer:
+[2026-01-17 17:27:47] INFO:     padding: max_length
+[2026-01-17 17:27:47] INFO:     max_length: pipe.tokenizer.model_max_length
+[2026-01-17 17:27:47] INFO:     truncation: True
+[2026-01-17 17:27:47] INFO:     return_tensors: pt
+[2026-01-17 17:27:47] INFO: }
+[2026-01-17 17:27:47] INFO: image_W: 512
+[2026-01-17 17:27:47] INFO: image_H: 512
+[2026-01-17 17:27:47] INFO: guidance_scale: 7.5
+[2026-01-17 17:27:47] INFO: residualDefinitionType: ResidualDefinitionType.DEFAULT
+[2026-01-17 17:27:48] INFO: init_noise_sigma=14.614646911621094
+[2026-01-17 17:29:07] INFO: Program end

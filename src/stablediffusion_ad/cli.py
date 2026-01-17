@@ -1,6 +1,6 @@
 from pathlib import Path
 from .util import CoreLog
-from .model import StableDiffusion_AD, ResidualDefinitionType
+from .model import StableDiffusion_AD, ResidualDefinitionType, TimestepStrategy
 import torch
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]   # .../project/
@@ -15,7 +15,7 @@ def main() -> int:
         model.configure_ad("config.yaml")
 
         image_test_batch = [None]  # one None in the batch
-        text_prompt_batch = ["Neo hacking into the matrix"]  # any prompt
+        text_prompt_batch = ["a photo of mike tyson knocking out his opponent"]  # any prompt
 
         # Pick whatever size you want here
         image_W, image_H = 512, 512
@@ -27,6 +27,8 @@ def main() -> int:
             text_prompt_batch=text_prompt_batch,
             guidance_scale=7.5,
             residualDefinitionType=ResidualDefinitionType.DEFAULT,
+            timestep_strategy=TimestepStrategy.DEFAULT,
+            num_inference_steps=25
         )
 
         log.info("Program end")

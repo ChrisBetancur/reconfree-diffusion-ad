@@ -111,7 +111,18 @@ class StableDiffusion_AD:
 
         self.generator = torch.Generator(device=self.torch_device).manual_seed(self.seed)  # Seed generator to create the initial latent noise
 
+    # internal method
+    def _generate_timestep_batch(self, timestep_strategy, max_timesteps, num_inference_steps):
+        if timestep_strategy == TimestepStrategy.DEFAULT:
+            return (
+                torch.linspace(max_timesteps, 0, steps=num_inference_steps)
+                .round()
+                .to(torch.long)
+                .tolist()
+            )
 
+        self.log.error(f"Unknown timestep_strategy: {timestep_strategy!r}")
+        raise ValueError(msg)
         
     def compute_anomaly_scores(
         self,
@@ -121,6 +132,8 @@ class StableDiffusion_AD:
         text_prompt_batch: list,
         guidance_scale: float, 
         residualDefinitionType: ResidualDefinitionType,
+        timestep_strategy: TimestepStrategy,
+        num_inference_steps: int
     )->list:
         self.log.info(f"image_W: {image_W}")
         self.log.info(f"image_H: {image_H}")
@@ -169,7 +182,7 @@ class StableDiffusion_AD:
         latents = latents * self.pipe.scheduler.init_noise_sigma
         self.log.info(f"init_noise_sigma={self.pipe.scheduler.init_noise_sigma}")
 
-        self.pipe.scheduler.set_timesteps(25) # working
+        '''self.pipe.scheduler.set_timesteps(25) # working
 
         # 
         self.pipe.scheduler.set_timesteps(25, device=self.torch_device)
@@ -177,10 +190,12 @@ class StableDiffusion_AD:
         max_timesteps = num_train - 1
         timestep_batch = torch.linspace(num_train - 1, 0, steps=25).round().to(torch.long).tolist()
         '''
-        self.log.info(f"len(timestep_batch)={len(timestep_batch)}")
-        self.log.info(f"len(scheduler.timesteps)={len(self.pipe.scheduler.timesteps)}")
-        self.log.info(f"first/last scheduler.timesteps = {self.pipe.scheduler.timesteps[0]} ... {self.pipe.scheduler.timesteps[-1]}")
-        '''
+
+        self.pipe.scheduler.set_timesteps(num_inference_steps)
+        max_timesteps = int(getattr(self.pipe.scheduler.config, "num_train_timesteps", 1000)) - 1
+        timeste_batch = self._generate_timestep_batch(timestep_strategy, max_timesteps, num_inference_steps)
+
+
 
         for t in tqdm(self.pipe.scheduler.timesteps):
             # expand the latents if we are doing classifier-free guidance to avoid doing two forward passes.
@@ -200,6 +215,7 @@ class StableDiffusion_AD:
             # compute the previous noisy sample x_t -> x_t-1
             latents = self.pipe.scheduler.step(noise_pred, t, latents).prev_sample
         
+
 
 
 
