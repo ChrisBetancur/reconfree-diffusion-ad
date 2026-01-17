@@ -55,7 +55,7 @@ height = 512  # default height of Stable Diffusion
 width = 512  # default width of Stable Diffusion
 num_inference_steps = 25  # Number of denoising steps
 guidance_scale = 7.5  # Scale for classifier-free guidance
-generator = torch.manual_seed(0)  # Seed generator to create the initial latent noise
+generator = torch.Generator(device=torch_device).manual_seed(seed)  # Seed generator to create the initial latent noise
 batch_size = len(prompt)
 
 '''

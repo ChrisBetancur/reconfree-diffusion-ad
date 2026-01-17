@@ -1,0 +1,13 @@
+# model_config.yaml
+
+model:
+  model_id: runwayml/stable-diffusion-v1-5
+  revision: f03de327dd89b501a01da37fc5240cf4fdba85a1
+  torch_dtype: float16 
+  torch_device: cpu
+
+model_tokenizer:
+    padding: max_length
+    max_length: pipe.tokenizer.model_max_length 
+    truncation: true
+    return_tensors: pt
