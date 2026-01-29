@@ -15,7 +15,7 @@ def main() -> int:
         model.configure_ad("config.yaml")
 
         image_test_batch = [None]  # one None in the batch
-        text_prompt_batch = ["a photo of mike tyson knocking out his opponent"]  # any prompt
+        text_prompt_batch = ["a picture of a sunflower with glasses"]  # any prompt
 
         # Pick whatever size you want here
         image_W, image_H = 512, 512
