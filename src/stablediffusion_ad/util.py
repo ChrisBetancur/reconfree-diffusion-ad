@@ -1,6 +1,11 @@
 
 from pathlib import Path
 from datetime import datetime
+import torch
+from PIL import Image
+from diffusers import StableDiffusionImg2ImgPipeline
+
+
 
 class CoreLog:
     def __init__(self, log_path, also_print=True, flush=True, mode="a"):
@@ -51,3 +56,27 @@ class CoreLog:
             self.error(f"Exception: {exc!r}")
         self.info("=== Log ended ===")
         self.close()
+
+
+def get_imgs(class_name: str, defect_type: str, batch_size: int):
+    base_dataset_dirpath = "dataset/mvtec_anomaly_detection"
+    dir_path = base_dataset_dirpath + "/" + class_name + "/test/" + "/" + defect_type
+
+    img_list = []
+
+    iter_dir_bath = Path(dir_path)
+
+    count = 0
+
+    for p in iter_dir_bath.iterdir():
+        if p.is_file():
+            img = Image.open(dir_path + "/" + p.name).convert("RGB")
+            img_list.append(img)
+
+            if count != -1:
+                count += 1
+
+            if batch_size == count:
+                break
+
+    return img_list

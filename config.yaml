@@ -3,8 +3,8 @@
 model:
   model_id: runwayml/stable-diffusion-v1-5
   revision: f03de327dd89b501a01da37fc5240cf4fdba85a1
-  torch_dtype: float32 
-  torch_device: cpu
+  torch_dtype: float16
+  torch_device: mps
   seed: 123456789
 
 model_tokenizer:

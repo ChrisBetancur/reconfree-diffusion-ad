@@ -9,6 +9,12 @@ from PIL import Image
 
 import inspect
 
+'''
+        TODO:
+        Make it such that I can turn on and off CFG (Investigate if its needed)
+        Allow the stable diffusion to do multiple draws (K > 1)
+        Determine how we can utilize different timestep strategies
+'''
 
 '''
 
@@ -69,7 +75,8 @@ class StableDiffusion_AD:
         # model configs
         self.model_id = cfg["model"]["model_id"]
         self.revision = cfg["model"]["revision"]
-        self.torch_dtype = cfg["model"]["torch_dtype"]
+        dtype_map = {"float16": torch.float16, "float32": torch.float32}
+        self.torch_dtype = dtype_map[cfg["model"]["torch_dtype"]]
         self.torch_device = cfg["model"]["torch_device"]
         self.seed = cfg["model"]["seed"]
 
@@ -104,6 +111,9 @@ class StableDiffusion_AD:
             torch_dtype = self.torch_dtype, 
         ).to(self.torch_device)
 
+        # NOT A CLUE WHAT THIS DOES BUT IT MIGHT HELP WITH SPEED ON MAC
+        self.pipe.enable_attention_slicing()
+
         # CURRENT SCHEDULER IS NOT WORKING FOR CUSTOMIZED TIMESTEPS, MAYBE THIS WORKS?
         # NEED TO RESEARCH THIS SCHEDULER and why latents = latents * self.pipe.scheduler.init_noise_sigma is used
 
@@ -118,7 +128,6 @@ class StableDiffusion_AD:
                 torch.linspace(max_timesteps, 0, steps=num_inference_steps)
                 .round()
                 .to(torch.long)
-                .tolist()
             )
 
         self.log.error(f"Unknown timestep_strategy: {timestep_strategy!r}")
@@ -134,15 +143,18 @@ class StableDiffusion_AD:
         residualDefinitionType: ResidualDefinitionType,
         timestep_strategy: TimestepStrategy,
         num_inference_steps: int
-    )->list:
+    )->torch.Tensor:
         self.log.info(f"image_W: {image_W}")
         self.log.info(f"image_H: {image_H}")
         self.log.info(f"guidance_scale: {guidance_scale}")
         self.log.info(f"residualDefinitionType: {residualDefinitionType}")
 
         if len(image_test_batch) != len(text_prompt_batch):
-            self.log.error(f"Batch Shape Mismatch, image_test_batch.size={len(image_test_batch)} does not match timestep_batch.size={len(timestep_batch)}")
-            raise RuntimeError(f"Batch Shape Mismatch, image_test_batch.size={len(image_test_batch)} does not match timestep_batch.size={len(timestep_batch)}")
+            self.log.error(
+                f"Batch Shape Mismatch, image_test_batch.size={len(image_test_batch)} "
+                f"does not match text_prompt_batch.size={len(text_prompt_batch)}"
+            )
+            raise RuntimeError(f"Batch Shape Mismatch, image_test_batch.size={len(image_test_batch)} does not match text_prompt_batch.size={len(text_prompt_batch)}")
 
         text_input = self.pipe.tokenizer(
             text_prompt_batch, 
@@ -170,9 +182,122 @@ class StableDiffusion_AD:
             return_tensors = self.return_tensors
         )
 
+        
+
+        '''latents = torch.randn(
+            (text_prompt_batch_size, self.pipe.unet.config.in_channels, image_H // 8, image_W // 8),
+            generator=self.generator,
+            device=self.torch_device,
+        )
+        latents = latents * self.pipe.scheduler.init_noise_sigma'''
+        
+        image_tensor = self.pipe.image_processor.preprocess(image_test_batch).to(
+            device=self.torch_device, dtype=self.pipe.unet.dtype
+        )  # should become (B, 3, H, W)
+
+        with torch.no_grad():
+            latent_dist = self.pipe.vae.encode(image_tensor).latent_dist
+            latents = latent_dist.sample() * self.pipe.vae.config.scaling_factor  # (B, 4, h, w)
+
+
+        self.log.info(f"init_noise_sigma={self.pipe.scheduler.init_noise_sigma}")
+
+        # CURRENTLY WE WILL USE THE DEFAULT TIMESTEPS, LETS NOT TOUCH IT UNTIL BASELINE WORKS
+        self.pipe.scheduler.set_timesteps(num_inference_steps)
+        max_timesteps = int(getattr(self.pipe.scheduler.config, "num_train_timesteps", 1000)) - 1
+        
+
+        # CURRENTLY ONE K=1 NOISE DRAWS
+        B, C, h, w = latents.shape
+        anomaly_score_map = torch.zeros(B, device=self.torch_device, dtype=torch.float32)
+
+        original_latents = latents # original latents 
+
+        for t in tqdm(self.pipe.scheduler.timesteps):
+            noise = torch.randn((B, C, h, w), device=self.torch_device, dtype=latents.dtype)
+            t_tensor = t.unsqueeze(0).to(original_latents.device)
+
+            latents = self.pipe.scheduler.add_noise(original_latents, noise, t_tensor)
+
+
+            latent_model_input = self.pipe.scheduler.scale_model_input(latents, timestep=t)
+
+            # predict the noise residual
+            with torch.no_grad():
+                noise_pred = self.pipe.unet(latent_model_input, t, encoder_hidden_states=text_embeddings).sample
+
+            residuals = (noise_pred - noise).detach()
+
+            # Per-sample MSE at timestep t: square the residual (C×H×W per image) and average over all elements,
+            # producing one scalar score per image in the batch.
+            residual = residuals.pow(2).flatten(1).mean(dim=1)
+
+            if t % 10 == 0:
+                print(residual)
+
+        return anomaly_score_map
+
+
+
+
+
+
+
+
+
+
+
+    def test_func(
+        self,
+        image_test_batch: list, 
+        image_W: int, 
+        image_H: int,
+        text_prompt_batch: list,
+        guidance_scale: float, 
+        residualDefinitionType: ResidualDefinitionType,
+        timestep_strategy: TimestepStrategy,
+        num_inference_steps: int
+    )->list:
+        self.log.info(f"image_W: {image_W}")
+        self.log.info(f"image_H: {image_H}")
+        self.log.info(f"guidance_scale: {guidance_scale}")
+        self.log.info(f"residualDefinitionType: {residualDefinitionType}")
+
+        if len(image_test_batch) != len(text_prompt_batch):
+            self.log.error(f"Batch Shape Mismatch, image_test_batch.size={len(image_test_batch)} does not match timestep_batch.size={len(text_prompt_batch)}")
+            raise RuntimeError(f"Batch Shape Mismatch, image_test_batch.size={len(image_test_batch)} does not match timestep_batch.size={len(text_prompt_batch)}")
+
+        text_input = self.pipe.tokenizer(
+            text_prompt_batch, 
+            padding = self.padding, 
+            max_length = self.pipe.tokenizer.model_max_length, 
+            truncation = self.truncation, 
+            return_tensors = self.return_tensors
+        )
+
+        # We disble gradient computation because we are not training, therefore not necessary to use (it will potentially improve efficiency).
+        with torch.no_grad():
+            # 3D text embedding is located in [0]
+            output = self.pipe.text_encoder(text_input.input_ids.to(self.torch_device))
+            text_embeddings = output[0]
+
+        max_length = text_input.input_ids.shape[-1]
+
+        text_prompt_batch_size = len(text_prompt_batch)
+
+        '''uncond_input = self.pipe.tokenizer(
+            [""] * text_prompt_batch_size, # empty prompts for ALL padding added
+            padding = self.padding, 
+            max_length = self.pipe.tokenizer.model_max_length, 
+            truncation = self.truncation, 
+            return_tensors = self.return_tensors
+        )
+
         uncond_embeddings = self.pipe.text_encoder(uncond_input.input_ids.to(self.torch_device))[0]
 
-        text_embeddings = torch.cat([uncond_embeddings, text_embeddings])
+        text_embeddings = torch.cat([uncond_embeddings, text_embeddings])'''
+
+        
 
         latents = torch.randn(
             (text_prompt_batch_size, self.pipe.unet.config.in_channels, image_H // 8, image_W // 8),
@@ -180,6 +305,8 @@ class StableDiffusion_AD:
             device=self.torch_device,
         )
         latents = latents * self.pipe.scheduler.init_noise_sigma
+
+
         self.log.info(f"init_noise_sigma={self.pipe.scheduler.init_noise_sigma}")
 
         '''self.pipe.scheduler.set_timesteps(25) # working
@@ -193,24 +320,24 @@ class StableDiffusion_AD:
 
         self.pipe.scheduler.set_timesteps(num_inference_steps)
         max_timesteps = int(getattr(self.pipe.scheduler.config, "num_train_timesteps", 1000)) - 1
-        timeste_batch = self._generate_timestep_batch(timestep_strategy, max_timesteps, num_inference_steps)
+        # self.pipe.scheduler.timesteps = self._generate_timestep_batch(timestep_strategy, max_timesteps, num_inference_steps)
 
 
 
         for t in tqdm(self.pipe.scheduler.timesteps):
             # expand the latents if we are doing classifier-free guidance to avoid doing two forward passes.
-            latent_model_input = torch.cat([latents] * 2) # If we use CFG then we will have double amount of embedding for each prompt.
+            #latent_model_input = torch.cat([latents] * 2) # If we use CFG then we will have double amount of embedding for each prompt.
             # If we dont use CFG then comment out this code.
 
-            latent_model_input = self.pipe.scheduler.scale_model_input(latent_model_input, timestep=t)
+            latent_model_input = self.pipe.scheduler.scale_model_input(latents, timestep=t)
 
             # predict the noise residual
             with torch.no_grad():
                 noise_pred = self.pipe.unet(latent_model_input, t, encoder_hidden_states=text_embeddings).sample
 
             # perform guidance
-            noise_pred_uncond, noise_pred_text = noise_pred.chunk(2)
-            noise_pred = noise_pred_uncond + guidance_scale * (noise_pred_text - noise_pred_uncond)
+            '''noise_pred_uncond, noise_pred_text = noise_pred.chunk(2)
+            noise_pred = noise_pred_uncond + guidance_scale * (noise_pred_text - noise_pred_uncond)'''
 
             # compute the previous noisy sample x_t -> x_t-1
             latents = self.pipe.scheduler.step(noise_pred, t, latents).prev_sample
@@ -218,15 +345,17 @@ class StableDiffusion_AD:
 
 
 
-
         # JUST FOR TESTING
-        latents = 1 / 0.18215 * latents
+        latents = latents / 0.18215
+
         with torch.no_grad():
-            image = self.pipe.vae.decode(latents).sample
+            image = self.pipe.vae.decode(latents).sample   # (B, C, H, W)
 
-        image = (image / 2 + 0.5).clamp(0, 1).squeeze()
-        image = (image.permute(1, 2, 0) * 255).to(torch.uint8).cpu().numpy()
-        image = Image.fromarray(image)
-        image.show()
+        image = (image / 2 + 0.5).clamp(0, 1)              # still (B, C, H, W)
 
+        # Convert to (B, H, W, C)
+        image = (image.permute(0, 2, 3, 1) * 255).to(torch.uint8).cpu().numpy()
+
+        for i in range(image.shape[0]):
+            Image.fromarray(image[i]).show()
 
