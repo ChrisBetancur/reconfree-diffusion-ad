@@ -3,7 +3,7 @@ from diffusers import StableDiffusionPipeline, EulerDiscreteScheduler
 import torch
 import yaml
 
-from .util import CoreLog
+from .util import CoreLog, MvtecSample
 from tqdm.auto import tqdm
 from PIL import Image
 
@@ -14,6 +14,7 @@ import inspect
         Make it such that I can turn on and off CFG (Investigate if its needed)
         Allow the stable diffusion to do multiple draws (K > 1)
         Determine how we can utilize different timestep strategies
+        MUST MAKE IT DEFECTIVE VS NON DEFECTIVE when running the experiments, or figure out a way to make a good experiment
 '''
 
 '''
@@ -31,27 +32,15 @@ class ResidualDefinitionType (Enum):
 class TimestepStrategy (Enum):
     DEFAULT = auto()
 
+class TextPromptSet (Enum):
+    EMPTY = auto()
+
 class StableDiffusion_AD:
     def __init__(self, log: CoreLog):
 
         self.log = log
 
         log.info("===StableDiffusion AD Model Class===")
-        '''self.image_test_batch = image_test_batch # Need to implemented special logging for image batches
-
-        self.image_W = image_W
-        self.image_H = image_H
-        self.timesteps = timesteps # Need to implemented special logging for timestep batches
-        self.max_timesteps = max_timesteps
-        self.guidance_scale = guidance_scale
-        self.residualDefinitionType = residualDefinitionType
-
-        self.log.info(f"image_W: {self.image_W}")
-        self.log.info(f"image_H: {self.image_H}")
-        self.log.info(f"max_timesteps: {self.max_timesteps}")
-        self.log.info(f"guidance_scale: {self.guidance_scale}")
-        self.log.info(f"residualDefinitionType: {self.residualDefinitionType}")'''
-
 
         self.pipe = None
         self.generator = None
@@ -69,7 +58,7 @@ class StableDiffusion_AD:
 
     def configure_ad(self, config_filepath: str) -> None:
         self.log.info("StableDiffusion AD Model Configurations:")
-        with open("config.yaml", "r", encoding="utf-8") as f:
+        with open(config_filepath, "r", encoding="utf-8") as f:
             cfg = yaml.safe_load(f)
 
         # model configs
@@ -111,13 +100,30 @@ class StableDiffusion_AD:
             torch_dtype = self.torch_dtype, 
         ).to(self.torch_device)
 
+
+
         # NOT A CLUE WHAT THIS DOES BUT IT MIGHT HELP WITH SPEED ON MAC
         self.pipe.enable_attention_slicing()
 
         # CURRENT SCHEDULER IS NOT WORKING FOR CUSTOMIZED TIMESTEPS, MAYBE THIS WORKS?
         # NEED TO RESEARCH THIS SCHEDULER and why latents = latents * self.pipe.scheduler.init_noise_sigma is used
 
-        self.pipe.scheduler = EulerDiscreteScheduler.from_config(self.pipe.scheduler.config)    
+        self.pipe.scheduler = EulerDiscreteScheduler.from_config(self.pipe.scheduler.config)  
+
+        
+        # --- prediction type logging (epsilon vs v) ---
+        pred_type = getattr(getattr(self.pipe, "scheduler", None), "config", None)
+        pred_type = getattr(pred_type, "prediction_type", None)
+
+        self.log.info("scheduler_prediction:")
+        self.log.info(f"    scheduler_class: {self.pipe.scheduler.__class__.__name__}")
+        self.log.info(f"    prediction_type: {pred_type}")  # usually 'epsilon' or 'v_prediction'
+        self.log.info(f"    num_train_timesteps: {getattr(self.pipe.scheduler.config, 'num_train_timesteps', None)}")
+        self.log.info(f"    beta_schedule: {getattr(self.pipe.scheduler.config, 'beta_schedule', None)}")
+        self.log.info(f"    steps_offset: {getattr(self.pipe.scheduler.config, 'steps_offset', None)}")
+        self.log.info("}")
+
+  
 
         self.generator = torch.Generator(device=self.torch_device).manual_seed(self.seed)  # Seed generator to create the initial latent noise
 
@@ -132,29 +138,35 @@ class StableDiffusion_AD:
 
         self.log.error(f"Unknown timestep_strategy: {timestep_strategy!r}")
         raise ValueError(msg)
+
+    def _extract_images(self, mvtec_samples: list):
+        img_batch = []
+        for sample in mvtec_samples:
+            img_batch.append(sample.image)
+
+        return img_batch
+            
         
     def compute_anomaly_scores(
         self,
-        image_test_batch: list, 
+        mvtec_samples: MvtecSample, 
         image_W: int, 
         image_H: int,
         text_prompt_batch: list,
-        guidance_scale: float, 
         residualDefinitionType: ResidualDefinitionType,
         timestep_strategy: TimestepStrategy,
         num_inference_steps: int
     )->torch.Tensor:
         self.log.info(f"image_W: {image_W}")
         self.log.info(f"image_H: {image_H}")
-        self.log.info(f"guidance_scale: {guidance_scale}")
         self.log.info(f"residualDefinitionType: {residualDefinitionType}")
 
-        if len(image_test_batch) != len(text_prompt_batch):
+        if len(mvtec_samples) != len(text_prompt_batch):
             self.log.error(
-                f"Batch Shape Mismatch, image_test_batch.size={len(image_test_batch)} "
+                f"Batch Shape Mismatch, mvtec_samples.size={len(mvtec_samples)} "
                 f"does not match text_prompt_batch.size={len(text_prompt_batch)}"
             )
-            raise RuntimeError(f"Batch Shape Mismatch, image_test_batch.size={len(image_test_batch)} does not match text_prompt_batch.size={len(text_prompt_batch)}")
+            raise RuntimeError(f"Batch Shape Mismatch, mvtec_samples.size={len(mvtec_samples)} does not match text_prompt_batch.size={len(text_prompt_batch)}")
 
         text_input = self.pipe.tokenizer(
             text_prompt_batch, 
@@ -182,15 +194,15 @@ class StableDiffusion_AD:
             return_tensors = self.return_tensors
         )
 
-        
-
         '''latents = torch.randn(
             (text_prompt_batch_size, self.pipe.unet.config.in_channels, image_H // 8, image_W // 8),
             generator=self.generator,
             device=self.torch_device,
         )
         latents = latents * self.pipe.scheduler.init_noise_sigma'''
-        
+
+        image_test_batch = self._extract_images(mvtec_samples)
+                
         image_tensor = self.pipe.image_processor.preprocess(image_test_batch).to(
             device=self.torch_device, dtype=self.pipe.unet.dtype
         )  # should become (B, 3, H, W)
@@ -214,34 +226,35 @@ class StableDiffusion_AD:
         original_latents = latents # original latents 
 
         for t in tqdm(self.pipe.scheduler.timesteps):
-            noise = torch.randn((B, C, h, w), device=self.torch_device, dtype=latents.dtype)
-            t_tensor = t.unsqueeze(0).to(original_latents.device)
+            noise = torch.randn((B, C, h, w), device=self.torch_device, dtype=latents.dtype, generator=self.generator)
+
+            # NOTE: scheduler.timesteps often yields a CPU scalar (sometimes float32, shape=[]) even when latents are on MPS/GPU.
+            # Many scheduler/UNet calls expect timesteps as a 1D tensor on the SAME device (and often int64 indices),
+            # so we reshape/move/cast it to avoid CPU↔MPS device mismatches and dtype/shape edge cases that can cause errors/NaNs.
+            if torch.is_tensor(t):
+                t_tensor = t.reshape(1).to(original_latents.device)
+            else:
+                t_tensor = torch.tensor([t], device=original_latents.device, dtype=torch.long)
 
             latents = self.pipe.scheduler.add_noise(original_latents, noise, t_tensor)
 
 
-            latent_model_input = self.pipe.scheduler.scale_model_input(latents, timestep=t)
+            latent_model_input = self.pipe.scheduler.scale_model_input(latents, timestep=t_tensor)
 
             # predict the noise residual
             with torch.no_grad():
-                noise_pred = self.pipe.unet(latent_model_input, t, encoder_hidden_states=text_embeddings).sample
+                noise_pred = self.pipe.unet(latent_model_input, t_tensor, encoder_hidden_states=text_embeddings).sample
 
             residuals = (noise_pred - noise).detach()
 
             # Per-sample MSE at timestep t: square the residual (C×H×W per image) and average over all elements,
             # producing one scalar score per image in the batch.
             residual = residuals.pow(2).flatten(1).mean(dim=1)
+            anomaly_score_map += residual
 
-            if t % 10 == 0:
-                print(residual)
 
+        anomaly_score_map /= len(self.pipe.scheduler.timesteps)
         return anomaly_score_map
-
-
-
-
-
-
 
 
 
@@ -358,4 +371,6 @@ class StableDiffusion_AD:
 
         for i in range(image.shape[0]):
             Image.fromarray(image[i]).show()
+
+
 

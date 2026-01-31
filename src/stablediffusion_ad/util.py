@@ -57,10 +57,18 @@ class CoreLog:
         self.info("=== Log ended ===")
         self.close()
 
+class MvtecSample:
+    def __init__(self, img, label, defect_type):
+        self.image = img
+        self.label = label         # 0=good, 1=anomaly
+        self.defect_type = defect_type    # "good" or folder name like "crack"
+
 
 def get_imgs(class_name: str, defect_type: str, batch_size: int):
     base_dataset_dirpath = "dataset/mvtec_anomaly_detection"
-    dir_path = base_dataset_dirpath + "/" + class_name + "/test/" + "/" + defect_type
+    dir_path = base_dataset_dirpath + "/" + class_name + "/test/" + defect_type
+
+    print(dir_path)
 
     img_list = []
 
@@ -80,3 +88,35 @@ def get_imgs(class_name: str, defect_type: str, batch_size: int):
                 break
 
     return img_list
+
+
+def get_anomaly_imgs(class_name: str, batch_size: int, is_defect: bool):
+    base_dataset_dirpath = "dataset/mvtec_anomaly_detection"
+    dir_path = base_dataset_dirpath + "/" + class_name + "/test/"
+
+    iter_dir_bath = Path(dir_path)
+
+    mvtec_samples = []
+    print(dir_path)
+
+    if is_defect == 1:
+        for p in iter_dir_bath.iterdir():
+            if p.is_dir():
+                if p.name != "good":
+                    img_list = get_imgs(class_name, p.name, batch_size)
+
+                    for img in img_list:
+                        mvtec_samples.append(MvtecSample(img, 1, p.name))
+
+    else:
+        img_list = get_imgs(class_name, "good", batch_size)
+
+        for img in img_list:
+            mvtec_samples.append(MvtecSample(img, 0, "good"))
+
+    
+
+    return mvtec_samples
+
+
+

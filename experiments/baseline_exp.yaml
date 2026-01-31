@@ -1,0 +1,16 @@
+
+baseline_configs:
+  text_prompt_set: empty
+
+  # WILL IMPLEMENT DIFF TYPES OF IMAGES
+  image_batch:
+    class_name: bottle
+    is_defect: 1
+    image_W: 512
+    image_H: 512
+  
+  batch_size: 2
+    
+  residual_definition_type: default
+  timestep_strategy: default
+  inference_step: 10
