@@ -2,6 +2,7 @@ from enum import Enum, auto
 from diffusers import StableDiffusionPipeline, EulerDiscreteScheduler
 import torch
 import yaml
+import gc
 
 from .util import CoreLog, MvtecSample
 from tqdm.auto import tqdm
@@ -25,6 +26,8 @@ image_test_batch = []
 image_size
 
 '''
+
+
 
 class ResidualDefinitionType (Enum):
     DEFAULT = auto()
@@ -97,8 +100,11 @@ class StableDiffusion_AD:
         self.pipe = StableDiffusionPipeline.from_pretrained(
             self.model_id,
             revision = self.revision,
-            torch_dtype = self.torch_dtype, 
+            torch_dtype=torch.float16,
         ).to(self.torch_device)
+
+        # Only the unet with be fp32
+        self.pipe.unet.to(dtype=torch.float32)
 
 
 
@@ -139,6 +145,17 @@ class StableDiffusion_AD:
         self.log.error(f"Unknown timestep_strategy: {timestep_strategy!r}")
         raise ValueError(msg)
 
+    def _check_finite(self, name: str, x: torch.Tensor, t=None):
+        if not torch.isfinite(x).all():
+            bad = x[~torch.isfinite(x)]
+            self.log.error(
+                f"[NaN/Inf] {name} at t={t} | dtype={x.dtype} device={x.device} "
+                f"| min={x.min().item()} max={x.max().item()} "
+                f"| bad_count={bad.numel()}"
+            )
+            raise RuntimeError(f"Non-finite values in {name} at t={t}")
+
+
     def _extract_images(self, mvtec_samples: list):
         img_batch = []
         for sample in mvtec_samples:
@@ -167,6 +184,9 @@ class StableDiffusion_AD:
                 f"does not match text_prompt_batch.size={len(text_prompt_batch)}"
             )
             raise RuntimeError(f"Batch Shape Mismatch, mvtec_samples.size={len(mvtec_samples)} does not match text_prompt_batch.size={len(text_prompt_batch)}")
+        self.pipe.text_encoder.to(self.torch_device)
+        self.pipe.vae.to(self.torch_device)
+
 
         text_input = self.pipe.tokenizer(
             text_prompt_batch, 
@@ -181,8 +201,12 @@ class StableDiffusion_AD:
             # 3D text embedding is located in [0]
             output = self.pipe.text_encoder(text_input.input_ids.to(self.torch_device))
             text_embeddings = output[0]
+        
+        text_embeddings = text_embeddings.to(dtype=self.pipe.unet.dtype)  # fp16 if UNet is fp16
+
 
         max_length = text_input.input_ids.shape[-1]
+        
 
         text_prompt_batch_size = len(text_prompt_batch)
 
@@ -204,7 +228,7 @@ class StableDiffusion_AD:
         image_test_batch = self._extract_images(mvtec_samples)
                 
         image_tensor = self.pipe.image_processor.preprocess(image_test_batch).to(
-            device=self.torch_device, dtype=self.pipe.unet.dtype
+            device=self.torch_device, dtype=self.pipe.vae.dtype
         )  # should become (B, 3, H, W)
 
         with torch.no_grad():
@@ -223,34 +247,46 @@ class StableDiffusion_AD:
         B, C, h, w = latents.shape
         anomaly_score_map = torch.zeros(B, device=self.torch_device, dtype=torch.float32)
 
-        original_latents = latents # original latents 
+        original_latents = latents.float() # original latents 
+
+        # We only needed the text_encoder (for text_embeddings) and the VAE (to encode images into latents) once.
+        # Moving them to CPU frees MPS memory so the UNet (running in FP32 for stability) can fit without OOM.
+        # gc + empty_cache release Python references and PyTorch’s cached MPS allocations to reduce fragmentation/peak usage.
+        self.pipe.text_encoder.to("cpu")
+        self.pipe.vae.to("cpu")
+        
+
+        del text_input, output
+        del image_tensor, latent_dist
+        gc.collect()
+        torch.mps.empty_cache()
 
         for t in tqdm(self.pipe.scheduler.timesteps):
-            noise = torch.randn((B, C, h, w), device=self.torch_device, dtype=latents.dtype, generator=self.generator)
-
+            noise = torch.randn((B, C, h, w), device=self.torch_device, dtype=torch.float32, generator=self.generator)
             # NOTE: scheduler.timesteps often yields a CPU scalar (sometimes float32, shape=[]) even when latents are on MPS/GPU.
             # Many scheduler/UNet calls expect timesteps as a 1D tensor on the SAME device (and often int64 indices),
             # so we reshape/move/cast it to avoid CPU↔MPS device mismatches and dtype/shape edge cases that can cause errors/NaNs.
             if torch.is_tensor(t):
-                t_tensor = t.reshape(1).to(original_latents.device)
+                t_tensor = t.reshape(1).to(device=original_latents.device, dtype=torch.float32)
             else:
-                t_tensor = torch.tensor([t], device=original_latents.device, dtype=torch.long)
+                t_tensor = torch.tensor([t], device=original_latents.device, dtype=torch.float32)
 
             latents = self.pipe.scheduler.add_noise(original_latents, noise, t_tensor)
 
-
             latent_model_input = self.pipe.scheduler.scale_model_input(latents, timestep=t_tensor)
-
-            # predict the noise residual
-            with torch.no_grad():
+            
+            # predict the noise residual and ensures we dont do backward_propagationa nd optimization
+            with torch.inference_mode():
                 noise_pred = self.pipe.unet(latent_model_input, t_tensor, encoder_hidden_states=text_embeddings).sample
-
-            residuals = (noise_pred - noise).detach()
+            
+            residuals = (noise_pred.float() - noise).detach()
 
             # Per-sample MSE at timestep t: square the residual (C×H×W per image) and average over all elements,
             # producing one scalar score per image in the batch.
             residual = residuals.pow(2).flatten(1).mean(dim=1)
             anomaly_score_map += residual
+
+            del noise_pred, residuals, latent_model_input, latents, noise
 
 
         anomaly_score_map /= len(self.pipe.scheduler.timesteps)

@@ -6,8 +6,8 @@ baseline_configs:
   image_batch:
     class_name: bottle
     is_defect: 1
-    image_W: 512
-    image_H: 512
+    image_W: 384
+    image_H: 384
   
   batch_size: 2
     
