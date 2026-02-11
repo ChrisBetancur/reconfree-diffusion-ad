@@ -64,56 +64,29 @@ class MvtecSample:
         self.defect_type = defect_type    # "good" or folder name like "crack"
 
 
-def get_imgs(class_name: str, defect_type: str, batch_size: int):
+
+
+def get_anomaly_imgs(class_name: str, defect_type : str, limiter: int):
     base_dataset_dirpath = "dataset/mvtec_anomaly_detection"
     dir_path = base_dataset_dirpath + "/" + class_name + "/test/" + defect_type
 
-    print(dir_path)
-
-    img_list = []
-
-    iter_dir_bath = Path(dir_path)
-
-    count = 0
-
-    for p in iter_dir_bath.iterdir():
-        if p.is_file():
-            img = Image.open(dir_path + "/" + p.name).convert("RGB")
-            img_list.append(img)
-
-            if count != -1:
-                count += 1
-
-            if batch_size == count:
-                break
-
-    return img_list
-
-
-def get_anomaly_imgs(class_name: str, batch_size: int, is_defect: bool):
-    base_dataset_dirpath = "dataset/mvtec_anomaly_detection"
-    dir_path = base_dataset_dirpath + "/" + class_name + "/test/"
-
-    iter_dir_bath = Path(dir_path)
+    iter_dir_path = Path(dir_path)
 
     mvtec_samples = []
-    print(dir_path)
 
-    if is_defect == 1:
-        for p in iter_dir_bath.iterdir():
-            if p.is_dir():
-                if p.name != "good":
-                    img_list = get_imgs(class_name, p.name, batch_size)
+    is_defect = 1 if defect_type == "good" else 0
 
-                    for img in img_list:
-                        mvtec_samples.append(MvtecSample(img, 1, p.name))
+    count = 0
+    for p in sorted(iter_dir_path.iterdir()):
+        if p.is_file() and p.suffix.lower() == ".png":
+            img = Image.open(dir_path + "/" + p.name).convert("RGB") 
+            mvtec_samples.append(MvtecSample(img, is_defect, p.name))
 
-    else:
-        img_list = get_imgs(class_name, "good", batch_size)
+        if count == limiter - 1:
+            break
 
-        for img in img_list:
-            mvtec_samples.append(MvtecSample(img, 0, "good"))
-
+        if limiter > 0:
+            count += 1
     
 
     return mvtec_samples

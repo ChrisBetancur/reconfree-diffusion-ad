@@ -1,5 +1,5 @@
 from enum import Enum, auto
-from diffusers import StableDiffusionPipeline, EulerDiscreteScheduler
+from diffusers import StableDiffusionPipeline, EulerDiscreteScheduler, DDPMScheduler, DDIMScheduler
 import torch
 import yaml
 import gc
@@ -101,6 +101,7 @@ class StableDiffusion_AD:
             self.model_id,
             revision = self.revision,
             torch_dtype=torch.float16,
+            low_cpu_mem_usage=True
         ).to(self.torch_device)
 
         # Only the unet with be fp32
@@ -108,13 +109,14 @@ class StableDiffusion_AD:
 
 
 
-        # NOT A CLUE WHAT THIS DOES BUT IT MIGHT HELP WITH SPEED ON MAC
+        # NOT A CLUE WHAT THIS DOES BUT IT MIGHT HELP WITH SPEED
         self.pipe.enable_attention_slicing()
+        self.pipe.enable_vae_slicing()
 
         # CURRENT SCHEDULER IS NOT WORKING FOR CUSTOMIZED TIMESTEPS, MAYBE THIS WORKS?
         # NEED TO RESEARCH THIS SCHEDULER and why latents = latents * self.pipe.scheduler.init_noise_sigma is used
 
-        self.pipe.scheduler = EulerDiscreteScheduler.from_config(self.pipe.scheduler.config)  
+        self.pipe.scheduler = DDPMScheduler.from_config(self.pipe.scheduler.config) # EulerDiscreteScheduler.from_config(self.pipe.scheduler.config)  
 
         
         # --- prediction type logging (epsilon vs v) ---
@@ -172,11 +174,13 @@ class StableDiffusion_AD:
         text_prompt_batch: list,
         residualDefinitionType: ResidualDefinitionType,
         timestep_strategy: TimestepStrategy,
-        num_inference_steps: int
+        num_inference_steps: int,
+        progress_cb=None, 
+        show_progress=True
     )->torch.Tensor:
-        self.log.info(f"image_W: {image_W}")
+        '''self.log.info(f"image_W: {image_W}")
         self.log.info(f"image_H: {image_H}")
-        self.log.info(f"residualDefinitionType: {residualDefinitionType}")
+        self.log.info(f"residualDefinitionType: {residualDefinitionType}")'''
 
         if len(mvtec_samples) != len(text_prompt_batch):
             self.log.error(
@@ -236,7 +240,7 @@ class StableDiffusion_AD:
             latents = latent_dist.sample() * self.pipe.vae.config.scaling_factor  # (B, 4, h, w)
 
 
-        self.log.info(f"init_noise_sigma={self.pipe.scheduler.init_noise_sigma}")
+        '''self.log.info(f"init_noise_sigma={self.pipe.scheduler.init_noise_sigma}")'''
 
         # CURRENTLY WE WILL USE THE DEFAULT TIMESTEPS, LETS NOT TOUCH IT UNTIL BASELINE WORKS
         self.pipe.scheduler.set_timesteps(num_inference_steps)
@@ -259,25 +263,43 @@ class StableDiffusion_AD:
         del text_input, output
         del image_tensor, latent_dist
         gc.collect()
-        torch.mps.empty_cache()
 
-        for t in tqdm(self.pipe.scheduler.timesteps):
-            noise = torch.randn((B, C, h, w), device=self.torch_device, dtype=torch.float32, generator=self.generator)
+        timesteps = self.pipe.scheduler.timesteps
+        iterator = timesteps if not show_progress else tqdm(timesteps)
+
+        for t in iterator:
             # NOTE: scheduler.timesteps often yields a CPU scalar (sometimes float32, shape=[]) even when latents are on MPS/GPU.
             # Many scheduler/UNet calls expect timesteps as a 1D tensor on the SAME device (and often int64 indices),
             # so we reshape/move/cast it to avoid CPU↔MPS device mismatches and dtype/shape edge cases that can cause errors/NaNs.
-            if torch.is_tensor(t):
+            '''if torch.is_tensor(t):
                 t_tensor = t.reshape(1).to(device=original_latents.device, dtype=torch.float32)
             else:
                 t_tensor = torch.tensor([t], device=original_latents.device, dtype=torch.float32)
 
             latents = self.pipe.scheduler.add_noise(original_latents, noise, t_tensor)
 
-            latent_model_input = self.pipe.scheduler.scale_model_input(latents, timestep=t_tensor)
+            latent_model_input = self.pipe.scheduler.scale_model_input(latents, timestep=t_tensor)'''
+
+            if torch.is_tensor(t):
+                t = t.to(device=self.torch_device, dtype=torch.long)
+                if t.ndim == 0:
+                    t = t.view(1)  # shape (1,)
+                else:
+                    t = t.view(-1)[:1]  # keep one value
+            else:
+                t = torch.tensor([t], device=self.torch_device, dtype=torch.long)
             
+
+            t_batch = t.expand(B)  # shape (B,)
+
+            noise = torch.randn((B, C, h, w), device=self.torch_device, dtype=torch.float32, generator=self.generator)
+
+            latents = self.pipe.scheduler.add_noise(original_latents, noise, t_batch)
+            latent_model_input = self.pipe.scheduler.scale_model_input(latents, t_batch)
+
             # predict the noise residual and ensures we dont do backward_propagationa nd optimization
             with torch.inference_mode():
-                noise_pred = self.pipe.unet(latent_model_input, t_tensor, encoder_hidden_states=text_embeddings).sample
+                noise_pred = self.pipe.unet(latent_model_input, t_batch, encoder_hidden_states=text_embeddings).sample
             
             residuals = (noise_pred.float() - noise).detach()
 
@@ -287,6 +309,9 @@ class StableDiffusion_AD:
             anomaly_score_map += residual
 
             del noise_pred, residuals, latent_model_input, latents, noise
+
+            if progress_cb is not None:
+                progress_cb(1)
 
 
         anomaly_score_map /= len(self.pipe.scheduler.timesteps)

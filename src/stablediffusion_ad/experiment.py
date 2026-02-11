@@ -4,6 +4,8 @@ import torchvision.transforms as T
 from .util import CoreLog, get_anomaly_imgs, MvtecSample
 from .model import StableDiffusion_AD, ResidualDefinitionType, TimestepStrategy, TextPromptSet
 import yaml
+from sklearn.metrics import roc_auc_score, average_precision_score, roc_curve, precision_recall_curve
+from tqdm.auto import tqdm
 
 def load_png_to_vae_input_tensor(
     png_path: str,
@@ -26,51 +28,42 @@ def load_png_to_vae_input_tensor(
 
 
 
-
 class Experiment:
     def __init__(
         self,
         log: CoreLog,
-        model_config_filepath: str
+        model_config_filepath: str,
+        class_name: str
     ):
         self.log = log
 
         self.model = StableDiffusion_AD(self.log)
         self.model.configure_ad(model_config_filepath)
 
+        self.anomaly_score_hist = {}
+        self.class_name = class_name
 
-    def configure_exp(self, exp_config_filepath: str) -> None:
-        self.log.info("Experiment Configurations:")
+
+    def configure_exp(self, exp_config_filepath: str, defect_type: str) -> None:
+        self.log.info("Experiment Configurations <" + self.class_name + ", " + defect_type + ">")
+
         with open(exp_config_filepath, "r", encoding="utf-8") as f:
             cfg = yaml.safe_load(f)
 
         # --- experiment configs (uses [] like your configure_ad) ---
         self.text_prompt_set = cfg["baseline_configs"]["text_prompt_set"]
-        
 
-        self.class_name = cfg["baseline_configs"]["image_batch"]["class_name"]
-        is_defect = cfg["baseline_configs"]["image_batch"]["is_defect"] # MUST MAKE IT DEFECTIVE VS NON DEFECTIVE
-        is_defect = int(is_defect)
-        print(is_defect)
+        self.defect_type = defect_type
+        self.limiter = int(cfg["baseline_configs"]["limiter"])
+
         self.image_W = cfg["baseline_configs"]["image_batch"]["image_W"]
         self.image_H = cfg["baseline_configs"]["image_batch"]["image_H"]
 
-        self.batch_size = cfg["baseline_configs"]["batch_size"]
 
-        self.mvtec_samples = get_anomaly_imgs(self.class_name, self.batch_size, is_defect)
+        self.mvtec_samples = get_anomaly_imgs(self.class_name, self.defect_type, self.limiter)
         self.batch_size = len(self.mvtec_samples)
 
 
-        '''if is_defect == "false":
-            image_test_batch = get_imgs(self.class_name, "good", self.batch_size)
-
-            for img in image_test_batch:
-                self.mvtec_samples.append(MvtecSample(img, 0, "good"))
-        else:
-            image_test_batch = get_anomaly_imgs(self.class_name, self.batch_size)
-
-            for img in image_test_batch:
-                self.mvtec_samples.append(MvtecSample(img, 1, "good")'''
 
         
         # TEMPORARY USING ONLY EMPTY
@@ -79,7 +72,6 @@ class Experiment:
         else:
             self.log.error("Temporary implementation, invalid text_prompt_set type")
             raise TypeError("Temporary implementation, invalid text_prompt_set type")
-
 
         self.residual_definition_type = cfg["baseline_configs"]["residual_definition_type"]
         self.timestep_strategy = cfg["baseline_configs"]["timestep_strategy"]
@@ -98,7 +90,7 @@ class Experiment:
 
         self.log.info("    image_batch:")
         self.log.info(f"        class_name: {self.class_name}")
-        self.log.info(f"        is_defect: {is_defect}")
+        self.log.info(f"        defect_type: {self.defect_type}")
 
         self.log.info(f"    batch_size: {self.batch_size}")
         self.log.info(f"    residual_definition_type: {self.residual_definition_type}")
@@ -108,27 +100,91 @@ class Experiment:
 
 
 
+    def measure_performance(self):
+        if "good" not in self.anomaly_score_hist:
+            raise ValueError("Need 'good' scores to evaluate.")
+        if len(self.anomaly_score_hist) < 2:
+            raise ValueError("Need at least one defect type in addition to 'good'.")
+            
+        y_true = []
+        y_score = []
+
+        for k, v in self.anomaly_score_hist.items():
+            label = 0 if k == "good" else 1
+            for i in range(len(v)):
+                y_true.append(label)
+                y_score.append(v[i].detach().cpu().item())
+
+        # fpr, tpr, _ = roc_curve(y_true, y_score)
+        roc_auc = roc_auc_score(y_true, y_score)
+
+        prec, rec, _ = precision_recall_curve(y_true, y_score)
+        ap = average_precision_score(y_true, y_score)
+
+        self.log.info(f"ROC-AUC: {roc_auc:.4f}")
+        self.log.info(f"AP: {ap:.4f}")
+
+
+
+
 
         
 
-    def run_experiment(self):
+    def run_experiment(self, micro_batch_size = -1):
         self.log.info("Experiment Start")
-        
-        
-        anomaly_score_map = self.model.compute_anomaly_scores(
-            mvtec_samples=self.mvtec_samples,
-            image_W=self.image_W,
-            image_H=self.image_H,
-            text_prompt_batch=self.text_prompt_batch,
-            residualDefinitionType=ResidualDefinitionType.DEFAULT,
-            timestep_strategy=TimestepStrategy.DEFAULT,
-            num_inference_steps=self.inference_step
-        )
+
+        if micro_batch_size == -1:      
+            anomaly_score_map = self.model.compute_anomaly_scores(
+                mvtec_samples=self.mvtec_samples,
+                image_W=self.image_W,
+                image_H=self.image_H,
+                text_prompt_batch=self.text_prompt_batch,
+                residualDefinitionType=ResidualDefinitionType.DEFAULT,
+                timestep_strategy=TimestepStrategy.DEFAULT,
+                num_inference_steps=self.inference_step
+            )
+        else:
+            anomaly_score_map = []
+            
+            n = len(self.mvtec_samples)
+            steps_per_sample = self.inference_step  # or len(self.model.pipe.scheduler.timesteps)
+            total = n * steps_per_sample
+
+            with tqdm(total=total, desc="Experiment", unit="step") as pbar:
+                for i in range(0, len(self.mvtec_samples), micro_batch_size):
+                    sample_chunk = self.mvtec_samples[i:i+micro_batch_size]
+                    prompt_chunk = self.text_prompt_batch[i:i+micro_batch_size]
+
+                    def cb(k):
+                        pbar.update(k)
+
+                    scores = self.model.compute_anomaly_scores(
+                        mvtec_samples=sample_chunk,
+                        image_W=self.image_W,
+                        image_H=self.image_H,
+                        text_prompt_batch=prompt_chunk,
+                        residualDefinitionType=ResidualDefinitionType.DEFAULT,
+                        timestep_strategy=TimestepStrategy.DEFAULT,
+                        num_inference_steps=self.inference_step,
+                        show_progress=False,
+                        progress_cb=cb
+                    )
+
+                    anomaly_score_map.extend([s.detach().cpu() for s in scores])
+
+                    del scores
+
 
         self.log.info("---Anomaly Scores---")
         self.log.info(anomaly_score_map)
-
-        
         self.log.info("Experiment end")
 
-    
+        self.anomaly_score_hist[self.defect_type] = anomaly_score_map
+
+
+    def gen_performance_review(self):
+
+
+        self.measure_performance()
+
+            
