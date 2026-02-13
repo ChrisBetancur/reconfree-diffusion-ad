@@ -132,8 +132,10 @@ class StableDiffusion_AD:
         self.log.info("}")
 
   
-
-        self.generator = torch.Generator(device=self.torch_device).manual_seed(self.seed)  # Seed generator to create the initial latent noise
+        if self.generator != "-1":
+            self.generator = torch.Generator(device=self.torch_device).manual_seed(self.seed)  # Seed generator to create the initial latent noise
+        else:
+            self.generator = torch.Generator(device=self.torch_device)
 
     # internal method
     def _generate_timestep_batch(self, timestep_strategy, max_timesteps, num_inference_steps):

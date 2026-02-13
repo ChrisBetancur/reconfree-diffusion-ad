@@ -96,7 +96,7 @@ def main() -> int:
         exp.configure_exp("experiments/baseline_exp.yaml", "missing_cable");        exp.run_experiment(2)
         exp.configure_exp("experiments/baseline_exp.yaml", "missing_wire");         exp.run_experiment(2)
         exp.configure_exp("experiments/baseline_exp.yaml", "poke_insulation");      exp.run_experiment(2)
-        exp.measure_performance()'''
+        exp.measure_performance()
 
         # capsule
         exp = Experiment(log, "config.yaml", "capsule")
@@ -109,7 +109,7 @@ def main() -> int:
         exp.measure_performance()
 
         # carpet
-        '''exp = Experiment(log, "config.yaml", "carpet")
+        exp = Experiment(log, "config.yaml", "carpet")
         exp.configure_exp("experiments/baseline_exp.yaml", "good");                exp.run_experiment()
         exp.configure_exp("experiments/baseline_exp.yaml", "color");               exp.run_experiment()
         exp.configure_exp("experiments/baseline_exp.yaml", "cut");                 exp.run_experiment()
@@ -130,77 +130,77 @@ def main() -> int:
 
         # hazelnut
         exp = Experiment(log, "config.yaml", "hazelnut")
-        exp.configure_exp("experiments/baseline_exp.yaml", "good");  exp.run_experiment()
-        exp.configure_exp("experiments/baseline_exp.yaml", "crack"); exp.run_experiment()
-        exp.configure_exp("experiments/baseline_exp.yaml", "cut");   exp.run_experiment()
-        exp.configure_exp("experiments/baseline_exp.yaml", "hole");  exp.run_experiment()
-        exp.configure_exp("experiments/baseline_exp.yaml", "print"); exp.run_experiment()
+        exp.configure_exp("experiments/baseline_exp.yaml", "good");  exp.run_experiment(2)
+        exp.configure_exp("experiments/baseline_exp.yaml", "crack"); exp.run_experiment(2)
+        exp.configure_exp("experiments/baseline_exp.yaml", "cut");   exp.run_experiment(2)
+        exp.configure_exp("experiments/baseline_exp.yaml", "hole");  exp.run_experiment(2)
+        exp.configure_exp("experiments/baseline_exp.yaml", "print"); exp.run_experiment(2)
         exp.measure_performance()
 
         # leather
         exp = Experiment(log, "config.yaml", "leather")
-        exp.configure_exp("experiments/baseline_exp.yaml", "good"); exp.run_experiment()
-        exp.configure_exp("experiments/baseline_exp.yaml", "color"); exp.run_experiment()
-        exp.configure_exp("experiments/baseline_exp.yaml", "cut");   exp.run_experiment()
-        exp.configure_exp("experiments/baseline_exp.yaml", "fold");  exp.run_experiment()
-        exp.configure_exp("experiments/baseline_exp.yaml", "glue");  exp.run_experiment()
-        exp.configure_exp("experiments/baseline_exp.yaml", "poke");  exp.run_experiment()
+        exp.configure_exp("experiments/baseline_exp.yaml", "good"); exp.run_experiment(2)
+        exp.configure_exp("experiments/baseline_exp.yaml", "color"); exp.run_experiment(2)
+        exp.configure_exp("experiments/baseline_exp.yaml", "cut");   exp.run_experiment(2)
+        exp.configure_exp("experiments/baseline_exp.yaml", "fold");  exp.run_experiment(2)
+        exp.configure_exp("experiments/baseline_exp.yaml", "glue");  exp.run_experiment(2)
+        exp.configure_exp("experiments/baseline_exp.yaml", "poke");  exp.run_experiment(2)
         exp.measure_performance()
 
         # metal_nut
         exp = Experiment(log, "config.yaml", "metal_nut")
-        exp.configure_exp("experiments/baseline_exp.yaml", "good");    exp.run_experiment()
-        exp.configure_exp("experiments/baseline_exp.yaml", "bent");    exp.run_experiment()
-        exp.configure_exp("experiments/baseline_exp.yaml", "color");   exp.run_experiment()
-        exp.configure_exp("experiments/baseline_exp.yaml", "flip");    exp.run_experiment()
-        exp.configure_exp("experiments/baseline_exp.yaml", "scratch"); exp.run_experiment()
+        exp.configure_exp("experiments/baseline_exp.yaml", "good");    exp.run_experiment(2)
+        exp.configure_exp("experiments/baseline_exp.yaml", "bent");    exp.run_experiment(2)
+        exp.configure_exp("experiments/baseline_exp.yaml", "color");   exp.run_experiment(2)
+        exp.configure_exp("experiments/baseline_exp.yaml", "flip");    exp.run_experiment(2)
+        exp.configure_exp("experiments/baseline_exp.yaml", "scratch"); exp.run_experiment(2)
         exp.measure_performance()
 
         # pill
         exp = Experiment(log, "config.yaml", "pill")
-        exp.configure_exp("experiments/baseline_exp.yaml", "good");           exp.run_experiment()
-        exp.configure_exp("experiments/baseline_exp.yaml", "color");          exp.run_experiment()
-        exp.configure_exp("experiments/baseline_exp.yaml", "combined");       exp.run_experiment()
-        exp.configure_exp("experiments/baseline_exp.yaml", "contamination");  exp.run_experiment()
-        exp.configure_exp("experiments/baseline_exp.yaml", "crack");          exp.run_experiment()
-        exp.configure_exp("experiments/baseline_exp.yaml", "faulty_imprint"); exp.run_experiment()
-        exp.configure_exp("experiments/baseline_exp.yaml", "pill_type");      exp.run_experiment()
-        exp.configure_exp("experiments/baseline_exp.yaml", "scratch");        exp.run_experiment()
+        exp.configure_exp("experiments/baseline_exp.yaml", "good");           exp.run_experiment(2)
+        exp.configure_exp("experiments/baseline_exp.yaml", "color");          exp.run_experiment(2)
+        exp.configure_exp("experiments/baseline_exp.yaml", "combined");       exp.run_experiment(2)
+        exp.configure_exp("experiments/baseline_exp.yaml", "contamination");  exp.run_experiment(2)
+        exp.configure_exp("experiments/baseline_exp.yaml", "crack");          exp.run_experiment(2)
+        exp.configure_exp("experiments/baseline_exp.yaml", "faulty_imprint"); exp.run_experiment(2)
+        exp.configure_exp("experiments/baseline_exp.yaml", "pill_type");      exp.run_experiment(2)
+        exp.configure_exp("experiments/baseline_exp.yaml", "scratch");        exp.run_experiment(2)
         exp.measure_performance()
 
         # screw
         exp = Experiment(log, "config.yaml", "screw")
-        exp.configure_exp("experiments/baseline_exp.yaml", "good");              exp.run_experiment()
-        exp.configure_exp("experiments/baseline_exp.yaml", "manipulated_front"); exp.run_experiment()
-        exp.configure_exp("experiments/baseline_exp.yaml", "scratch_head");      exp.run_experiment()
-        exp.configure_exp("experiments/baseline_exp.yaml", "scratch_neck");      exp.run_experiment()
-        exp.configure_exp("experiments/baseline_exp.yaml", "thread_side");       exp.run_experiment()
-        exp.configure_exp("experiments/baseline_exp.yaml", "thread_top");        exp.run_experiment()
+        exp.configure_exp("experiments/baseline_exp.yaml", "good");              exp.run_experiment(2)
+        exp.configure_exp("experiments/baseline_exp.yaml", "manipulated_front"); exp.run_experiment(2)
+        exp.configure_exp("experiments/baseline_exp.yaml", "scratch_head");      exp.run_experiment(2)
+        exp.configure_exp("experiments/baseline_exp.yaml", "scratch_neck");      exp.run_experiment(2)
+        exp.configure_exp("experiments/baseline_exp.yaml", "thread_side");       exp.run_experiment(2)
+        exp.configure_exp("experiments/baseline_exp.yaml", "thread_top");        exp.run_experiment(2)
         exp.measure_performance()
 
         # tile
         exp = Experiment(log, "config.yaml", "tile")
-        exp.configure_exp("experiments/baseline_exp.yaml", "good");       exp.run_experiment()
-        exp.configure_exp("experiments/baseline_exp.yaml", "crack");      exp.run_experiment()
-        exp.configure_exp("experiments/baseline_exp.yaml", "glue_strip"); exp.run_experiment()
-        exp.configure_exp("experiments/baseline_exp.yaml", "gray_stroke");exp.run_experiment()
-        exp.configure_exp("experiments/baseline_exp.yaml", "oil");        exp.run_experiment()
-        exp.configure_exp("experiments/baseline_exp.yaml", "rough");      exp.run_experiment()
+        exp.configure_exp("experiments/baseline_exp.yaml", "good");       exp.run_experiment(2)
+        exp.configure_exp("experiments/baseline_exp.yaml", "crack");      exp.run_experiment(2)
+        exp.configure_exp("experiments/baseline_exp.yaml", "glue_strip"); exp.run_experiment(2)
+        exp.configure_exp("experiments/baseline_exp.yaml", "gray_stroke");exp.run_experiment(2)
+        exp.configure_exp("experiments/baseline_exp.yaml", "oil");        exp.run_experiment(2)
+        exp.configure_exp("experiments/baseline_exp.yaml", "rough");      exp.run_experiment(2)
         exp.measure_performance()
 
         # toothbrush
         exp = Experiment(log, "config.yaml", "toothbrush")
-        exp.configure_exp("experiments/baseline_exp.yaml", "good");      exp.run_experiment()
-        exp.configure_exp("experiments/baseline_exp.yaml", "defective"); exp.run_experiment()
+        exp.configure_exp("experiments/baseline_exp.yaml", "good");      exp.run_experiment(2)
+        exp.configure_exp("experiments/baseline_exp.yaml", "defective"); exp.run_experiment(2)
         exp.measure_performance()
 
         # transistor
         exp = Experiment(log, "config.yaml", "transistor")
-        exp.configure_exp("experiments/baseline_exp.yaml", "good");         exp.run_experiment()
-        exp.configure_exp("experiments/baseline_exp.yaml", "bent_lead");    exp.run_experiment()
-        exp.configure_exp("experiments/baseline_exp.yaml", "cut_lead");     exp.run_experiment()
-        exp.configure_exp("experiments/baseline_exp.yaml", "damaged_case"); exp.run_experiment()
-        exp.configure_exp("experiments/baseline_exp.yaml", "misplaced");    exp.run_experiment()
+        exp.configure_exp("experiments/baseline_exp.yaml", "good");         exp.run_experiment(2)
+        exp.configure_exp("experiments/baseline_exp.yaml", "bent_lead");    exp.run_experiment(2)
+        exp.configure_exp("experiments/baseline_exp.yaml", "cut_lead");     exp.run_experiment(2)
+        exp.configure_exp("experiments/baseline_exp.yaml", "damaged_case"); exp.run_experiment(2)
+        exp.configure_exp("experiments/baseline_exp.yaml", "misplaced");    exp.run_experiment(2)
         exp.measure_performance()
 
         # wood
@@ -211,19 +211,19 @@ def main() -> int:
         exp.configure_exp("experiments/baseline_exp.yaml", "hole");     exp.run_experiment()
         exp.configure_exp("experiments/baseline_exp.yaml", "liquid");   exp.run_experiment()
         exp.configure_exp("experiments/baseline_exp.yaml", "scratch");  exp.run_experiment()
-        exp.measure_performance()
-
+        exp.measure_performance()'''
+        
         # zipper
         exp = Experiment(log, "config.yaml", "zipper")
-        exp.configure_exp("experiments/baseline_exp.yaml", "good");          exp.run_experiment()
-        exp.configure_exp("experiments/baseline_exp.yaml", "broken_teeth");  exp.run_experiment()
-        exp.configure_exp("experiments/baseline_exp.yaml", "combined");      exp.run_experiment()
-        exp.configure_exp("experiments/baseline_exp.yaml", "fabric_border"); exp.run_experiment()
-        exp.configure_exp("experiments/baseline_exp.yaml", "fabric_interior"); exp.run_experiment()
-        exp.configure_exp("experiments/baseline_exp.yaml", "rough");         exp.run_experiment()
-        exp.configure_exp("experiments/baseline_exp.yaml", "split_teeth");   exp.run_experiment()
-        exp.configure_exp("experiments/baseline_exp.yaml", "squeezed_teeth");exp.run_experiment()
-        exp.measure_performance()'''
+        exp.configure_exp("experiments/baseline_exp.yaml", "good");          exp.run_experiment(2)
+        exp.configure_exp("experiments/baseline_exp.yaml", "broken_teeth");  exp.run_experiment(2)
+        exp.configure_exp("experiments/baseline_exp.yaml", "combined");      exp.run_experiment(2)
+        exp.configure_exp("experiments/baseline_exp.yaml", "fabric_border"); exp.run_experiment(2)
+        exp.configure_exp("experiments/baseline_exp.yaml", "fabric_interior"); exp.run_experiment(2)
+        exp.configure_exp("experiments/baseline_exp.yaml", "rough");         exp.run_experiment(2)
+        exp.configure_exp("experiments/baseline_exp.yaml", "split_teeth");   exp.run_experiment(2)
+        exp.configure_exp("experiments/baseline_exp.yaml", "squeezed_teeth");exp.run_experiment(2)
+        exp.measure_performance()
 
         del exp
         gc.collect()
