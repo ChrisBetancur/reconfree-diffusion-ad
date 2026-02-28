@@ -1,0 +1,197 @@
+\documentclass[12pt,letterpaper]{article}
+
+% ---------- Formatting ----------
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{setspace}
+\setstretch{1.0} % single-spaced
+
+% Times New Roman-like text/math
+\usepackage{newtxtext,newtxmath}
+
+% ---------- Header ----------
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{(Page \thepage\ of \pageref{LastPage})}
+\fancyhead[R]{Betancur, Christopher}
+
+% Push header content outside margins (as required)
+\fancyhfoffset[L]{0.75in}
+\fancyhfoffset[R]{0.75in}
+
+\setlength{\headheight}{14pt}
+\setcounter{secnumdepth}{2}
+
+% Helper for Structured Abstract headers (must remain)
+\newcommand{\absitem}[1]{\noindent\textbf{#1}\ }
+
+\begin{document}
+
+% ---------- Title Page (all centered) ----------
+\thispagestyle{fancy}
+\begin{center}
+
+{\Large \textbf{Noise-Residual Anomaly Detection with Frozen Diffusion Models}\par}
+\vspace{1.25em}
+
+{\large Progress Report\par}
+\vspace{2.25em}
+
+{\large Christopher Betancur\par}
+\vspace{1.25em}
+
+{\large CS4490Z, Dept.\ of Computer Science\par}
+{\large Western University\par}
+\vspace{1.25em}
+
+{\large \today\par}
+\vspace{2.25em}
+
+{\large Project supervisor: Dr.\ Yalda Mohsenzadeh, Dept.\ of Computer Science\par}
+{\large Course instructor: Prof.\ Nazim Madhavji, Dept.\ of Computer Science\par}
+
+\end{center}
+\newpage
+
+% ---------- Structured Abstract ----------
+\section{Structured Abstract}
+
+\absitem{Context and motivation:}
+Anomaly detection in industrial settings is used to identify defects in images.
+There have been many models that have been shown to be successful at detecting anomalies.
+This work investigates whether a frozen, pretrained Stable Diffusion model can provide a reliable, training-free anomaly score using the MVTec Anomaly Detection (MVTec AD) benchmark dataset.
+Specifically, we examine whether the noise-prediction residual of a frozen diffusion model can be used as a zero-shot anomaly score on MVTec AD without image reconstruction, and how design choices such as timestep selection, number of noise draws, residual definition, and text-prompt conditioning affect detection accuracy and stability.
+
+\absitem{Research Question/Objectives:}
+RQ1: Can a frozen pretrained diffusion model’s noise-prediction residual be used as a zero-shot anomaly score for MVTec AD (image-level) without RGB reconstruction?
+RQ2: How do choices in the residual-based scoring procedure (timestep selection/schedule, normalization, etc.) affect anomaly detection performance and stability/reliability?
+RQ3: Will text prompts improve the noise-residual anomaly detection compared to no prompt, and how sensitive is it to prompt specificity?
+
+\absitem{Principal ideas:}
+Given a clean image encoded into a latent, Gaussian noise is sampled at defined timesteps and an anomaly score is computed from the residual between the true noise and the model-predicted noise.
+We test whether conditioning the denoiser using a CLIP-style text prompt, along with different design choices, changes residual-based anomaly sensitivity relative to an empty prompt.
+If time permits, we include a small exploratory patch-based extension as a design choice to consider, but the primary focus is whole-image scoring.
+
+\absitem{Research Methodology:}
+This thesis conducts an empirical experimental study using a frozen pretrained Stable Diffusion checkpoint (SD1.5) as a fixed scoring function.
+Images are encoded to latents, forward-diffused via sampled noise at chosen timesteps, and scored by the mean squared error between true noise and predicted noise under epsilon-prediction.
+Image-level anomaly detection is evaluated on MVTec AD using AUROC and AUPRC.
+Stability is evaluated on the normal-only training split by repeating scoring under different random seeds and summarizing per-image variance.
+
+\absitem{Anticipated results of your research:}
+We expect results that quantify detection performance and score stability as functions of timestep selection, number of noise draws, residual definition, and prompt templates/conditioning choices.
+The study is expected to clarify when diffusion noise-residual scoring is effective for industrial anomaly detection and how sensitive it is to stochastic estimation and prompting.
+
+\absitem{Anticipated Novelty:}
+A training-free anomaly detector based on diffusion noise-residual scoring in latent space (no RGB reconstruction), paired with a controlled study of prompt sensitivity and score stability under different scoring design choices on an industrial benchmark.
+
+\absitem{Anticipated impact of results:}
+This work aims to clarify whether and when diffusion noise-residuals are a reliable way of detecting anomalies in industrial images, and which implementation choices matter most.
+Beyond AUROC/AUPRC, the stability analysis is intended to provide guidance for future diffusion-based anomaly detection work and reduce deployment burden when anomalies are rare and expensive to label.
+
+\absitem{Progress to date:}
+% TODO: Fill with NEW progress (do not include proposal writing).
+
+\absitem{Work yet to do:}
+% TODO: Fill with NEW remaining work.
+
+\absitem{Limitations:}
+Potential limitations include limited experimental coverage due to computational cost.
+We cannot sweep through all timestep strategies, timestep-set sizes, or numbers of noise draws, so evaluation will be restricted to a feasible subset of configurations given the computational budget.
+
+% ---------- 1) Summary of work done to date ----------
+\section{Summary of work done to date}
+
+\begin{enumerate}
+\item \textit{\underline{Implemented baseline residual-scoring pipeline (image $\rightarrow$ latent $\rightarrow$ residual score).}}
+Built an initial end-to-end implementation that encodes MVTec images into Stable Diffusion VAE latents and computes an image-level anomaly score by averaging per-timestep noise-prediction residuals. The score is computed as the mean squared error between sampled forward-process noise and the U-Net's predicted noise, aggregated across inference timesteps.
+
+\item \textit{\underline{Integrated Stable Diffusion (SD1.5) model loading and scheduler setup.}}
+Implemented configuration-driven model loading using \texttt{diffusers} \texttt{StableDiffusionPipeline} with SD1.5, set the scheduler to \texttt{DDPMScheduler}, logged scheduler prediction type (epsilon vs.\ v-prediction), and moved the U-Net to FP32 for numerical stability while keeping other components in lower precision where applicable.
+
+\item \textit{\underline{Implemented batched MVTec sample handling and experiment harness.}}
+Created an \texttt{Experiment} class to load subsets of MVTec samples by class/defect type, build prompt batches, run experiments in full-batch or micro-batched mode, and store per-defect-type anomaly score histories for later evaluation.
+
+\item \textit{\underline{Added preliminary evaluation metrics and visualization.}}
+Implemented image-level evaluation using ROC-AUC and average precision (AUPRC/AP) from stored score histories, and added a score-distribution histogram plot comparing normal vs.\ defective samples to help diagnose separability.
+
+\item \textit{\underline{Implemented memory-management and progress tracking utilities for long runs.}}
+Added logic to offload the text encoder and VAE to CPU after latent and embedding computation to reduce GPU/MPS memory pressure during U-Net inference, and integrated optional progress reporting via \texttt{tqdm} with a callback mechanism for micro-batch execution.
+\end{enumerate}
+
+% ---------- 2) Novelty ----------
+\section{Novelty}
+% NOTE: Keep within required word limits when you fill/adjust.
+
+\subsection{What is novel about the thesis work}
+Repurposing a frozen, pretrained Stable Diffusion model as an anomaly scoring function using latent-space noise-prediction residuals, without training, fine-tuning, or RGB reconstruction. In addition to reporting detection performance, the work explicitly studies score stability under stochastic Monte Carlo estimation (noise draws and timestep sampling), and isolates the contribution of CLIP-style prompt conditioning relative to an empty prompt. An optional patch-based variant is considered only as a minimal, training-free extension for small, localized defects.
+
+\subsection{Comparison with competitors/baselines}
+This work is closest to diffusion-residual scoring approaches such as DZAD, which evaluates noise-residual signals for anomaly detection on MVTec AD but includes trained components for detection/localization. In contrast, the intended method keeps the diffusion model fully frozen and uses the residual directly as a zero-shot image-level anomaly score, emphasizing a controlled analysis of design knobs (timestep selection, number of noise draws, residual definition) and their impact on both performance and stability. The approach also relates to ``Your Diffusion Model is Secretly a Zero-Shot Classifier,'' which uses frozen Stable Diffusion residuals for zero-shot classification; here the same residual signal is adapted to anomaly detection rather than classification, and the study places heavier emphasis on prompt sensitivity and reliability under stochastic estimation. The goal is not to outperform specialized trained anomaly detectors, but to establish when and how a training-free diffusion residual score is usable and what implementation choices most affect robustness.
+
+% ---------- 3) Technologies used to date ----------
+\section{Technologies, systems, programming languages, etc., used to date}
+
+\begin{center}
+\begin{tabular}{|p{2.2in}|p{3.9in}|}
+\hline
+\textbf{Name of technology, system, etc.} & \textbf{Brief description of its use in the project} \\
+\hline
+Python & Implemented the experiment harness, data loading, and anomaly scoring pipeline. \\
+\hline
+PyTorch & Tensor operations, random noise sampling, model execution, and device/dtype management. \\
+\hline
+Hugging Face \texttt{diffusers} & Loaded SD1.5 via \texttt{StableDiffusionPipeline}, used U-Net/VAE components, and configured the scheduler (\texttt{DDPMScheduler}). \\
+\hline
+Pillow (PIL) & Loaded and resized images; converted images to RGB for preprocessing. \\
+\hline
+\texttt{torchvision.transforms} & Converted PIL images to tensors and normalized inputs for VAE encoding. \\
+\hline
+YAML / \texttt{pyyaml} & Read model/experiment configuration files (model id, device, dtype, timesteps, etc.). \\
+\hline
+scikit-learn (\texttt{sklearn.metrics}) & Computed ROC-AUC and Average Precision (AUPRC/AP) for image-level anomaly detection evaluation. \\
+\hline
+\texttt{tqdm} & Progress bars for long-running timestep loops and micro-batch execution. \\
+\hline
+Matplotlib & Generated diagnostic plots (e.g., anomaly score histograms for normal vs.\ defective samples). \\
+\hline
+MVTec AD dataset & Benchmark dataset used to obtain normal/defective samples for evaluation and testing. \\
+\hline
+CUDA (NVIDIA GPU) / MPS (Apple) & Hardware acceleration used to run Stable Diffusion inference (as available). \\
+\hline
+\end{tabular}
+\end{center}
+
+% ---------- 4) Summary of work yet to be done ----------
+\section{Summary of work yet to be done}
+
+\begin{enumerate}
+\item \textit{\underline{Validate and refine the baseline scoring procedure.}}
+Confirm that the current residual-scoring pipeline behaves as intended and refine it through controlled sweeps over timestep selection and schedules, reporting AUROC/AUPRC on MVTec AD and checking that score distributions provide consistent separation between good and defective samples.
+
+\item \textit{\underline{Run controlled sweeps over timestep selection and schedules.}}
+Evaluate image-level anomaly detection performance as a function of timestep set size and selection strategy (including schedules), using AUROC and AUPRC on MVTec AD.
+
+\item \textit{\underline{Study Monte Carlo effects: number of noise draws and score stability.}}
+Repeat scoring under different random seeds and different numbers of noise draws to quantify per-image variance on the normal-only training split, and summarize stability trends.
+
+\item \textit{\underline{Evaluate residual definitions, aggregation, and normalization choices.}}
+Compare alternative residual/aggregation formulations within the same frozen epsilon-prediction setup, and test normalization strategies to understand their impact on performance and reliability.
+
+\item \textit{\underline{Systematically evaluate text-prompt conditioning and sensitivity.}}
+Test whether CLIP-style text prompts improve noise-residual anomaly detection versus an empty prompt, and measure sensitivity to prompt specificity using prompt templates.
+
+\item \textit{\underline{Optional exploratory extension and final write-up.}}
+If time permits, evaluate a minimal patch-based variant as an additional design choice for localized defects, then consolidate results into the final report with clear experimental settings and comparisons across design knobs.
+\end{enumerate}
+
+% ---------- 5) References ----------
+\section{References}
+\bibliographystyle{apalike}
+\bibliography{references}
+\nocite{*}
+
+
+\end{document}

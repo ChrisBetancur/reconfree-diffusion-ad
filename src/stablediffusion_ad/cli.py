@@ -96,7 +96,7 @@ def main() -> int:
         exp.configure_exp("experiments/baseline_exp.yaml", "missing_cable");        exp.run_experiment(2)
         exp.configure_exp("experiments/baseline_exp.yaml", "missing_wire");         exp.run_experiment(2)
         exp.configure_exp("experiments/baseline_exp.yaml", "poke_insulation");      exp.run_experiment(2)
-        exp.measure_performance()
+        exp.measure_performance()'''
 
         # capsule
         exp = Experiment(log, "config.yaml", "capsule")
@@ -109,7 +109,7 @@ def main() -> int:
         exp.measure_performance()
 
         # carpet
-        exp = Experiment(log, "config.yaml", "carpet")
+        '''exp = Experiment(log, "config.yaml", "carpet")
         exp.configure_exp("experiments/baseline_exp.yaml", "good");                exp.run_experiment()
         exp.configure_exp("experiments/baseline_exp.yaml", "color");               exp.run_experiment()
         exp.configure_exp("experiments/baseline_exp.yaml", "cut");                 exp.run_experiment()
@@ -214,7 +214,7 @@ def main() -> int:
         exp.measure_performance()'''
         
         # zipper
-        exp = Experiment(log, "config.yaml", "zipper")
+        '''exp = Experiment(log, "config.yaml", "zipper")
         exp.configure_exp("experiments/baseline_exp.yaml", "good");          exp.run_experiment(2)
         exp.configure_exp("experiments/baseline_exp.yaml", "broken_teeth");  exp.run_experiment(2)
         exp.configure_exp("experiments/baseline_exp.yaml", "combined");      exp.run_experiment(2)
@@ -223,7 +223,7 @@ def main() -> int:
         exp.configure_exp("experiments/baseline_exp.yaml", "rough");         exp.run_experiment(2)
         exp.configure_exp("experiments/baseline_exp.yaml", "split_teeth");   exp.run_experiment(2)
         exp.configure_exp("experiments/baseline_exp.yaml", "squeezed_teeth");exp.run_experiment(2)
-        exp.measure_performance()
+        exp.measure_performance()'''
 
         del exp
         gc.collect()

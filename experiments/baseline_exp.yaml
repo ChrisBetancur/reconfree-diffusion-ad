@@ -11,4 +11,6 @@ baseline_configs:
     
   residual_definition_type: default
   timestep_strategy: default
-  inference_step: 20
+
+  total_timesteps: 1000
+  sample_interval: 2

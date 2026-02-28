@@ -6,6 +6,9 @@ from .model import StableDiffusion_AD, ResidualDefinitionType, TimestepStrategy,
 import yaml
 from sklearn.metrics import roc_auc_score, average_precision_score, roc_curve, precision_recall_curve
 from tqdm.auto import tqdm
+import matplotlib.pyplot as plt
+import numpy as np
+import os
 
 def load_png_to_vae_input_tensor(
     png_path: str,
@@ -69,18 +72,21 @@ class Experiment:
         # TEMPORARY USING ONLY EMPTY
         if self.text_prompt_set == "empty":
             self.text_prompt_batch = [""] * self.batch_size
+            # self.text_prompt_batch = [f"a photo of a {self.defect_type} {self.class_name}"] * self.batch_size
         else:
             self.log.error("Temporary implementation, invalid text_prompt_set type")
             raise TypeError("Temporary implementation, invalid text_prompt_set type")
 
         self.residual_definition_type = cfg["baseline_configs"]["residual_definition_type"]
         self.timestep_strategy = cfg["baseline_configs"]["timestep_strategy"]
-        self.inference_step = cfg["baseline_configs"]["inference_step"]
+        # self.inference_step = cfg["baseline_configs"]["inference_step"]
+        self.total_timesteps = cfg["baseline_configs"]["total_timesteps"]
+        self.sample_interval = cfg["baseline_configs"]["sample_interval"]
 
         if not isinstance(self.batch_size, int) or self.batch_size <= 0:
             raise ValueError("baseline_configs.batch_size must be a positive int.")
-        if not isinstance(self.inference_step, int) or self.inference_step <= 0:
-            raise ValueError("baseline_configs.inference_step must be a positive int.")
+        # if not isinstance(self.inference_step, int) or self.inference_step <= 0:
+        #    raise ValueError("baseline_configs.inference_step must be a positive int.")
 
         # --- logging (mirrors your style) ---
         self.log.info("Experiment Configurations {")
@@ -95,7 +101,8 @@ class Experiment:
         self.log.info(f"    batch_size: {self.batch_size}")
         self.log.info(f"    residual_definition_type: {self.residual_definition_type}")
         self.log.info(f"    timestep_strategy: {self.timestep_strategy}")
-        self.log.info(f"    inference_step: {self.inference_step}")
+        self.log.info(f"    total_timesteps: {self.total_timesteps}")
+        self.log.info(f"    sample_interval: {self.sample_interval}")
         self.log.info("}")
 
 
@@ -124,6 +131,32 @@ class Experiment:
         self.log.info(f"ROC-AUC: {roc_auc:.4f}")
         self.log.info(f"AP: {ap:.4f}")
 
+        roc_auc = roc_auc_score(y_true, y_score)
+        prec, rec, _ = precision_recall_curve(y_true, y_score)
+        ap = average_precision_score(y_true, y_score)
+
+        self.log.info(f"ROC-AUC: {roc_auc:.4f}")
+        self.log.info(f"AP: {ap:.4f}")
+
+        if plt:
+            y_true_np = np.asarray(y_true)
+            y_score_np = np.asarray(y_score)
+
+            plt.figure()
+            plt.hist(y_score_np[y_true_np == 0], bins=50, alpha=0.6, density=True, label="good")
+            plt.hist(y_score_np[y_true_np == 1], bins=50, alpha=0.6, density=True, label="defect")
+            plt.xlabel("Anomaly score")
+            plt.ylabel("Density")
+            plt.title("Anomaly score distribution by class")
+            plt.legend()
+
+            # save in *current working directory*
+            fname = self.class_name
+            out_path = os.path.join(os.getcwd(), fname)
+            plt.savefig(out_path, dpi=200, bbox_inches="tight")
+            plt.close()
+
+            self.log.info(f"Saved score distribution plot to: {out_path}")
 
 
 
@@ -141,7 +174,9 @@ class Experiment:
                 text_prompt_batch=self.text_prompt_batch,
                 residualDefinitionType=ResidualDefinitionType.DEFAULT,
                 timestep_strategy=TimestepStrategy.DEFAULT,
-                num_inference_steps=self.inference_step
+                # num_inference_steps=self.inference_step
+                total_timesteps = self.total_timesteps,
+                sample_interval = self.total_timesteps
             )
         else:
             anomaly_score_map = []
@@ -165,7 +200,8 @@ class Experiment:
                         text_prompt_batch=prompt_chunk,
                         residualDefinitionType=ResidualDefinitionType.DEFAULT,
                         timestep_strategy=TimestepStrategy.DEFAULT,
-                        num_inference_steps=self.inference_step,
+                        total_timesteps = self.total_timesteps,
+                        sample_interval = self.total_timesteps,
                         show_progress=False,
                         progress_cb=cb
                     )
@@ -181,10 +217,5 @@ class Experiment:
 
         self.anomaly_score_hist[self.defect_type] = anomaly_score_map
 
-
-    def gen_performance_review(self):
-
-
-        self.measure_performance()
 
             
