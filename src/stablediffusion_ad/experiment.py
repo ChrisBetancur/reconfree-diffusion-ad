@@ -9,6 +9,7 @@ from tqdm.auto import tqdm
 import matplotlib.pyplot as plt
 import numpy as np
 import os
+import math
 
 def load_png_to_vae_input_tensor(
     png_path: str,
@@ -105,63 +106,68 @@ class Experiment:
         self.log.info(f"    sample_interval: {self.sample_interval}")
         self.log.info("}")
 
-
-
     def measure_performance(self):
         if "good" not in self.anomaly_score_hist:
             raise ValueError("Need 'good' scores to evaluate.")
         if len(self.anomaly_score_hist) < 2:
             raise ValueError("Need at least one defect type in addition to 'good'.")
-            
+
         y_true = []
         y_score = []
 
         for k, v in self.anomaly_score_hist.items():
             label = 0 if k == "good" else 1
-            for i in range(len(v)):
+            for t in v:
                 y_true.append(label)
-                y_score.append(v[i].detach().cpu().item())
+                y_score.append(t.detach().cpu().item())
 
-        # fpr, tpr, _ = roc_curve(y_true, y_score)
         roc_auc = roc_auc_score(y_true, y_score)
-
-        prec, rec, _ = precision_recall_curve(y_true, y_score)
         ap = average_precision_score(y_true, y_score)
 
         self.log.info(f"ROC-AUC: {roc_auc:.4f}")
         self.log.info(f"AP: {ap:.4f}")
 
-        roc_auc = roc_auc_score(y_true, y_score)
-        prec, rec, _ = precision_recall_curve(y_true, y_score)
-        ap = average_precision_score(y_true, y_score)
+        y_true_np = np.asarray(y_true, dtype=np.int32)
+        y_score_np = np.asarray(y_score, dtype=np.float64)
 
-        self.log.info(f"ROC-AUC: {roc_auc:.4f}")
-        self.log.info(f"AP: {ap:.4f}")
+        good_scores = y_score_np[y_true_np == 0]
+        defect_scores = y_score_np[y_true_np == 1]
 
+        def _log_var_std(name, arr):
+            n = arr.size
+            if n < 2:
+                self.log.info(f"[{name}] n={n} (need >=2 for sample var/std)")
+                return None
+            var = float(arr.var(ddof=1))  # sample variance
+            std = float(arr.std(ddof=1))  # sample std
+            self.log.info(f"[{name}] n={n} std={std:.6g} var={var:.6g}")
+            return {"n": n, "std": std, "var": var}
+
+        all_stats = _log_var_std("all", y_score_np)
+        good_stats = _log_var_std("good", good_scores)
+        defect_stats = _log_var_std("defect", defect_scores)
+
+        # Optional: quick relative comparison (remove if you want even less output)
+        if good_stats is not None and defect_stats is not None:
+            var_ratio = defect_stats["var"] / good_stats["var"] if good_stats["var"] > 0 else float("nan")
+            std_ratio = defect_stats["std"] / good_stats["std"] if good_stats["std"] > 0 else float("nan")
+            self.log.info(f"[defect] vs good: var_ratio={var_ratio:.3g} std_ratio={std_ratio:.3g}")
+
+        # Plot stays optional (unchanged)
         if plt:
-            y_true_np = np.asarray(y_true)
-            y_score_np = np.asarray(y_score)
-
             plt.figure()
-            plt.hist(y_score_np[y_true_np == 0], bins=50, alpha=0.6, density=True, label="good")
-            plt.hist(y_score_np[y_true_np == 1], bins=50, alpha=0.6, density=True, label="defect")
+            plt.hist(good_scores, bins=50, alpha=0.6, density=True, label="good")
+            plt.hist(defect_scores, bins=50, alpha=0.6, density=True, label="defect")
             plt.xlabel("Anomaly score")
             plt.ylabel("Density")
             plt.title("Anomaly score distribution by class")
             plt.legend()
 
-            # save in *current working directory*
             fname = self.class_name
             out_path = os.path.join(os.getcwd(), fname)
             plt.savefig(out_path, dpi=200, bbox_inches="tight")
             plt.close()
-
             self.log.info(f"Saved score distribution plot to: {out_path}")
-
-
-
-
-        
 
     def run_experiment(self, micro_batch_size = -1):
         self.log.info("Experiment Start")
@@ -176,13 +182,13 @@ class Experiment:
                 timestep_strategy=TimestepStrategy.DEFAULT,
                 # num_inference_steps=self.inference_step
                 total_timesteps = self.total_timesteps,
-                sample_interval = self.total_timesteps
+                sample_interval = self.sample_interval
             )
         else:
             anomaly_score_map = []
             
             n = len(self.mvtec_samples)
-            steps_per_sample = self.inference_step  # or len(self.model.pipe.scheduler.timesteps)
+            steps_per_sample = math.ceil(self.total_timesteps / self.sample_interval)
             total = n * steps_per_sample
 
             with tqdm(total=total, desc="Experiment", unit="step") as pbar:
@@ -190,7 +196,7 @@ class Experiment:
                     sample_chunk = self.mvtec_samples[i:i+micro_batch_size]
                     prompt_chunk = self.text_prompt_batch[i:i+micro_batch_size]
 
-                    def cb(k):
+                    def cb(k=1):
                         pbar.update(k)
 
                     scores = self.model.compute_anomaly_scores(
@@ -200,14 +206,13 @@ class Experiment:
                         text_prompt_batch=prompt_chunk,
                         residualDefinitionType=ResidualDefinitionType.DEFAULT,
                         timestep_strategy=TimestepStrategy.DEFAULT,
-                        total_timesteps = self.total_timesteps,
-                        sample_interval = self.total_timesteps,
+                        total_timesteps=self.total_timesteps,
+                        sample_interval=self.sample_interval,
                         show_progress=False,
                         progress_cb=cb
                     )
 
                     anomaly_score_map.extend([s.detach().cpu() for s in scores])
-
                     del scores
 
 

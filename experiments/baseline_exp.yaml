@@ -13,4 +13,4 @@ baseline_configs:
   timestep_strategy: default
 
   total_timesteps: 1000
-  sample_interval: 2
+  sample_interval: 25
