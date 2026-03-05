@@ -30,6 +30,14 @@ def load_png_to_vae_input_tensor(
     return x  # ready to feed into pipe.vae.encode(x)
 
 
+def compute_seperation_perf(self, y_true, y_score):
+    auc = roc_auc_score(y_true, y_score)
+    auc_inv = roc_auc_score(y_true, -y_score)
+    best = max(auc, auc_inv)
+
+    return best
+
+    
 
 
 class Experiment:
@@ -106,7 +114,15 @@ class Experiment:
         self.log.info(f"    sample_interval: {self.sample_interval}")
         self.log.info("}")
 
-    def measure_performance(self):
+
+    
+
+
+
+    def measure_defect_perf(self):
+        pass
+
+    def measure_exp_perf(self):
         if "good" not in self.anomaly_score_hist:
             raise ValueError("Need 'good' scores to evaluate.")
         if len(self.anomaly_score_hist) < 2:
@@ -153,21 +169,7 @@ class Experiment:
             std_ratio = defect_stats["std"] / good_stats["std"] if good_stats["std"] > 0 else float("nan")
             self.log.info(f"[defect] vs good: var_ratio={var_ratio:.3g} std_ratio={std_ratio:.3g}")
 
-        # Plot stays optional (unchanged)
-        if plt:
-            plt.figure()
-            plt.hist(good_scores, bins=50, alpha=0.6, density=True, label="good")
-            plt.hist(defect_scores, bins=50, alpha=0.6, density=True, label="defect")
-            plt.xlabel("Anomaly score")
-            plt.ylabel("Density")
-            plt.title("Anomaly score distribution by class")
-            plt.legend()
-
-            fname = self.class_name
-            out_path = os.path.join(os.getcwd(), fname)
-            plt.savefig(out_path, dpi=200, bbox_inches="tight")
-            plt.close()
-            self.log.info(f"Saved score distribution plot to: {out_path}")
+  
 
     def run_experiment(self, micro_batch_size = -1):
         self.log.info("Experiment Start")
@@ -211,6 +213,8 @@ class Experiment:
                         show_progress=False,
                         progress_cb=cb
                     )
+
+                    self.defect_scores = scores
 
                     anomaly_score_map.extend([s.detach().cpu() for s in scores])
                     del scores
