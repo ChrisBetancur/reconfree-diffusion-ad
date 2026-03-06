@@ -137,6 +137,12 @@ class StableDiffusion_AD:
         else:
             self.generator = torch.Generator(device=self.torch_device)
 
+        self.use_calibration_params = False
+
+    def setup_calibration_params(self, calibration_params: dict):
+        self.calibration_params = calibration_params
+        self.use_calibration_params = True
+
     # internal method
     def _generate_timestep_batch(self, timestep_strategy, max_timesteps, num_inference_steps):
         if timestep_strategy == TimestepStrategy.DEFAULT:
@@ -323,9 +329,22 @@ class StableDiffusion_AD:
             del noise_pred, residuals, latent_model_input, latents, noise
 
             if progress_cb is not None:
-                progress_cb((i + 1) / len(timesteps))
+                progress_cb(1)
+
 
 
         anomaly_score_map /= len(timesteps)
+
+        # Should only be used when calibration is done.
+        if self.use_calibration_params:
+            eps = 1e-12
+            m = torch.tensor(self.calibration_params["median_good"], device=anomaly_score_map.device)
+            mad = torch.tensor(self.calibration_params["mad_good"], device=anomaly_score_map.device)
+
+            anomaly_score_map = (anomaly_score_map - m).abs() / (mad + eps)
+
+
+
+
         return anomaly_score_map
 

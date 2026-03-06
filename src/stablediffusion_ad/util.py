@@ -68,13 +68,17 @@ class MvtecSample:
 
 def get_anomaly_imgs(class_name: str, defect_type : str, limiter: int):
     base_dataset_dirpath = "dataset/mvtec_anomaly_detection"
-    dir_path = base_dataset_dirpath + "/" + class_name + "/test/" + defect_type
+    if defect_type != "calibration":
+        dir_path = base_dataset_dirpath + "/" + class_name + "/test/" + defect_type
+    else:
+        dir_path = base_dataset_dirpath + "/" + class_name + "/test/good"
+
 
     iter_dir_path = Path(dir_path)
 
     mvtec_samples = []
 
-    is_defect = 1 if defect_type == "good" else 0
+    is_defect = 1 if defect_type == "good" or defect_type == "calibration" else 0
 
     count = 0
     for p in sorted(iter_dir_path.iterdir()):
@@ -91,5 +95,20 @@ def get_anomaly_imgs(class_name: str, defect_type : str, limiter: int):
 
     return mvtec_samples
 
+
+def compute_median_mad(scores: list[torch.Tensor], eps: float = 1e-12):
+    if len(scores) == 0:
+        raise ValueError("scores is an empty list")
+
+    if not all(torch.is_tensor(x) for x in scores):
+        raise TypeError("scores must be a list of torch.Tensor")
+
+    s = torch.cat([x.detach().float().flatten() for x in scores], dim=0)
+
+    med = torch.median(s)
+    mad = torch.median(torch.abs(s - med))
+    mad = torch.clamp(mad, min=eps)
+
+    return med, mad
 
 

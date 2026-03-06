@@ -1,7 +1,7 @@
 import torch
 from PIL import Image
 import torchvision.transforms as T
-from .util import CoreLog, get_anomaly_imgs, MvtecSample
+from .util import CoreLog, get_anomaly_imgs, MvtecSample, compute_median_mad
 from .model import StableDiffusion_AD, ResidualDefinitionType, TimestepStrategy, TextPromptSet
 import yaml
 from sklearn.metrics import roc_auc_score, average_precision_score, roc_curve, precision_recall_curve
@@ -54,6 +54,8 @@ class Experiment:
 
         self.anomaly_score_hist = {}
         self.class_name = class_name
+        self.calibration_params = {}
+        self.cached_good_scores = None
 
 
     def configure_exp(self, exp_config_filepath: str, defect_type: str) -> None:
@@ -73,6 +75,9 @@ class Experiment:
 
 
         self.mvtec_samples = get_anomaly_imgs(self.class_name, self.defect_type, self.limiter)
+
+        self.is_calibrated = cfg["baseline_configs"]["calibration"]
+
         self.batch_size = len(self.mvtec_samples)
 
 
@@ -94,10 +99,7 @@ class Experiment:
 
         if not isinstance(self.batch_size, int) or self.batch_size <= 0:
             raise ValueError("baseline_configs.batch_size must be a positive int.")
-        # if not isinstance(self.inference_step, int) or self.inference_step <= 0:
-        #    raise ValueError("baseline_configs.inference_step must be a positive int.")
 
-        # --- logging (mirrors your style) ---
         self.log.info("Experiment Configurations {")
         self.log.info("baseline_configs:")
 
@@ -112,17 +114,96 @@ class Experiment:
         self.log.info(f"    timestep_strategy: {self.timestep_strategy}")
         self.log.info(f"    total_timesteps: {self.total_timesteps}")
         self.log.info(f"    sample_interval: {self.sample_interval}")
+        self.log.info(f"    is_calibrated: {self.is_calibrated}")
         self.log.info("}")
 
+        # SHOULD RUN ONLY ONCE
+        if self.is_calibrated and (
+            len(self.calibration_params) == 0
+            or self.calibration_params.get("name_good") != self.class_name
+        ):
+                
+            
+            self.calibration_params["name_good"] = self.class_name
+            self.calibration_params["samples_good"] = get_anomaly_imgs(self.class_name, "calibration", self.limiter)
 
-    
+            self.log.info("Calibrating model...")
+
+            text_prompt_batch = []
+            
+            if self.text_prompt_set == "empty":
+                text_prompt_batch = [""] * len(self.calibration_params["samples_good"])
+
+            anomaly_score_map = self._generate_anomaly_score_map(
+                samples = self.calibration_params["samples_good"],
+                text_prompt_batch = text_prompt_batch,
+                micro_batch_size = 2
+            )
+
+            med, mad = compute_median_mad(anomaly_score_map)
+
+            self.calibration_params["median_good"] = float(med.cpu().item())
+            self.calibration_params["mad_good"] = float(mad.cpu().item())
+            self.calibration_params["n_good"] = int(sum(x.numel() for x in anomaly_score_map))
+
+            self.log.info("Calibration params):")
+            self.log.info(f"    median_good: {self.calibration_params['median_good']:.6e}")
+            self.log.info(f"    mad_good: {self.calibration_params['mad_good']:.6e}")
+
+            self.model.setup_calibration_params(self.calibration_params)
 
 
 
-    def measure_defect_perf(self):
-        pass
+            
 
-    def measure_exp_perf(self):
+
+
+
+
+
+
+    def measure_defect_perf(self, anomaly_scores):
+        y_true = []
+        y_score = []
+
+        for k, v in anomaly_scores.items():
+            label = 0 if k == "good" else 1
+            for t in v:
+                y_true.append(label)
+                y_score.append(t.detach().cpu().item())
+
+        roc_auc = roc_auc_score(y_true, y_score)
+        ap = average_precision_score(y_true, y_score)
+
+        self.log.info(f"Defect Performance: {self.defect_type}")
+        self.log.info(f"ROC-AUC: {roc_auc:.4f}")
+        self.log.info(f"AP: {ap:.4f}")
+
+    def calibrate_scores(self, scores):
+        if not self.is_calibrated:
+            return scores
+
+        if "median_good" not in self.calibration_params or "mad_good" not in self.calibration_params:
+            raise RuntimeError("Calibration params are missing. Run calibration first.")
+
+        median_good = float(self.calibration_params["median_good"])
+        mad_good = float(self.calibration_params["mad_good"])
+
+        if mad_good <= 0:
+            raise ValueError(f"Invalid mad_good={mad_good}. Must be > 0.")
+
+        calibrated = []
+        for s in scores:
+            if not torch.is_tensor(s):
+                raise TypeError("All scores must be torch.Tensor")
+            x = s.detach().float().cpu()
+            x = (x - median_good) / mad_good
+            calibrated.append(x)
+
+        return calibrated
+
+
+    def measure_performance(self):
         if "good" not in self.anomaly_score_hist:
             raise ValueError("Need 'good' scores to evaluate.")
         if len(self.anomaly_score_hist) < 2:
@@ -169,34 +250,33 @@ class Experiment:
             std_ratio = defect_stats["std"] / good_stats["std"] if good_stats["std"] > 0 else float("nan")
             self.log.info(f"[defect] vs good: var_ratio={var_ratio:.3g} std_ratio={std_ratio:.3g}")
 
-  
 
-    def run_experiment(self, micro_batch_size = -1):
-        self.log.info("Experiment Start")
+    def _generate_anomaly_score_map(self, 
+        samples, text_prompt_batch, micro_batch_size):
+
 
         if micro_batch_size == -1:      
             anomaly_score_map = self.model.compute_anomaly_scores(
-                mvtec_samples=self.mvtec_samples,
+                mvtec_samples=samples,
                 image_W=self.image_W,
                 image_H=self.image_H,
-                text_prompt_batch=self.text_prompt_batch,
-                residualDefinitionType=ResidualDefinitionType.DEFAULT,
-                timestep_strategy=TimestepStrategy.DEFAULT,
-                # num_inference_steps=self.inference_step
+                text_prompt_batch=text_prompt_batch,
+                residualDefinitionType=self.residual_definition_type,
+                timestep_strategy=self.timestep_strategy,
                 total_timesteps = self.total_timesteps,
                 sample_interval = self.sample_interval
             )
         else:
             anomaly_score_map = []
             
-            n = len(self.mvtec_samples)
+            n = len(samples)
             steps_per_sample = math.ceil(self.total_timesteps / self.sample_interval)
             total = n * steps_per_sample
 
             with tqdm(total=total, desc="Experiment", unit="step") as pbar:
-                for i in range(0, len(self.mvtec_samples), micro_batch_size):
-                    sample_chunk = self.mvtec_samples[i:i+micro_batch_size]
-                    prompt_chunk = self.text_prompt_batch[i:i+micro_batch_size]
+                for i in range(0, len(samples), micro_batch_size):
+                    sample_chunk = samples[i:i+micro_batch_size]
+                    prompt_chunk = text_prompt_batch[i:i+micro_batch_size]
 
                     def cb(k=1):
                         pbar.update(k)
@@ -206,25 +286,49 @@ class Experiment:
                         image_W=self.image_W,
                         image_H=self.image_H,
                         text_prompt_batch=prompt_chunk,
-                        residualDefinitionType=ResidualDefinitionType.DEFAULT,
-                        timestep_strategy=TimestepStrategy.DEFAULT,
+                        residualDefinitionType=self.residual_definition_type,
+                        timestep_strategy=self.timestep_strategy,
                         total_timesteps=self.total_timesteps,
                         sample_interval=self.sample_interval,
                         show_progress=False,
                         progress_cb=cb
                     )
 
-                    self.defect_scores = scores
 
                     anomaly_score_map.extend([s.detach().cpu() for s in scores])
                     del scores
 
+        return anomaly_score_map
 
-        self.log.info("---Anomaly Scores---")
-        self.log.info(anomaly_score_map)
-        self.log.info("Experiment end")
 
-        self.anomaly_score_hist[self.defect_type] = anomaly_score_map
+    def run_experiment(self, micro_batch_size = -1):
+        self.log.info("Experiment Start")
+
+
+        anomaly_score_map = self._generate_anomaly_score_map(
+            samples = self.mvtec_samples,
+            text_prompt_batch = self.text_prompt_batch,
+            micro_batch_size = micro_batch_size
+        )
+
+        anomaly_score_map = self.calibrate_scores(anomaly_score_map)
+
+        if self.defect_type != "calibration":
+            self.log.info("---Anomaly Scores---")
+            self.log.info(anomaly_score_map)
+            if self.defect_type != "good":
+                if not hasattr(self, "cached_good_scores"):
+                    raise RuntimeError("Good scores must be computed before defect evaluation.")
+
+                self.measure_defect_perf({"good": self.cached_good_scores, self.defect_type: anomaly_score_map})
+            else:
+                
+                self.cached_good_scores = anomaly_score_map
+
+            self.log.info("Experiment end")
+            self.log.info("Experiment end")
+
+            self.anomaly_score_hist[self.defect_type] = anomaly_score_map
 
 
             
