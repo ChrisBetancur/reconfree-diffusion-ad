@@ -52,7 +52,9 @@ class Experiment:
         self.model = StableDiffusion_AD(self.log)
         self.model.configure_ad(model_config_filepath)
 
-        self.anomaly_score_hist = {}
+        self.anomaly_score_mse = {}
+        self.anomaly_score_max = {}
+
         self.class_name = class_name
         self.calibration_params = {}
         self.cached_good_scores = None
@@ -140,11 +142,11 @@ class Experiment:
                 micro_batch_size = 2
             )
 
-            med, mad = compute_median_mad(anomaly_score_map)
+            med, mad = compute_median_mad(anomaly_score_map["mse"])
 
             self.calibration_params["median_good"] = float(med.cpu().item())
             self.calibration_params["mad_good"] = float(mad.cpu().item())
-            self.calibration_params["n_good"] = int(sum(x.numel() for x in anomaly_score_map))
+            self.calibration_params["n_good"] = int(sum(x.numel() for x in anomaly_score_map["mse"]))
 
             self.log.info("Calibration params):")
             self.log.info(f"    median_good: {self.calibration_params['median_good']:.6e}")
@@ -154,19 +156,11 @@ class Experiment:
 
 
 
-            
-
-
-
-
-
-
-
-    def measure_defect_perf(self, anomaly_scores):
+    def report_ROC(self, anomaly_score):
         y_true = []
         y_score = []
 
-        for k, v in anomaly_scores.items():
+        for k, v in anomaly_score.items():
             label = 0 if k == "good" else 1
             for t in v:
                 y_true.append(label)
@@ -175,9 +169,11 @@ class Experiment:
         roc_auc = roc_auc_score(y_true, y_score)
         ap = average_precision_score(y_true, y_score)
 
-        self.log.info(f"Defect Performance: {self.defect_type}")
         self.log.info(f"ROC-AUC: {roc_auc:.4f}")
         self.log.info(f"AP: {ap:.4f}")
+
+        return y_true, y_score
+
 
     def calibrate_scores(self, scores):
         if not self.is_calibrated:
@@ -202,54 +198,63 @@ class Experiment:
 
         return calibrated
 
+    
+
 
     def measure_performance(self):
-        if "good" not in self.anomaly_score_hist:
-            raise ValueError("Need 'good' scores to evaluate.")
-        if len(self.anomaly_score_hist) < 2:
-            raise ValueError("Need at least one defect type in addition to 'good'.")
+        def _validate_score_map(name, score_map):
+            if "good" not in score_map:
+                raise ValueError(f"Need 'good' scores to evaluate {name}.")
+            if len(score_map) < 2:
+                raise ValueError(f"Need at least one defect type in addition to 'good' for {name}.")
 
-        y_true = []
-        y_score = []
-
-        for k, v in self.anomaly_score_hist.items():
-            label = 0 if k == "good" else 1
-            for t in v:
-                y_true.append(label)
-                y_score.append(t.detach().cpu().item())
-
-        roc_auc = roc_auc_score(y_true, y_score)
-        ap = average_precision_score(y_true, y_score)
-
-        self.log.info(f"ROC-AUC: {roc_auc:.4f}")
-        self.log.info(f"AP: {ap:.4f}")
-
-        y_true_np = np.asarray(y_true, dtype=np.int32)
-        y_score_np = np.asarray(y_score, dtype=np.float64)
-
-        good_scores = y_score_np[y_true_np == 0]
-        defect_scores = y_score_np[y_true_np == 1]
-
-        def _log_var_std(name, arr):
+        def _log_var_std(group_name, arr):
             n = arr.size
             if n < 2:
-                self.log.info(f"[{name}] n={n} (need >=2 for sample var/std)")
+                self.log.info(f"[{group_name}] n={n} (need >=2 for sample var/std)")
                 return None
-            var = float(arr.var(ddof=1))  # sample variance
-            std = float(arr.std(ddof=1))  # sample std
-            self.log.info(f"[{name}] n={n} std={std:.6g} var={var:.6g}")
+
+            var = float(arr.var(ddof=1))   # sample variance
+            std = float(arr.std(ddof=1))   # sample std
+            self.log.info(f"[{group_name}] n={n} std={std:.6g} var={var:.6g}")
             return {"n": n, "std": std, "var": var}
 
-        all_stats = _log_var_std("all", y_score_np)
-        good_stats = _log_var_std("good", good_scores)
-        defect_stats = _log_var_std("defect", defect_scores)
+        def _log_distribution_stats(y_true, y_score):
+            y_true_np = np.asarray(y_true, dtype=np.int32)
+            y_score_np = np.asarray(y_score, dtype=np.float64)
 
-        # Optional: quick relative comparison (remove if you want even less output)
-        if good_stats is not None and defect_stats is not None:
-            var_ratio = defect_stats["var"] / good_stats["var"] if good_stats["var"] > 0 else float("nan")
-            std_ratio = defect_stats["std"] / good_stats["std"] if good_stats["std"] > 0 else float("nan")
-            self.log.info(f"[defect] vs good: var_ratio={var_ratio:.3g} std_ratio={std_ratio:.3g}")
+            good_scores = y_score_np[y_true_np == 0]
+            defect_scores = y_score_np[y_true_np == 1]
 
+            all_stats = _log_var_std("all", y_score_np)
+            good_stats = _log_var_std("good", good_scores)
+            defect_stats = _log_var_std("defect", defect_scores)
+
+            if good_stats is not None and defect_stats is not None:
+                var_ratio = (
+                    defect_stats["var"] / good_stats["var"]
+                    if good_stats["var"] > 0 else float("nan")
+                )
+                std_ratio = (
+                    defect_stats["std"] / good_stats["std"]
+                    if good_stats["std"] > 0 else float("nan")
+                )
+                self.log.info(f"[defect] vs good: var_ratio={var_ratio:.3g} std_ratio={std_ratio:.3g}")
+
+        def _evaluate_score_family(name, score_map):
+            _validate_score_map(name, score_map)
+
+            self.log.info(f"---{name}---")
+            y_true, y_score = self.report_ROC(score_map)
+            _log_distribution_stats(y_true, y_score)
+
+        score_families = [
+            ("MSE", self.anomaly_score_mse),
+            ("MAX", self.anomaly_score_max),
+        ]
+
+        for name, score_map in score_families:
+            _evaluate_score_family(name, score_map)
 
     def _generate_anomaly_score_map(self, 
         samples, text_prompt_batch, micro_batch_size):
@@ -267,7 +272,7 @@ class Experiment:
                 sample_interval = self.sample_interval
             )
         else:
-            anomaly_score_map = []
+            anomaly_score_map = {"mse": [], "max": []}
             
             n = len(samples)
             steps_per_sample = math.ceil(self.total_timesteps / self.sample_interval)
@@ -295,10 +300,15 @@ class Experiment:
                     )
 
 
-                    anomaly_score_map.extend([s.detach().cpu() for s in scores])
+                    anomaly_score_map["mse"].extend([s.detach().cpu() for s in scores["mse"]])
+                    anomaly_score_map["max"].extend([s.detach().cpu() for s in scores["max"]])
+
+
+
                     del scores
 
         return anomaly_score_map
+
 
 
     def run_experiment(self, micro_batch_size = -1):
@@ -311,24 +321,30 @@ class Experiment:
             micro_batch_size = micro_batch_size
         )
 
-        anomaly_score_map = self.calibrate_scores(anomaly_score_map)
+        anomaly_score_map["mse"] = self.calibrate_scores(anomaly_score_map["mse"])
+        # anomaly_score_map["max"] = self.calibrate_scores(anomaly_score_map["max"])
 
         if self.defect_type != "calibration":
+
             self.log.info("---Anomaly Scores---")
-            self.log.info(anomaly_score_map)
-            if self.defect_type != "good":
-                if not hasattr(self, "cached_good_scores"):
-                    raise RuntimeError("Good scores must be computed before defect evaluation.")
+            
+            self.anomaly_score_mse[self.defect_type] = anomaly_score_map["mse"]
+            self.anomaly_score_max[self.defect_type] = anomaly_score_map["max"]
 
-                self.measure_defect_perf({"good": self.cached_good_scores, self.defect_type: anomaly_score_map})
-            else:
-                
-                self.cached_good_scores = anomaly_score_map
+            self.log.info(self.anomaly_score_mse[self.defect_type])
+            self.log.info(self.anomaly_score_max[self.defect_type])
+
+
+
+            if "good" in self.anomaly_score_mse and len(self.anomaly_score_mse) >= 2:
+                self.log.info("---MSE---")
+                self.report_ROC(self.anomaly_score_mse)
+
+            if "good" in self.anomaly_score_max and len(self.anomaly_score_max) >= 2:
+                self.log.info("---MAX---")
+                self.report_ROC(self.anomaly_score_max)
 
             self.log.info("Experiment end")
-            self.log.info("Experiment end")
-
-            self.anomaly_score_hist[self.defect_type] = anomaly_score_map
 
 
             

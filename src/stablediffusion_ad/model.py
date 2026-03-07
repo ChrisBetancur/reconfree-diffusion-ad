@@ -258,10 +258,12 @@ class StableDiffusion_AD:
         # self.pipe.scheduler.set_timesteps(num_inference_steps)
         # max_timesteps = int(getattr(self.pipe.scheduler.config, "num_train_timesteps", 1000)) - 1
         
+        anomaly_score_map = {}
 
         # CURRENTLY ONE K=1 NOISE DRAWS
         B, C, h, w = latents.shape
-        anomaly_score_map = torch.zeros(B, device=self.torch_device, dtype=torch.float32)
+        anomaly_score_map["mse"] = torch.zeros(B, device=self.torch_device, dtype=torch.float32)
+        anomaly_score_map["max"] = torch.zeros(B, device=self.torch_device, dtype=torch.float32)
 
         original_latents = latents.float() # original latents 
 
@@ -323,8 +325,13 @@ class StableDiffusion_AD:
 
             # Per-sample MSE at timestep t: square the residual (C×H×W per image) and average over all elements,
             # producing one scalar score per image in the batch.
-            residual = residuals.pow(2).flatten(1).mean(dim=1)
-            anomaly_score_map += residual
+            residual_sq = residuals.pow(2).flatten(1)      # [B, C*H*W]
+
+            mse_t = residual_sq.mean(dim=1)                # [B]
+            curr_residual_max = residual_sq.max(dim=1).values  # [B]
+
+            anomaly_score_map["mse"] += mse_t
+            anomaly_score_map["max"] = torch.maximum(anomaly_score_map["max"], curr_residual_max)
 
             del noise_pred, residuals, latent_model_input, latents, noise
 
@@ -333,15 +340,18 @@ class StableDiffusion_AD:
 
 
 
-        anomaly_score_map /= len(timesteps)
+        anomaly_score_map["mse"] /= len(timesteps)
 
         # Should only be used when calibration is done.
         if self.use_calibration_params:
             eps = 1e-12
-            m = torch.tensor(self.calibration_params["median_good"], device=anomaly_score_map.device)
-            mad = torch.tensor(self.calibration_params["mad_good"], device=anomaly_score_map.device)
+            m = torch.tensor(self.calibration_params["median_good"], device=anomaly_score_map["mse"].device)
+            mad = torch.tensor(self.calibration_params["mad_good"], device=anomaly_score_map["max"].device)
 
-            anomaly_score_map = (anomaly_score_map - m).abs() / (mad + eps)
+            anomaly_score_map["mse"]= (anomaly_score_map["mse"]- m).abs() / (mad + eps)
+
+
+    
 
 
 
