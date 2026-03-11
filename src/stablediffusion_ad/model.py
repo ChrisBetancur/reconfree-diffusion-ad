@@ -262,8 +262,21 @@ class StableDiffusion_AD:
 
         # CURRENTLY ONE K=1 NOISE DRAWS
         B, C, h, w = latents.shape
+        topk_ratios = {
+                "top5_mean": 0.05,
+                "top2_mean": 0.02,
+                "top1_mean": 0.01,
+                "top0.5_mean": 0.005,
+                "top0.1_mean": 0.001,
+            }
+
         anomaly_score_map["mse"] = torch.zeros(B, device=self.torch_device, dtype=torch.float32)
         anomaly_score_map["max"] = torch.zeros(B, device=self.torch_device, dtype=torch.float32)
+
+        anomaly_score_map["topk"] = {
+            key: torch.zeros(B, device=self.torch_device, dtype=torch.float32)
+            for key in topk_ratios
+        }
 
         original_latents = latents.float() # original latents 
 
@@ -332,6 +345,15 @@ class StableDiffusion_AD:
 
             anomaly_score_map["mse"] += mse_t
             anomaly_score_map["max"] = torch.maximum(anomaly_score_map["max"], curr_residual_max)
+
+            N = residual_sq.shape[1]
+
+            for key, ratio in topk_ratios.items():
+                k = max(1, int(N * ratio))
+                topk_vals = torch.topk(residual_sq, k=k, dim=1, largest=True).values   # [B, k]
+                topk_mean = topk_vals.mean(dim=1)                                       # [B]
+                anomaly_score_map["topk"][key] += topk_mean
+
 
             del noise_pred, residuals, latent_model_input, latents, noise
 

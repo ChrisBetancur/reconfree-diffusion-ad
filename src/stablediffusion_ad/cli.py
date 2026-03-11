@@ -99,14 +99,14 @@ def main() -> int:
         exp.measure_performance()'''
 
         # capsule
-        '''exp = Experiment(log, "config.yaml", "capsule")
+        exp = Experiment(log, "config.yaml", "capsule")
         exp.configure_exp("experiments/baseline_exp.yaml", "good");           exp.run_experiment()
         exp.configure_exp("experiments/baseline_exp.yaml", "crack");          exp.run_experiment()
         exp.configure_exp("experiments/baseline_exp.yaml", "faulty_imprint"); exp.run_experiment()
         exp.configure_exp("experiments/baseline_exp.yaml", "poke");           exp.run_experiment()
         exp.configure_exp("experiments/baseline_exp.yaml", "scratch");        exp.run_experiment()
         exp.configure_exp("experiments/baseline_exp.yaml", "squeeze");        exp.run_experiment()
-        exp.measure_performance()'''
+        exp.measure_performance()
 
         # carpet
         '''exp = Experiment(log, "config.yaml", "carpet")
@@ -129,13 +129,13 @@ def main() -> int:
         exp.measure_performance()'''
 
         # hazelnut
-        exp = Experiment(log, "config.yaml", "hazelnut")
+        '''exp = Experiment(log, "config.yaml", "hazelnut")
         exp.configure_exp("experiments/baseline_exp.yaml", "good");  exp.run_experiment(2)
         exp.configure_exp("experiments/baseline_exp.yaml", "crack"); exp.run_experiment(2)
         exp.configure_exp("experiments/baseline_exp.yaml", "cut");   exp.run_experiment(2)
         exp.configure_exp("experiments/baseline_exp.yaml", "hole");  exp.run_experiment(2)
         exp.configure_exp("experiments/baseline_exp.yaml", "print"); exp.run_experiment(2)
-        exp.measure_performance()
+        exp.measure_performance()'''
 
         # leather
         '''exp = Experiment(log, "config.yaml", "leather")

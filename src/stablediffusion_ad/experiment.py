@@ -54,6 +54,10 @@ class Experiment:
 
         self.anomaly_score_mse = {}
         self.anomaly_score_max = {}
+        self.anomaly_score_topk = {}
+
+
+
 
         self.class_name = class_name
         self.calibration_params = {}
@@ -242,19 +246,31 @@ class Experiment:
                 self.log.info(f"[defect] vs good: var_ratio={var_ratio:.3g} std_ratio={std_ratio:.3g}")
 
         def _evaluate_score_family(name, score_map):
-            _validate_score_map(name, score_map)
 
             self.log.info(f"---{name}---")
+
+            _validate_score_map(name, score_map)
             y_true, y_score = self.report_ROC(score_map)
             _log_distribution_stats(y_true, y_score)
 
         score_families = [
             ("MSE", self.anomaly_score_mse),
             ("MAX", self.anomaly_score_max),
+            ("TOP-K", self.anomaly_score_topk)
         ]
 
         for name, score_map in score_families:
-            _evaluate_score_family(name, score_map)
+            if name == "TOP-K":
+                self.log.info("---TOP-K---")
+                for topk_name in self.anomaly_score_topk["good"]:
+                    topk_map = {}
+                    for defect_name, defect_topk_map in self.anomaly_score_topk.items():
+                        topk_map[defect_name] = defect_topk_map[topk_name]
+                    y_true, y_score = self.report_ROC(topk_map)
+                    _log_distribution_stats(y_true, y_score)
+
+            else:
+                _evaluate_score_family(name, score_map)
 
     def _generate_anomaly_score_map(self, 
         samples, text_prompt_batch, micro_batch_size):
@@ -272,7 +288,7 @@ class Experiment:
                 sample_interval = self.sample_interval
             )
         else:
-            anomaly_score_map = {"mse": [], "max": []}
+            anomaly_score_map = {"mse": [], "max": [], "topk": {}}
             
             n = len(samples)
             steps_per_sample = math.ceil(self.total_timesteps / self.sample_interval)
@@ -302,6 +318,12 @@ class Experiment:
 
                     anomaly_score_map["mse"].extend([s.detach().cpu() for s in scores["mse"]])
                     anomaly_score_map["max"].extend([s.detach().cpu() for s in scores["max"]])
+                    
+                    for topk_name, topk_tensor in scores["topk"].items():
+                        if topk_name not in anomaly_score_map["topk"]:
+                            anomaly_score_map["topk"][topk_name] = []
+                        anomaly_score_map["topk"][topk_name].extend([s.detach().cpu() for s in topk_tensor])
+
 
 
 
@@ -330,19 +352,38 @@ class Experiment:
             
             self.anomaly_score_mse[self.defect_type] = anomaly_score_map["mse"]
             self.anomaly_score_max[self.defect_type] = anomaly_score_map["max"]
+            self.anomaly_score_topk[self.defect_type] = anomaly_score_map["topk"]
 
             self.log.info(self.anomaly_score_mse[self.defect_type])
             self.log.info(self.anomaly_score_max[self.defect_type])
-
+            self.log.info(self.anomaly_score_topk[self.defect_type])
 
 
             if "good" in self.anomaly_score_mse and len(self.anomaly_score_mse) >= 2:
+                local_map = {
+                    "good": self.anomaly_score_mse["good"],
+                    self.defect_type: self.anomaly_score_mse[self.defect_type],
+                }
                 self.log.info("---MSE---")
-                self.report_ROC(self.anomaly_score_mse)
+                self.report_ROC(local_map)
 
             if "good" in self.anomaly_score_max and len(self.anomaly_score_max) >= 2:
+                local_map = {
+                    "good": self.anomaly_score_max["good"],
+                    self.defect_type: self.anomaly_score_max[self.defect_type],
+                }
+
                 self.log.info("---MAX---")
-                self.report_ROC(self.anomaly_score_max)
+                self.report_ROC(local_map)
+
+            if "good" in self.anomaly_score_topk and len(self.anomaly_score_topk) >= 2:
+                self.log.info("---TOPK---")
+                for topk_name in self.anomaly_score_topk["good"]:
+                    local_map = {
+                        "good": self.anomaly_score_topk["good"][topk_name],
+                        self.defect_type: self.anomaly_score_topk[self.defect_type][topk_name],
+                    }
+                    self.report_ROC(local_map)
 
             self.log.info("Experiment end")
 
