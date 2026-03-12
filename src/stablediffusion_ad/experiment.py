@@ -266,8 +266,10 @@ class Experiment:
                     topk_map = {}
                     for defect_name, defect_topk_map in self.anomaly_score_topk.items():
                         topk_map[defect_name] = defect_topk_map[topk_name]
+                    self.log.info(topk_name + " {")
                     y_true, y_score = self.report_ROC(topk_map)
                     _log_distribution_stats(y_true, y_score)
+                    self.log.info("}")
 
             else:
                 _evaluate_score_family(name, score_map)
@@ -383,7 +385,9 @@ class Experiment:
                         "good": self.anomaly_score_topk["good"][topk_name],
                         self.defect_type: self.anomaly_score_topk[self.defect_type][topk_name],
                     }
+                    self.log.info(topk_name + " {")
                     self.report_ROC(local_map)
+                    self.log.info("}")
 
             self.log.info("Experiment end")
 
