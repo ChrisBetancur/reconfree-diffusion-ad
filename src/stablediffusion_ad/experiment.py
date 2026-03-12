@@ -149,13 +149,44 @@ class Experiment:
 
             med, mad = compute_median_mad(anomaly_score_map["mse"])
 
-            self.calibration_params["median_good"] = float(med.cpu().item())
-            self.calibration_params["mad_good"] = float(mad.cpu().item())
-            self.calibration_params["n_good"] = int(sum(x.numel() for x in anomaly_score_map["mse"]))
+            self.calibration_params["mse_median_good"] = float(med.cpu().item())
+            self.calibration_params["mse_mad_good"] = float(mad.cpu().item())
+            self.calibration_params["mse_n_good"] = int(sum(x.numel() for x in anomaly_score_map["mse"]))
+
+
+            med, mad = compute_median_mad(anomaly_score_map["max"])
+
+            self.calibration_params["max_median_good"] = float(med.cpu().item())
+            self.calibration_params["max_mad_good"] = float(mad.cpu().item())
+            self.calibration_params["max_n_good"] = int(sum(x.numel() for x in anomaly_score_map["max"]))
+
+
+            self.calibration_params["topk"] = {}
+
+            for topk_name, topk_tensor in anomaly_score_map["topk"].items():
+                med, mad = compute_median_mad(topk_tensor)
+                self.calibration_params["topk"][topk_name] = {}
+                self.calibration_params["topk"][topk_name]["median_good"] = float(med.cpu().item())
+                self.calibration_params["topk"][topk_name]["mad_good"] = float(mad.cpu().item())
+                self.calibration_params["topk"][topk_name]["n_good"] = int(sum(x.numel() for x in anomaly_score_map["topk"][topk_name]))
+            
+
+            med, mad = compute_median_mad(anomaly_score_map["var"])
+
+            self.calibration_params["var_median_good"] = float(med.cpu().item())
+            self.calibration_params["var_mad_good"] = float(mad.cpu().item())
+            self.calibration_params["var_n_good"] = int(sum(x.numel() for x in anomaly_score_map["var"]))
+
+            med, mad = compute_median_mad(anomaly_score_map["std"])
+
+            self.calibration_params["std_median_good"] = float(med.cpu().item())
+            self.calibration_params["std_mad_good"] = float(mad.cpu().item())
+            self.calibration_params["std_n_good"] = int(sum(x.numel() for x in anomaly_score_map["std"]))
+
 
             self.log.info("Calibration params):")
-            self.log.info(f"    median_good: {self.calibration_params['median_good']:.6e}")
-            self.log.info(f"    mad_good: {self.calibration_params['mad_good']:.6e}")
+            self.log.info(f"    mse_median_good: {self.calibration_params['median_good']:.6e}")
+            self.log.info(f"    mse_mad_good: {self.calibration_params['mad_good']:.6e}")
 
             self.model.setup_calibration_params(self.calibration_params)
 
@@ -180,18 +211,42 @@ class Experiment:
         return y_true, y_score
 
 
-    def calibrate_scores(self, scores):
+    def calibrate_scores(self, scores, metric_name):
         if not self.is_calibrated:
             return scores
 
-        if "median_good" not in self.calibration_params or "mad_good" not in self.calibration_params:
+        if f"{metric_name}_median_good" not in self.calibration_params or f"{metric_name}_mad_good" not in self.calibration_params:
             raise RuntimeError("Calibration params are missing. Run calibration first.")
 
-        median_good = float(self.calibration_params["median_good"])
-        mad_good = float(self.calibration_params["mad_good"])
+        median_good = float(self.calibration_params[f"{metric_name}_median_good"])
+        mad_good = float(self.calibration_params[f"{metric_name}_mad_good"])
 
         if mad_good <= 0:
             raise ValueError(f"Invalid mad_good={mad_good}. Must be > 0.")
+
+        calibrated = []
+        for s in scores:
+            if not torch.is_tensor(s):
+                raise TypeError("All scores must be torch.Tensor")
+            x = s.detach().float().cpu()
+            x = (x - median_good) / mad_good
+            calibrated.append(x)
+
+        return calibrated
+
+    # ONLY FOR TOPK METRICS
+    def calibrate_topk_scores(self, scores, topk_name):
+        if not self.is_calibrated:
+            return scores
+
+        if "topk" not in self.calibration_params or topk_name not in self.calibration_params["topk"]:
+            raise RuntimeError(f"Top-k calibration params missing for '{topk_name}'.")
+
+        median_good = float(self.calibration_params["topk"][topk_name]["median_good"])
+        mad_good = float(self.calibration_params["topk"][topk_name]["mad_good"])
+
+        if mad_good <= 0:
+            raise ValueError(f"Invalid mad_good={mad_good} for topk '{topk_name}'. Must be > 0.")
 
         calibrated = []
         for s in scores:
@@ -339,8 +394,14 @@ class Experiment:
         )
 
         if self.is_calibrated:
-            anomaly_score_map["mse"] = self.calibrate_scores(anomaly_score_map["mse"])
-        # anomaly_score_map["max"] = self.calibrate_scores(anomaly_score_map["max"])
+            anomaly_score_map["mse"] = self.calibrate_scores(anomaly_score_map["mse"], "mse")
+            anomaly_score_map["max"] = self.calibrate_scores(anomaly_score_map["max"], "max")
+
+            for topk_name in anomaly_score_map["topk"]:
+                anomaly_score_map["topk"][topk_name] = self.calibrate_topk_scores(anomaly_score_map["topk"][topk_name], topk_name)
+
+            anomaly_score_map["var"] = self.calibrate_scores(anomaly_score_map["var"], "var")
+            anomaly_score_map["std"] = self.calibrate_scores(anomaly_score_map["std"], "std")
 
         if self.defect_type != "calibration":
 

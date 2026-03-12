@@ -384,8 +384,8 @@ class StableDiffusion_AD:
         # Should only be used when calibration is done.
         if self.use_calibration_params:
             eps = 1e-12
-            m = torch.tensor(self.calibration_params["median_good"], device=anomaly_score_map["mse"].device)
-            mad = torch.tensor(self.calibration_params["mad_good"], device=anomaly_score_map["max"].device)
+            m = torch.tensor(self.calibration_params["mse_median_good"], device=anomaly_score_map["mse"].device)
+            mad = torch.tensor(self.calibration_params["mse_mad_good"], device=anomaly_score_map["max"].device)
 
             anomaly_score_map["mse"]= (anomaly_score_map["mse"]- m).abs() / (mad + eps)
 
