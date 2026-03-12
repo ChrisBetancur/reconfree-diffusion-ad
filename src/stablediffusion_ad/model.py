@@ -143,7 +143,6 @@ class StableDiffusion_AD:
         self.calibration_params = calibration_params
         self.use_calibration_params = True
 
-    # internal method
     def _generate_timestep_batch(self, timestep_strategy, max_timesteps, num_inference_steps):
         if timestep_strategy == TimestepStrategy.DEFAULT:
             return (
@@ -273,6 +272,13 @@ class StableDiffusion_AD:
         anomaly_score_map["mse"] = torch.zeros(B, device=self.torch_device, dtype=torch.float32)
         anomaly_score_map["max"] = torch.zeros(B, device=self.torch_device, dtype=torch.float32)
 
+        mean = torch.zeros(B, device=self.torch_device, dtype=torch.float32)
+        m2 = torch.zeros(B, device=self.torch_device, dtype=torch.float32)
+        curr_count = torch.zeros(B, device=self.torch_device, dtype=torch.float32)
+
+        anomaly_score_map["var"] = torch.zeros(B, device=self.torch_device, dtype=torch.float32)
+        anomaly_score_map["std"] = torch.zeros(B, device=self.torch_device, dtype=torch.float32)
+
         anomaly_score_map["topk"] = {
             key: torch.zeros(B, device=self.torch_device, dtype=torch.float32)
             for key in topk_ratios
@@ -345,6 +351,17 @@ class StableDiffusion_AD:
 
             anomaly_score_map["mse"] += mse_t
             anomaly_score_map["max"] = torch.maximum(anomaly_score_map["max"], curr_residual_max)
+
+
+            curr_count += 1
+
+            delta = mse_t - mean
+            mean += delta / curr_count
+            delta2 = mse_t - mean
+            m2 += delta * delta2
+
+            anomaly_score_map["var"] = m2 / curr_count
+            anomaly_score_map["std"] = torch.sqrt(anomaly_score_map["var"])
 
             N = residual_sq.shape[1]
 

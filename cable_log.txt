@@ -1,0 +1,479 @@
+[2026-03-12 02:36:46] INFO: Program start
+[2026-03-12 02:36:46] INFO: ===StableDiffusion AD Model Class===
+[2026-03-12 02:36:46] INFO: StableDiffusion AD Model Configurations:
+[2026-03-12 02:36:46] INFO: StableDiffusion AD Model Configurations {
+[2026-03-12 02:36:46] INFO: model:
+[2026-03-12 02:36:46] INFO:     model_id: None
+[2026-03-12 02:36:46] INFO:     revision: f03de327dd89b501a01da37fc5240cf4fdba85a1
+[2026-03-12 02:36:46] INFO:     torch_dtype: torch.float16
+[2026-03-12 02:36:46] INFO:     torch_device: cuda
+[2026-03-12 02:36:46] INFO:     seed: 123456789
+[2026-03-12 02:36:46] INFO: model_tokenizer:
+[2026-03-12 02:36:46] INFO:     padding: max_length
+[2026-03-12 02:36:46] INFO:     max_length: pipe.tokenizer.model_max_length
+[2026-03-12 02:36:46] INFO:     truncation: True
+[2026-03-12 02:36:46] INFO:     return_tensors: pt
+[2026-03-12 02:36:46] INFO: }
+[2026-03-12 02:36:48] INFO: scheduler_prediction:
+[2026-03-12 02:36:48] INFO:     scheduler_class: DDPMScheduler
+[2026-03-12 02:36:48] INFO:     prediction_type: epsilon
+[2026-03-12 02:36:48] INFO:     num_train_timesteps: 1000
+[2026-03-12 02:36:48] INFO:     beta_schedule: scaled_linear
+[2026-03-12 02:36:48] INFO:     steps_offset: 1
+[2026-03-12 02:36:48] INFO: }
+[2026-03-12 02:36:48] INFO: Experiment Configurations <cable, good>
+[2026-03-12 02:36:49] INFO: Experiment Configurations {
+[2026-03-12 02:36:49] INFO: baseline_configs:
+[2026-03-12 02:36:49] INFO:     text_prompt_set: empty
+[2026-03-12 02:36:49] INFO:     image_batch:
+[2026-03-12 02:36:49] INFO:         class_name: cable
+[2026-03-12 02:36:49] INFO:         defect_type: good
+[2026-03-12 02:36:49] INFO:     batch_size: 58
+[2026-03-12 02:36:49] INFO:     residual_definition_type: default
+[2026-03-12 02:36:49] INFO:     timestep_strategy: default
+[2026-03-12 02:36:49] INFO:     total_timesteps: 1000
+[2026-03-12 02:36:49] INFO:     sample_interval: 25
+[2026-03-12 02:36:49] INFO:     is_calibrated: True
+[2026-03-12 02:36:49] INFO: }
+[2026-03-12 02:36:51] INFO: Calibrating model...
+[2026-03-12 02:57:13] INFO: Calibration params):
+[2026-03-12 02:57:13] INFO:     median_good: 1.347859e-01
+[2026-03-12 02:57:13] INFO:     mad_good: 2.431035e-03
+[2026-03-12 02:57:13] INFO: Experiment Start
+[2026-03-12 03:17:38] INFO: ---Anomaly Scores---
+[2026-03-12 03:17:38] INFO: [tensor(2.5428), tensor(121.7282), tensor(333.5491), tensor(1188.3082), tensor(114.6633), tensor(54.8739), tensor(711.3345), tensor(239.4135), tensor(1614.6038), tensor(549.0662), tensor(1061.5460), tensor(639.0592), tensor(-22.8576), tensor(76.4897), tensor(586.6121), tensor(327.2078), tensor(128.3569), tensor(151.2031), tensor(-21.8969), tensor(338.6120), tensor(467.7922), tensor(242.4265), tensor(387.0451), tensor(100.9193), tensor(51.7853), tensor(205.2337), tensor(796.4133), tensor(578.0469), tensor(390.6230), tensor(208.6905), tensor(748.7517), tensor(431.4390), tensor(1325.4006), tensor(43.9539), tensor(14.4412), tensor(795.1299), tensor(-52.3022), tensor(1172.9657), tensor(418.4867), tensor(602.7867), tensor(229.6381), tensor(-22.6634), tensor(267.2646), tensor(426.4794), tensor(767.7527), tensor(339.2373), tensor(186.0511), tensor(-23.3845), tensor(337.4572), tensor(917.4494), tensor(2199.5793), tensor(1497.0936), tensor(1737.9998), tensor(1255.3844), tensor(1141.7712), tensor(5.8382), tensor(96.8044), tensor(382.6756)]
+[2026-03-12 03:17:38] INFO: [tensor(18.1241), tensor(15.1214), tensor(15.5562), tensor(16.6968), tensor(18.5098), tensor(18.2004), tensor(15.4301), tensor(16.9305), tensor(14.9028), tensor(15.2655), tensor(14.9824), tensor(16.3498), tensor(16.4034), tensor(19.1705), tensor(15.2323), tensor(19.1402), tensor(15.2266), tensor(16.0653), tensor(21.8127), tensor(16.1945), tensor(17.3496), tensor(15.0449), tensor(15.0515), tensor(17.6649), tensor(13.1237), tensor(14.5803), tensor(14.7474), tensor(13.7418), tensor(17.7701), tensor(18.0634), tensor(16.2786), tensor(18.0085), tensor(15.9202), tensor(18.0365), tensor(17.4842), tensor(14.4738), tensor(16.0206), tensor(13.4249), tensor(16.9386), tensor(14.7135), tensor(16.1997), tensor(17.7882), tensor(14.6257), tensor(19.3478), tensor(15.8619), tensor(15.8805), tensor(17.2250), tensor(19.3912), tensor(17.5035), tensor(16.9761), tensor(20.3989), tensor(17.9484), tensor(22.0859), tensor(17.2864), tensor(17.6263), tensor(17.7235), tensor(15.0050), tensor(15.9082)]
+[2026-03-12 03:17:38] INFO: {'top5_mean': [tensor(35.9418), tensor(35.2887), tensor(35.6109), tensor(33.9346), tensor(35.4507), tensor(36.1423), tensor(34.6423), tensor(35.7227), tensor(33.4436), tensor(36.5205), tensor(36.3483), tensor(34.6651), tensor(35.7612), tensor(35.4360), tensor(36.4267), tensor(35.9171), tensor(35.9448), tensor(35.8018), tensor(35.4994), tensor(35.2631), tensor(35.0691), tensor(35.3108), tensor(36.5331), tensor(35.7854), tensor(35.6571), tensor(35.8937), tensor(34.5716), tensor(36.5138), tensor(35.7446), tensor(35.6988), tensor(36.6566), tensor(36.4623), tensor(36.9684), tensor(35.8930), tensor(36.2295), tensor(34.3671), tensor(35.8708), tensor(33.8550), tensor(35.2042), tensor(36.5239), tensor(35.8546), tensor(35.5485), tensor(35.1376), tensor(35.8235), tensor(34.7165), tensor(35.3056), tensor(35.4744), tensor(36.0323), tensor(36.1148), tensor(36.7250), tensor(38.1455), tensor(37.1791), tensor(33.0572), tensor(33.6943), tensor(33.7011), tensor(36.1115), tensor(36.0610), tensor(35.4697)], 'top2_mean': [tensor(50.1144), tensor(49.1604), tensor(50.0800), tensor(47.5503), tensor(49.3752), tensor(50.6409), tensor(48.6368), tensor(50.3064), tensor(47.2550), tensor(50.9134), tensor(50.0017), tensor(48.6017), tensor(50.0530), tensor(49.1861), tensor(50.6427), tensor(49.7913), tensor(50.2216), tensor(49.8361), tensor(49.3236), tensor(49.3859), tensor(49.1415), tensor(49.3976), tensor(51.0506), tensor(49.8292), tensor(49.5303), tensor(49.9085), tensor(48.4697), tensor(50.7631), tensor(49.3959), tensor(49.4085), tensor(51.1061), tensor(50.8964), tensor(51.0902), tensor(50.0281), tensor(50.9362), tensor(47.8262), tensor(50.0988), tensor(47.0717), tensor(49.3100), tensor(50.7223), tensor(49.4236), tensor(49.6193), tensor(49.0167), tensor(49.2901), tensor(48.7610), tensor(49.4852), tensor(49.8350), tensor(50.6663), tensor(50.3521), tensor(51.0164), tensor(52.5791), tensor(51.3174), tensor(46.2432), tensor(47.0751), tensor(46.8541), tensor(50.5409), tensor(50.4466), tensor(50.0791)], 'top1_mean': [tensor(62.5230), tensor(61.5095), tensor(62.9997), tensor(59.5720), tensor(61.7140), tensor(63.6065), tensor(61.2359), tensor(63.3737), tensor(59.8373), tensor(63.7900), tensor(61.8972), tensor(61.1380), tensor(62.9932), tensor(61.2954), tensor(63.2039), tensor(61.8478), tensor(62.9373), tensor(62.1703), tensor(61.4393), tensor(61.9482), tensor(61.7173), tensor(61.8557), tensor(64.0310), tensor(62.2110), tensor(61.7825), tensor(62.2853), tensor(60.8297), tensor(63.2686), tensor(61.4288), tensor(61.3749), tensor(64.0537), tensor(63.7507), tensor(63.4630), tensor(62.4723), tensor(64.1026), tensor(59.6538), tensor(62.5265), tensor(58.5586), tensor(61.8686), tensor(63.2456), tensor(61.1213), tensor(62.0888), tensor(61.2590), tensor(60.8948), tensor(61.4301), tensor(62.2078), tensor(62.6764), tensor(63.7376), tensor(62.9374), tensor(63.6821), tensor(65.1705), tensor(63.7673), tensor(58.0469), tensor(58.9894), tensor(58.3393), tensor(63.3477), tensor(63.3598), tensor(63.3220)], 'top0.5_mean': [tensor(76.8187), tensor(75.6142), tensor(77.8295), tensor(73.3553), tensor(76.0797), tensor(78.6097), tensor(76.0498), tensor(78.4519), tensor(74.7167), tensor(78.8264), tensor(75.3008), tensor(75.8182), tensor(78.3448), tensor(75.2116), tensor(77.6814), tensor(75.6226), tensor(77.5467), tensor(76.1356), tensor(75.2329), tensor(76.6491), tensor(76.2330), tensor(75.9300), tensor(79.2337), tensor(76.3979), tensor(75.9132), tensor(76.4361), tensor(75.0290), tensor(77.5819), tensor(75.4847), tensor(75.0163), tensor(79.1571), tensor(78.5592), tensor(77.7741), tensor(76.5582), tensor(79.2267), tensor(73.2584), tensor(76.4731), tensor(71.5327), tensor(76.3304), tensor(77.5712), tensor(74.3185), tensor(76.1991), tensor(75.1890), tensor(73.9819), tensor(76.3663), tensor(76.9131), tensor(77.6401), tensor(78.9246), tensor(77.3571), tensor(78.2273), tensor(79.6431), tensor(78.0177), tensor(71.7889), tensor(72.9307), tensor(71.4893), tensor(78.0943), tensor(78.4066), tensor(78.6320)], 'top0.1_mean': [tensor(117.7349), tensor(116.6227), tensor(118.8661), tensor(112.6149), tensor(119.2054), tensor(121.3327), tensor(119.3135), tensor(120.5077), tensor(117.9326), tensor(123.7167), tensor(112.9529), tensor(118.5064), tensor(124.6980), tensor(114.7936), tensor(120.7149), tensor(115.5668), tensor(119.3345), tensor(115.9316), tensor(113.9533), tensor(119.1400), tensor(117.4697), tensor(114.0261), tensor(123.6169), tensor(117.9725), tensor(118.1123), tensor(116.3063), tensor(115.9023), tensor(119.3442), tensor(117.7382), tensor(114.1701), tensor(125.1596), tensor(120.3861), tensor(120.4065), tensor(115.2784), tensor(120.6674), tensor(114.0799), tensor(114.5302), tensor(107.5365), tensor(117.7091), tensor(119.1860), tensor(112.4707), tensor(114.9277), tensor(114.2788), tensor(111.6789), tensor(120.2248), tensor(119.5279), tensor(120.9584), tensor(122.1366), tensor(117.0792), tensor(118.7498), tensor(121.8268), tensor(118.3512), tensor(112.8654), tensor(114.3448), tensor(110.9819), tensor(119.6021), tensor(122.3353), tensor(120.8619)]}
+[2026-03-12 03:17:38] INFO: Experiment end
+[2026-03-12 03:17:38] INFO: Experiment Configurations <cable, bent_wire>
+[2026-03-12 03:17:38] INFO: Experiment Configurations {
+[2026-03-12 03:17:38] INFO: baseline_configs:
+[2026-03-12 03:17:38] INFO:     text_prompt_set: empty
+[2026-03-12 03:17:38] INFO:     image_batch:
+[2026-03-12 03:17:38] INFO:         class_name: cable
+[2026-03-12 03:17:38] INFO:         defect_type: bent_wire
+[2026-03-12 03:17:38] INFO:     batch_size: 13
+[2026-03-12 03:17:38] INFO:     residual_definition_type: default
+[2026-03-12 03:17:38] INFO:     timestep_strategy: default
+[2026-03-12 03:17:38] INFO:     total_timesteps: 1000
+[2026-03-12 03:17:38] INFO:     sample_interval: 25
+[2026-03-12 03:17:38] INFO:     is_calibrated: True
+[2026-03-12 03:17:38] INFO: }
+[2026-03-12 03:17:38] INFO: Experiment Start
+[2026-03-12 03:22:14] INFO: ---Anomaly Scores---
+[2026-03-12 03:22:14] INFO: [tensor(274.1026), tensor(349.1513), tensor(409.3795), tensor(189.5508), tensor(220.3393), tensor(820.1091), tensor(376.5713), tensor(1047.5474), tensor(218.6752), tensor(1680.4657), tensor(326.1967), tensor(1091.8379), tensor(844.3093)]
+[2026-03-12 03:22:14] INFO: [tensor(19.0419), tensor(14.3639), tensor(15.3255), tensor(13.9051), tensor(15.7248), tensor(20.2863), tensor(19.7046), tensor(21.3222), tensor(15.6278), tensor(15.5004), tensor(18.6962), tensor(16.5620), tensor(16.0378)]
+[2026-03-12 03:22:14] INFO: {'top5_mean': [tensor(35.9349), tensor(35.9070), tensor(36.2383), tensor(35.3493), tensor(35.8126), tensor(36.8024), tensor(35.6500), tensor(37.3008), tensor(36.0662), tensor(37.1237), tensor(36.2925), tensor(37.4222), tensor(37.2904)], 'top2_mean': [tensor(49.8263), tensor(49.6842), tensor(50.2446), tensor(49.4345), tensor(49.7074), tensor(51.1707), tensor(49.1886), tensor(51.9098), tensor(50.2671), tensor(50.8785), tensor(50.5567), tensor(52.2127), tensor(52.2107)], 'top1_mean': [tensor(61.9905), tensor(61.6815), tensor(62.4032), tensor(61.9244), tensor(61.9611), tensor(63.8438), tensor(60.9064), tensor(64.8360), tensor(62.8238), tensor(62.7480), tensor(63.1410), tensor(65.2424), tensor(65.6285)], 'top0.5_mean': [tensor(75.9783), tensor(75.4015), tensor(76.3339), tensor(76.2126), tensor(76.1441), tensor(78.5289), tensor(74.2319), tensor(79.7798), tensor(77.2714), tensor(76.2057), tensor(77.4465), tensor(80.1529), tensor(81.4210)], 'top0.1_mean': [tensor(116.1930), tensor(115.6138), tensor(117.5087), tensor(116.1989), tensor(118.0243), tensor(120.6619), tensor(114.7304), tensor(123.7587), tensor(119.5741), tensor(114.5892), tensor(117.1517), tensor(120.6402), tensor(128.1504)]}
+[2026-03-12 03:22:14] INFO: ---MSE---
+[2026-03-12 03:22:14] INFO: ROC-AUC: 0.5981
+[2026-03-12 03:22:14] INFO: AP: 0.2394
+[2026-03-12 03:22:14] INFO: ---MAX---
+[2026-03-12 03:22:14] INFO: ROC-AUC: 0.5318
+[2026-03-12 03:22:14] INFO: AP: 0.2693
+[2026-03-12 03:22:14] INFO: ---TOPK---
+[2026-03-12 03:22:14] INFO: top5_mean {
+[2026-03-12 03:22:14] INFO: ROC-AUC: 0.7507
+[2026-03-12 03:22:14] INFO: AP: 0.4374
+[2026-03-12 03:22:14] INFO: }
+[2026-03-12 03:22:14] INFO: top2_mean {
+[2026-03-12 03:22:14] INFO: ROC-AUC: 0.6910
+[2026-03-12 03:22:14] INFO: AP: 0.3891
+[2026-03-12 03:22:14] INFO: }
+[2026-03-12 03:22:14] INFO: top1_mean {
+[2026-03-12 03:22:14] INFO: ROC-AUC: 0.6353
+[2026-03-12 03:22:14] INFO: AP: 0.4098
+[2026-03-12 03:22:14] INFO: }
+[2026-03-12 03:22:14] INFO: top0.5_mean {
+[2026-03-12 03:22:14] INFO: ROC-AUC: 0.5809
+[2026-03-12 03:22:14] INFO: AP: 0.3978
+[2026-03-12 03:22:14] INFO: }
+[2026-03-12 03:22:14] INFO: top0.1_mean {
+[2026-03-12 03:22:14] INFO: ROC-AUC: 0.5424
+[2026-03-12 03:22:14] INFO: AP: 0.2895
+[2026-03-12 03:22:14] INFO: }
+[2026-03-12 03:22:14] INFO: Experiment end
+[2026-03-12 03:22:14] INFO: Experiment Configurations <cable, cable_swap>
+[2026-03-12 03:22:14] INFO: Experiment Configurations {
+[2026-03-12 03:22:14] INFO: baseline_configs:
+[2026-03-12 03:22:14] INFO:     text_prompt_set: empty
+[2026-03-12 03:22:14] INFO:     image_batch:
+[2026-03-12 03:22:14] INFO:         class_name: cable
+[2026-03-12 03:22:14] INFO:         defect_type: cable_swap
+[2026-03-12 03:22:14] INFO:     batch_size: 12
+[2026-03-12 03:22:14] INFO:     residual_definition_type: default
+[2026-03-12 03:22:14] INFO:     timestep_strategy: default
+[2026-03-12 03:22:14] INFO:     total_timesteps: 1000
+[2026-03-12 03:22:14] INFO:     sample_interval: 25
+[2026-03-12 03:22:14] INFO:     is_calibrated: True
+[2026-03-12 03:22:14] INFO: }
+[2026-03-12 03:22:14] INFO: Experiment Start
+[2026-03-12 03:26:28] INFO: ---Anomaly Scores---
+[2026-03-12 03:26:28] INFO: [tensor(-51.3390), tensor(378.6994), tensor(55.4236), tensor(502.1081), tensor(-52.5543), tensor(196.4871), tensor(217.7574), tensor(711.1000), tensor(484.3274), tensor(974.7578), tensor(821.9044), tensor(1239.5804)]
+[2026-03-12 03:26:28] INFO: [tensor(14.7631), tensor(15.1188), tensor(20.2290), tensor(15.0565), tensor(14.0124), tensor(16.6881), tensor(18.4947), tensor(16.3438), tensor(19.3379), tensor(15.1640), tensor(14.5352), tensor(18.5962)]
+[2026-03-12 03:26:28] INFO: {'top5_mean': [tensor(35.5655), tensor(35.2775), tensor(35.5280), tensor(36.4511), tensor(35.7516), tensor(36.3042), tensor(35.0767), tensor(35.0474), tensor(35.9627), tensor(36.7922), tensor(36.4351), tensor(36.8826)], 'top2_mean': [tensor(49.4827), tensor(49.4410), tensor(49.1602), tensor(50.7488), tensor(49.9369), tensor(50.8481), tensor(48.7006), tensor(49.4398), tensor(49.7683), tensor(50.9580), tensor(50.3421), tensor(50.7513)], 'top1_mean': [tensor(61.7682), tensor(61.9497), tensor(61.0697), tensor(63.3574), tensor(62.5062), tensor(63.8260), tensor(60.5693), tensor(62.3608), tensor(61.7850), tensor(63.4463), tensor(62.5420), tensor(62.7137)], 'top0.5_mean': [tensor(75.7401), tensor(76.2068), tensor(74.6956), tensor(77.9185), tensor(76.9312), tensor(78.6424), tensor(74.1194), tensor(77.3861), tensor(75.4815), tensor(77.7104), tensor(76.4578), tensor(76.3154)], 'top0.1_mean': [tensor(114.1333), tensor(115.8007), tensor(113.1820), tensor(118.9143), tensor(118.2780), tensor(119.1604), tensor(113.5092), tensor(119.5260), tensor(114.9169), tensor(118.3479), tensor(116.4280), tensor(117.4241)]}
+[2026-03-12 03:26:28] INFO: ---MSE---
+[2026-03-12 03:26:28] INFO: ROC-AUC: 0.4957
+[2026-03-12 03:26:28] INFO: AP: 0.1844
+[2026-03-12 03:26:28] INFO: ---MAX---
+[2026-03-12 03:26:28] INFO: ROC-AUC: 0.4626
+[2026-03-12 03:26:28] INFO: AP: 0.2048
+[2026-03-12 03:26:28] INFO: ---TOPK---
+[2026-03-12 03:26:28] INFO: top5_mean {
+[2026-03-12 03:26:28] INFO: ROC-AUC: 0.5833
+[2026-03-12 03:26:28] INFO: AP: 0.2404
+[2026-03-12 03:26:28] INFO: }
+[2026-03-12 03:26:28] INFO: top2_mean {
+[2026-03-12 03:26:28] INFO: ROC-AUC: 0.5632
+[2026-03-12 03:26:28] INFO: AP: 0.2053
+[2026-03-12 03:26:28] INFO: }
+[2026-03-12 03:26:28] INFO: top1_mean {
+[2026-03-12 03:26:28] INFO: ROC-AUC: 0.5287
+[2026-03-12 03:26:28] INFO: AP: 0.1893
+[2026-03-12 03:26:28] INFO: }
+[2026-03-12 03:26:28] INFO: top0.5_mean {
+[2026-03-12 03:26:28] INFO: ROC-AUC: 0.4828
+[2026-03-12 03:26:28] INFO: AP: 0.1698
+[2026-03-12 03:26:28] INFO: }
+[2026-03-12 03:26:28] INFO: top0.1_mean {
+[2026-03-12 03:26:28] INFO: ROC-AUC: 0.3879
+[2026-03-12 03:26:28] INFO: AP: 0.1421
+[2026-03-12 03:26:28] INFO: }
+[2026-03-12 03:26:28] INFO: Experiment end
+[2026-03-12 03:26:28] INFO: Experiment Configurations <cable, combined>
+[2026-03-12 03:26:28] INFO: Experiment Configurations {
+[2026-03-12 03:26:28] INFO: baseline_configs:
+[2026-03-12 03:26:28] INFO:     text_prompt_set: empty
+[2026-03-12 03:26:28] INFO:     image_batch:
+[2026-03-12 03:26:28] INFO:         class_name: cable
+[2026-03-12 03:26:28] INFO:         defect_type: combined
+[2026-03-12 03:26:28] INFO:     batch_size: 11
+[2026-03-12 03:26:28] INFO:     residual_definition_type: default
+[2026-03-12 03:26:28] INFO:     timestep_strategy: default
+[2026-03-12 03:26:28] INFO:     total_timesteps: 1000
+[2026-03-12 03:26:28] INFO:     sample_interval: 25
+[2026-03-12 03:26:28] INFO:     is_calibrated: True
+[2026-03-12 03:26:28] INFO: }
+[2026-03-12 03:26:28] INFO: Experiment Start
+[2026-03-12 03:30:21] INFO: ---Anomaly Scores---
+[2026-03-12 03:30:21] INFO: [tensor(699.6655), tensor(328.4761), tensor(102.7019), tensor(683.7103), tensor(207.3164), tensor(515.5647), tensor(1040.8153), tensor(39.4280), tensor(622.0121), tensor(641.6487), tensor(1524.5792)]
+[2026-03-12 03:30:21] INFO: [tensor(22.7370), tensor(16.6038), tensor(15.4891), tensor(15.3242), tensor(18.5109), tensor(15.5599), tensor(18.3496), tensor(16.2806), tensor(13.9772), tensor(14.7909), tensor(15.3245)]
+[2026-03-12 03:30:21] INFO: {'top5_mean': [tensor(36.7997), tensor(35.8020), tensor(35.1118), tensor(33.8701), tensor(35.8137), tensor(34.9074), tensor(33.7004), tensor(34.8153), tensor(34.6167), tensor(34.3815), tensor(33.1728)], 'top2_mean': [tensor(51.3493), tensor(49.6202), tensor(48.7738), tensor(46.6060), tensor(49.7478), tensor(48.7628), tensor(46.4915), tensor(48.2001), tensor(48.2806), tensor(47.9235), tensor(46.1466)], 'top1_mean': [tensor(64.2298), tensor(61.6905), tensor(60.8532), tensor(57.6424), tensor(61.9769), tensor(61.0281), tensor(57.5631), tensor(60.0251), tensor(60.3670), tensor(59.8135), tensor(57.5075)], 'top0.5_mean': [tensor(79.0524), tensor(75.5073), tensor(74.7400), tensor(70.1036), tensor(75.9894), tensor(75.2729), tensor(70.0379), tensor(73.7054), tensor(74.3105), tensor(73.4472), tensor(70.5811)], 'top0.1_mean': [tensor(120.9876), tensor(115.1853), tensor(116.8710), tensor(106.8211), tensor(116.9373), tensor(117.3323), tensor(106.3102), tensor(114.7574), tensor(114.2453), tensor(111.6939), tensor(110.8742)]}
+[2026-03-12 03:30:21] INFO: ---MSE---
+[2026-03-12 03:30:21] INFO: ROC-AUC: 0.5878
+[2026-03-12 03:30:21] INFO: AP: 0.2073
+[2026-03-12 03:30:21] INFO: ---MAX---
+[2026-03-12 03:30:21] INFO: ROC-AUC: 0.4687
+[2026-03-12 03:30:21] INFO: AP: 0.2474
+[2026-03-12 03:30:21] INFO: ---TOPK---
+[2026-03-12 03:30:21] INFO: top5_mean {
+[2026-03-12 03:30:21] INFO: ROC-AUC: 0.2774
+[2026-03-12 03:30:21] INFO: AP: 0.1303
+[2026-03-12 03:30:21] INFO: }
+[2026-03-12 03:30:21] INFO: top2_mean {
+[2026-03-12 03:30:21] INFO: ROC-AUC: 0.2445
+[2026-03-12 03:30:21] INFO: AP: 0.1482
+[2026-03-12 03:30:21] INFO: }
+[2026-03-12 03:30:21] INFO: top1_mean {
+[2026-03-12 03:30:21] INFO: ROC-AUC: 0.2194
+[2026-03-12 03:30:21] INFO: AP: 0.1453
+[2026-03-12 03:30:21] INFO: }
+[2026-03-12 03:30:21] INFO: top0.5_mean {
+[2026-03-12 03:30:21] INFO: ROC-AUC: 0.2085
+[2026-03-12 03:30:21] INFO: AP: 0.1174
+[2026-03-12 03:30:21] INFO: }
+[2026-03-12 03:30:21] INFO: top0.1_mean {
+[2026-03-12 03:30:21] INFO: ROC-AUC: 0.2539
+[2026-03-12 03:30:21] INFO: AP: 0.1153
+[2026-03-12 03:30:21] INFO: }
+[2026-03-12 03:30:21] INFO: Experiment end
+[2026-03-12 03:30:21] INFO: Experiment Configurations <cable, cut_inner_insulation>
+[2026-03-12 03:30:22] INFO: Experiment Configurations {
+[2026-03-12 03:30:22] INFO: baseline_configs:
+[2026-03-12 03:30:22] INFO:     text_prompt_set: empty
+[2026-03-12 03:30:22] INFO:     image_batch:
+[2026-03-12 03:30:22] INFO:         class_name: cable
+[2026-03-12 03:30:22] INFO:         defect_type: cut_inner_insulation
+[2026-03-12 03:30:22] INFO:     batch_size: 14
+[2026-03-12 03:30:22] INFO:     residual_definition_type: default
+[2026-03-12 03:30:22] INFO:     timestep_strategy: default
+[2026-03-12 03:30:22] INFO:     total_timesteps: 1000
+[2026-03-12 03:30:22] INFO:     sample_interval: 25
+[2026-03-12 03:30:22] INFO:     is_calibrated: True
+[2026-03-12 03:30:22] INFO: }
+[2026-03-12 03:30:22] INFO: Experiment Start
+[2026-03-12 03:35:17] INFO: ---Anomaly Scores---
+[2026-03-12 03:35:17] INFO: [tensor(565.2838), tensor(474.9100), tensor(-40.8123), tensor(1054.3804), tensor(1048.9568), tensor(883.0780), tensor(151.1729), tensor(-47.6679), tensor(413.0557), tensor(366.3623), tensor(679.1693), tensor(789.3760), tensor(941.4075), tensor(682.8404)]
+[2026-03-12 03:35:17] INFO: [tensor(19.2911), tensor(14.2363), tensor(15.0640), tensor(15.9564), tensor(15.5721), tensor(19.5650), tensor(18.6355), tensor(17.1321), tensor(17.2123), tensor(16.9961), tensor(16.1249), tensor(16.5641), tensor(17.3448), tensor(15.7602)]
+[2026-03-12 03:35:17] INFO: {'top5_mean': [tensor(35.9198), tensor(36.3047), tensor(36.0461), tensor(36.9104), tensor(33.5069), tensor(36.9807), tensor(35.3525), tensor(35.7871), tensor(35.0061), tensor(36.6445), tensor(36.7111), tensor(36.7703), tensor(36.8958), tensor(36.9027)], 'top2_mean': [tensor(49.5626), tensor(50.5851), tensor(50.7321), tensor(51.0902), tensor(46.7088), tensor(51.4898), tensor(49.4523), tensor(49.9811), tensor(49.0566), tensor(51.3574), tensor(51.3313), tensor(51.1888), tensor(51.1089), tensor(51.5649)], 'top1_mean': [tensor(61.3391), tensor(63.2847), tensor(63.9170), tensor(63.6695), tensor(58.5513), tensor(64.3213), tensor(62.1049), tensor(62.6275), tensor(61.6845), tensor(64.5214), tensor(64.4227), tensor(63.9720), tensor(63.6146), tensor(64.7608)], 'top0.5_mean': [tensor(74.5133), tensor(77.9643), tensor(79.2354), tensor(78.1555), tensor(72.3955), tensor(79.1527), tensor(76.9270), tensor(77.2459), tensor(76.4148), tensor(79.8887), tensor(79.6628), tensor(78.5777), tensor(78.0229), tensor(79.9337)], 'top0.1_mean': [tensor(110.3733), tensor(118.5266), tensor(122.8534), tensor(118.5453), tensor(113.2713), tensor(121.1219), tensor(121.1772), tensor(119.2332), tensor(119.3380), tensor(123.5591), tensor(122.1782), tensor(119.7952), tensor(119.2797), tensor(123.1333)]}
+[2026-03-12 03:35:17] INFO: ---MSE---
+[2026-03-12 03:35:17] INFO: ROC-AUC: 0.5874
+[2026-03-12 03:35:17] INFO: AP: 0.2409
+[2026-03-12 03:35:17] INFO: ---MAX---
+[2026-03-12 03:35:17] INFO: ROC-AUC: 0.5283
+[2026-03-12 03:35:17] INFO: AP: 0.2235
+[2026-03-12 03:35:17] INFO: ---TOPK---
+[2026-03-12 03:35:17] INFO: top5_mean {
+[2026-03-12 03:35:17] INFO: ROC-AUC: 0.7020
+[2026-03-12 03:35:17] INFO: AP: 0.4021
+[2026-03-12 03:35:17] INFO: }
+[2026-03-12 03:35:17] INFO: top2_mean {
+[2026-03-12 03:35:17] INFO: ROC-AUC: 0.7167
+[2026-03-12 03:35:17] INFO: AP: 0.4949
+[2026-03-12 03:35:17] INFO: }
+[2026-03-12 03:35:17] INFO: top1_mean {
+[2026-03-12 03:35:17] INFO: ROC-AUC: 0.7081
+[2026-03-12 03:35:17] INFO: AP: 0.4564
+[2026-03-12 03:35:17] INFO: }
+[2026-03-12 03:35:17] INFO: top0.5_mean {
+[2026-03-12 03:35:17] INFO: ROC-AUC: 0.7106
+[2026-03-12 03:35:17] INFO: AP: 0.5144
+[2026-03-12 03:35:17] INFO: }
+[2026-03-12 03:35:17] INFO: top0.1_mean {
+[2026-03-12 03:35:17] INFO: ROC-AUC: 0.6675
+[2026-03-12 03:35:17] INFO: AP: 0.3183
+[2026-03-12 03:35:17] INFO: }
+[2026-03-12 03:35:17] INFO: Experiment end
+[2026-03-12 03:35:17] INFO: Experiment Configurations <cable, cut_outer_insulation>
+[2026-03-12 03:35:18] INFO: Experiment Configurations {
+[2026-03-12 03:35:18] INFO: baseline_configs:
+[2026-03-12 03:35:18] INFO:     text_prompt_set: empty
+[2026-03-12 03:35:18] INFO:     image_batch:
+[2026-03-12 03:35:18] INFO:         class_name: cable
+[2026-03-12 03:35:18] INFO:         defect_type: cut_outer_insulation
+[2026-03-12 03:35:18] INFO:     batch_size: 10
+[2026-03-12 03:35:18] INFO:     residual_definition_type: default
+[2026-03-12 03:35:18] INFO:     timestep_strategy: default
+[2026-03-12 03:35:18] INFO:     total_timesteps: 1000
+[2026-03-12 03:35:18] INFO:     sample_interval: 25
+[2026-03-12 03:35:18] INFO:     is_calibrated: True
+[2026-03-12 03:35:18] INFO: }
+[2026-03-12 03:35:18] INFO: Experiment Start
+[2026-03-12 03:38:49] INFO: ---Anomaly Scores---
+[2026-03-12 03:38:49] INFO: [tensor(344.2624), tensor(-29.0375), tensor(434.8075), tensor(341.7914), tensor(296.7773), tensor(84.0236), tensor(-13.7831), tensor(694.9959), tensor(174.4351), tensor(105.8335)]
+[2026-03-12 03:38:49] INFO: [tensor(15.4059), tensor(14.7168), tensor(13.9354), tensor(18.3238), tensor(21.2887), tensor(18.3414), tensor(15.9938), tensor(18.5359), tensor(17.7641), tensor(20.3480)]
+[2026-03-12 03:38:49] INFO: {'top5_mean': [tensor(36.1260), tensor(35.4251), tensor(36.1375), tensor(36.0871), tensor(34.6472), tensor(35.3632), tensor(35.8068), tensor(34.3826), tensor(35.4927), tensor(35.7664)], 'top2_mean': [tensor(50.3885), tensor(49.2173), tensor(50.1115), tensor(50.0962), tensor(47.9617), tensor(49.3444), tensor(49.9295), tensor(47.9975), tensor(49.0745), tensor(49.8661)], 'top1_mean': [tensor(62.9785), tensor(61.3095), tensor(62.1947), tensor(62.1212), tensor(59.5395), tensor(61.6780), tensor(62.2356), tensor(59.9826), tensor(60.8998), tensor(62.2406)], 'top0.5_mean': [tensor(77.2291), tensor(75.0579), tensor(75.8535), tensor(75.3892), tensor(72.5984), tensor(75.6530), tensor(76.0854), tensor(73.6926), tensor(74.2355), tensor(76.2736)], 'top0.1_mean': [tensor(115.6972), tensor(112.4932), tensor(114.2064), tensor(110.4810), tensor(109.2393), tensor(114.6613), tensor(113.9391), tensor(111.9026), tensor(111.5394), tensor(114.4477)]}
+[2026-03-12 03:38:49] INFO: ---MSE---
+[2026-03-12 03:38:49] INFO: ROC-AUC: 0.3672
+[2026-03-12 03:38:49] INFO: AP: 0.1206
+[2026-03-12 03:38:49] INFO: ---MAX---
+[2026-03-12 03:38:49] INFO: ROC-AUC: 0.6103
+[2026-03-12 03:38:49] INFO: AP: 0.2658
+[2026-03-12 03:38:49] INFO: ---TOPK---
+[2026-03-12 03:38:49] INFO: top5_mean {
+[2026-03-12 03:38:49] INFO: ROC-AUC: 0.4586
+[2026-03-12 03:38:49] INFO: AP: 0.1412
+[2026-03-12 03:38:49] INFO: }
+[2026-03-12 03:38:49] INFO: top2_mean {
+[2026-03-12 03:38:49] INFO: ROC-AUC: 0.4121
+[2026-03-12 03:38:49] INFO: AP: 0.1297
+[2026-03-12 03:38:49] INFO: }
+[2026-03-12 03:38:49] INFO: top1_mean {
+[2026-03-12 03:38:49] INFO: ROC-AUC: 0.3621
+[2026-03-12 03:38:49] INFO: AP: 0.1198
+[2026-03-12 03:38:49] INFO: }
+[2026-03-12 03:38:49] INFO: top0.5_mean {
+[2026-03-12 03:38:49] INFO: ROC-AUC: 0.2810
+[2026-03-12 03:38:49] INFO: AP: 0.1073
+[2026-03-12 03:38:49] INFO: }
+[2026-03-12 03:38:49] INFO: top0.1_mean {
+[2026-03-12 03:38:49] INFO: ROC-AUC: 0.1276
+[2026-03-12 03:38:49] INFO: AP: 0.0922
+[2026-03-12 03:38:49] INFO: }
+[2026-03-12 03:38:49] INFO: Experiment end
+[2026-03-12 03:38:49] INFO: Experiment Configurations <cable, missing_cable>
+[2026-03-12 03:38:49] INFO: Experiment Configurations {
+[2026-03-12 03:38:49] INFO: baseline_configs:
+[2026-03-12 03:38:49] INFO:     text_prompt_set: empty
+[2026-03-12 03:38:49] INFO:     image_batch:
+[2026-03-12 03:38:49] INFO:         class_name: cable
+[2026-03-12 03:38:49] INFO:         defect_type: missing_cable
+[2026-03-12 03:38:49] INFO:     batch_size: 12
+[2026-03-12 03:38:49] INFO:     residual_definition_type: default
+[2026-03-12 03:38:49] INFO:     timestep_strategy: default
+[2026-03-12 03:38:49] INFO:     total_timesteps: 1000
+[2026-03-12 03:38:49] INFO:     sample_interval: 25
+[2026-03-12 03:38:49] INFO:     is_calibrated: True
+[2026-03-12 03:38:49] INFO: }
+[2026-03-12 03:38:49] INFO: Experiment Start
+[2026-03-12 03:43:03] INFO: ---Anomaly Scores---
+[2026-03-12 03:43:03] INFO: [tensor(-39.7054), tensor(877.6243), tensor(1098.5245), tensor(385.2247), tensor(594.2997), tensor(890.8362), tensor(3152.9192), tensor(2041.6578), tensor(2020.7205), tensor(2720.1238), tensor(314.2807), tensor(1243.3499)]
+[2026-03-12 03:43:03] INFO: [tensor(13.4907), tensor(14.9406), tensor(15.4651), tensor(19.4334), tensor(17.7706), tensor(16.4468), tensor(16.0886), tensor(15.9061), tensor(14.1656), tensor(17.5152), tensor(20.4761), tensor(16.2484)]
+[2026-03-12 03:43:03] INFO: {'top5_mean': [tensor(35.6328), tensor(34.0170), tensor(33.9408), tensor(36.0036), tensor(34.7576), tensor(34.7339), tensor(30.6363), tensor(32.8195), tensor(32.5938), tensor(31.5207), tensor(34.9480), tensor(33.6073)], 'top2_mean': [tensor(49.3822), tensor(47.0583), tensor(47.2228), tensor(49.7199), tensor(48.3648), tensor(48.8173), tensor(42.2146), tensor(45.7559), tensor(45.1749), tensor(43.8599), tensor(48.3975), tensor(46.7004)], 'top1_mean': [tensor(61.4049), tensor(58.2584), tensor(58.8969), tensor(61.5979), tensor(60.2487), tensor(61.5136), tensor(51.9415), tensor(57.1116), tensor(56.0528), tensor(54.5590), tensor(60.0016), tensor(58.1073)], 'top0.5_mean': [tensor(75.1168), tensor(70.8944), tensor(72.1649), tensor(75.0791), tensor(73.6674), tensor(76.3872), tensor(62.5725), tensor(70.0540), tensor(68.2399), tensor(66.6197), tensor(73.0836), tensor(71.1765)], 'top0.1_mean': [tensor(113.2382), tensor(107.6960), tensor(110.4026), tensor(113.7529), tensor(111.8562), tensor(120.8074), tensor(91.1379), tensor(106.4746), tensor(103.8081), tensor(102.1759), tensor(108.8778), tensor(107.7644)]}
+[2026-03-12 03:43:03] INFO: ---MSE---
+[2026-03-12 03:43:03] INFO: ROC-AUC: 0.7500
+[2026-03-12 03:43:03] INFO: AP: 0.5202
+[2026-03-12 03:43:03] INFO: ---MAX---
+[2026-03-12 03:43:03] INFO: ROC-AUC: 0.4713
+[2026-03-12 03:43:03] INFO: AP: 0.2031
+[2026-03-12 03:43:03] INFO: ---TOPK---
+[2026-03-12 03:43:03] INFO: top5_mean {
+[2026-03-12 03:43:03] INFO: ROC-AUC: 0.1609
+[2026-03-12 03:43:03] INFO: AP: 0.1086
+[2026-03-12 03:43:03] INFO: }
+[2026-03-12 03:43:03] INFO: top2_mean {
+[2026-03-12 03:43:03] INFO: ROC-AUC: 0.1121
+[2026-03-12 03:43:03] INFO: AP: 0.1040
+[2026-03-12 03:43:03] INFO: }
+[2026-03-12 03:43:03] INFO: top1_mean {
+[2026-03-12 03:43:03] INFO: ROC-AUC: 0.1034
+[2026-03-12 03:43:03] INFO: AP: 0.1037
+[2026-03-12 03:43:03] INFO: }
+[2026-03-12 03:43:03] INFO: top0.5_mean {
+[2026-03-12 03:43:03] INFO: ROC-AUC: 0.0905
+[2026-03-12 03:43:03] INFO: AP: 0.1024
+[2026-03-12 03:43:03] INFO: }
+[2026-03-12 03:43:03] INFO: top0.1_mean {
+[2026-03-12 03:43:03] INFO: ROC-AUC: 0.0991
+[2026-03-12 03:43:03] INFO: AP: 0.1060
+[2026-03-12 03:43:03] INFO: }
+[2026-03-12 03:43:03] INFO: Experiment end
+[2026-03-12 03:43:03] INFO: Experiment Configurations <cable, missing_wire>
+[2026-03-12 03:43:03] INFO: Experiment Configurations {
+[2026-03-12 03:43:03] INFO: baseline_configs:
+[2026-03-12 03:43:03] INFO:     text_prompt_set: empty
+[2026-03-12 03:43:03] INFO:     image_batch:
+[2026-03-12 03:43:03] INFO:         class_name: cable
+[2026-03-12 03:43:03] INFO:         defect_type: missing_wire
+[2026-03-12 03:43:03] INFO:     batch_size: 10
+[2026-03-12 03:43:03] INFO:     residual_definition_type: default
+[2026-03-12 03:43:03] INFO:     timestep_strategy: default
+[2026-03-12 03:43:03] INFO:     total_timesteps: 1000
+[2026-03-12 03:43:03] INFO:     sample_interval: 25
+[2026-03-12 03:43:03] INFO:     is_calibrated: True
+[2026-03-12 03:43:03] INFO: }
+[2026-03-12 03:43:03] INFO: Experiment Start
+[2026-03-12 03:46:34] INFO: ---Anomaly Scores---
+[2026-03-12 03:46:34] INFO: [tensor(141.4807), tensor(623.2981), tensor(124.0832), tensor(300.3551), tensor(175.0251), tensor(242.9308), tensor(103.8870), tensor(417.6672), tensor(248.8913), tensor(247.1138)]
+[2026-03-12 03:46:34] INFO: [tensor(14.8878), tensor(14.7537), tensor(16.2922), tensor(15.1094), tensor(16.1833), tensor(16.3479), tensor(16.3630), tensor(14.4368), tensor(16.0964), tensor(14.3986)]
+[2026-03-12 03:46:34] INFO: {'top5_mean': [tensor(35.3603), tensor(34.1133), tensor(35.9455), tensor(34.6957), tensor(34.8064), tensor(35.6612), tensor(35.2675), tensor(34.1913), tensor(35.4632), tensor(34.7632)], 'top2_mean': [tensor(48.6185), tensor(47.1379), tensor(50.2579), tensor(48.2634), tensor(48.1140), tensor(49.2580), tensor(49.2794), tensor(47.0891), tensor(48.8615), tensor(48.2127)], 'top1_mean': [tensor(59.9923), tensor(58.5071), tensor(62.9894), tensor(60.2951), tensor(59.7135), tensor(60.9685), tensor(61.8903), tensor(58.1760), tensor(60.4576), tensor(60.0695)], 'top0.5_mean': [tensor(72.7770), tensor(71.4608), tensor(77.6988), tensor(74.1433), tensor(73.0100), tensor(74.1719), tensor(76.6328), tensor(70.6043), tensor(73.6607), tensor(73.5959)], 'top0.1_mean': [tensor(109.8035), tensor(107.8568), tensor(120.1794), tensor(114.4669), tensor(111.9714), tensor(111.1135), tensor(119.4714), tensor(106.1690), tensor(112.7594), tensor(112.5437)]}
+[2026-03-12 03:46:34] INFO: ---MSE---
+[2026-03-12 03:46:34] INFO: ROC-AUC: 0.4069
+[2026-03-12 03:46:34] INFO: AP: 0.1270
+[2026-03-12 03:46:34] INFO: ---MAX---
+[2026-03-12 03:46:34] INFO: ROC-AUC: 0.2931
+[2026-03-12 03:46:34] INFO: AP: 0.1099
+[2026-03-12 03:46:34] INFO: ---TOPK---
+[2026-03-12 03:46:34] INFO: top5_mean {
+[2026-03-12 03:46:34] INFO: ROC-AUC: 0.2810
+[2026-03-12 03:46:34] INFO: AP: 0.1074
+[2026-03-12 03:46:34] INFO: }
+[2026-03-12 03:46:34] INFO: top2_mean {
+[2026-03-12 03:46:34] INFO: ROC-AUC: 0.2052
+[2026-03-12 03:46:34] INFO: AP: 0.0994
+[2026-03-12 03:46:34] INFO: }
+[2026-03-12 03:46:34] INFO: top1_mean {
+[2026-03-12 03:46:34] INFO: ROC-AUC: 0.1879
+[2026-03-12 03:46:34] INFO: AP: 0.0971
+[2026-03-12 03:46:34] INFO: }
+[2026-03-12 03:46:34] INFO: top0.5_mean {
+[2026-03-12 03:46:34] INFO: ROC-AUC: 0.1828
+[2026-03-12 03:46:34] INFO: AP: 0.0970
+[2026-03-12 03:46:34] INFO: }
+[2026-03-12 03:46:34] INFO: top0.1_mean {
+[2026-03-12 03:46:34] INFO: ROC-AUC: 0.1914
+[2026-03-12 03:46:34] INFO: AP: 0.0992
+[2026-03-12 03:46:34] INFO: }
+[2026-03-12 03:46:34] INFO: Experiment end
+[2026-03-12 03:46:34] INFO: Experiment Configurations <cable, poke_insulation>
+[2026-03-12 03:46:35] INFO: Experiment Configurations {
+[2026-03-12 03:46:35] INFO: baseline_configs:
+[2026-03-12 03:46:35] INFO:     text_prompt_set: empty
+[2026-03-12 03:46:35] INFO:     image_batch:
+[2026-03-12 03:46:35] INFO:         class_name: cable
+[2026-03-12 03:46:35] INFO:         defect_type: poke_insulation
+[2026-03-12 03:46:35] INFO:     batch_size: 10
+[2026-03-12 03:46:35] INFO:     residual_definition_type: default
+[2026-03-12 03:46:35] INFO:     timestep_strategy: default
+[2026-03-12 03:46:35] INFO:     total_timesteps: 1000
+[2026-03-12 03:46:35] INFO:     sample_interval: 25
+[2026-03-12 03:46:35] INFO:     is_calibrated: True
+[2026-03-12 03:46:35] INFO: }
+[2026-03-12 03:46:35] INFO: Experiment Start
+[2026-03-12 03:50:06] INFO: ---Anomaly Scores---
+[2026-03-12 03:50:06] INFO: [tensor(74.4902), tensor(445.8915), tensor(536.5224), tensor(592.7163), tensor(86.4038), tensor(116.9250), tensor(-50.3103), tensor(55.8825), tensor(27.5271), tensor(486.2562)]
+[2026-03-12 03:50:06] INFO: [tensor(14.3214), tensor(19.4705), tensor(17.2442), tensor(16.4458), tensor(20.0110), tensor(15.2137), tensor(16.0160), tensor(18.3176), tensor(13.7517), tensor(17.7478)]
+[2026-03-12 03:50:06] INFO: {'top5_mean': [tensor(35.8704), tensor(34.6209), tensor(35.8498), tensor(36.4421), tensor(35.6720), tensor(35.1046), tensor(35.4247), tensor(35.8166), tensor(35.6464), tensor(35.0665)], 'top2_mean': [tensor(49.9535), tensor(48.1454), tensor(49.6097), tensor(50.7097), tensor(49.8103), tensor(48.7043), tensor(49.3702), tensor(49.9876), tensor(49.6886), tensor(49.0764)], 'top1_mean': [tensor(62.4344), tensor(60.0711), tensor(61.6752), tensor(63.3886), tensor(62.4804), tensor(60.5969), tensor(61.7313), tensor(62.5013), tensor(62.0551), tensor(61.3836)], 'top0.5_mean': [tensor(76.8054), tensor(73.6455), tensor(75.3939), tensor(78.0659), tensor(77.2509), tensor(74.1276), tensor(76.1777), tensor(76.9205), tensor(76.2506), tensor(75.3667)], 'top0.1_mean': [tensor(117.1185), tensor(114.1677), tensor(114.2842), tensor(120.4412), tensor(119.6638), tensor(112.9777), tensor(119.0649), tensor(118.6477), tensor(117.2151), tensor(114.6179)]}
+[2026-03-12 03:50:06] INFO: ---MSE---
+[2026-03-12 03:50:06] INFO: ROC-AUC: 0.3586
+[2026-03-12 03:50:06] INFO: AP: 0.1215
+[2026-03-12 03:50:06] INFO: ---MAX---
+[2026-03-12 03:50:06] INFO: ROC-AUC: 0.5345
+[2026-03-12 03:50:06] INFO: AP: 0.2093
+[2026-03-12 03:50:06] INFO: ---TOPK---
+[2026-03-12 03:50:06] INFO: top5_mean {
+[2026-03-12 03:50:06] INFO: ROC-AUC: 0.4259
+[2026-03-12 03:50:06] INFO: AP: 0.1322
+[2026-03-12 03:50:06] INFO: }
+[2026-03-12 03:50:06] INFO: top2_mean {
+[2026-03-12 03:50:06] INFO: ROC-AUC: 0.4121
+[2026-03-12 03:50:06] INFO: AP: 0.1292
+[2026-03-12 03:50:06] INFO: }
+[2026-03-12 03:50:06] INFO: top1_mean {
+[2026-03-12 03:50:06] INFO: ROC-AUC: 0.4155
+[2026-03-12 03:50:06] INFO: AP: 0.1299
+[2026-03-12 03:50:06] INFO: }
+[2026-03-12 03:50:06] INFO: top0.5_mean {
+[2026-03-12 03:50:06] INFO: ROC-AUC: 0.4138
+[2026-03-12 03:50:06] INFO: AP: 0.1293
+[2026-03-12 03:50:06] INFO: }
+[2026-03-12 03:50:06] INFO: top0.1_mean {
+[2026-03-12 03:50:06] INFO: ROC-AUC: 0.4172
+[2026-03-12 03:50:06] INFO: AP: 0.1306
+[2026-03-12 03:50:06] INFO: }
+[2026-03-12 03:50:06] INFO: Experiment end
+[2026-03-12 03:50:06] INFO: ---MSE---
+[2026-03-12 03:50:06] INFO: ROC-AUC: 0.5298
+[2026-03-12 03:50:06] INFO: AP: 0.6384
+[2026-03-12 03:50:06] INFO: [all] n=150 std=544.693 var=296690
+[2026-03-12 03:50:06] INFO: [good] n=58 std=506.89 var=256937
+[2026-03-12 03:50:06] INFO: [defect] n=92 std=569.086 var=323858
+[2026-03-12 03:50:06] INFO: [defect] vs good: var_ratio=1.26 std_ratio=1.12
+[2026-03-12 03:50:06] INFO: ---MAX---
+[2026-03-12 03:50:06] INFO: ROC-AUC: 0.4897
+[2026-03-12 03:50:06] INFO: AP: 0.6336
+[2026-03-12 03:50:06] INFO: [all] n=150 std=1.97249 var=3.89073
+[2026-03-12 03:50:06] INFO: [good] n=58 std=1.88119 var=3.53887
+[2026-03-12 03:50:06] INFO: [defect] n=92 std=2.03809 var=4.15379
+[2026-03-12 03:50:06] INFO: [defect] vs good: var_ratio=1.17 std_ratio=1.08
+[2026-03-12 03:50:06] INFO: ---TOP-K---
+[2026-03-12 03:50:06] INFO: top5_mean {
+[2026-03-12 03:50:06] INFO: ROC-AUC: 0.4698
+[2026-03-12 03:50:06] INFO: AP: 0.6205
+[2026-03-12 03:50:06] INFO: [all] n=150 std=1.11664 var=1.24689
+[2026-03-12 03:50:06] INFO: [good] n=58 std=0.95084 var=0.904096
+[2026-03-12 03:50:06] INFO: [defect] n=92 std=1.20983 var=1.4637
+[2026-03-12 03:50:06] INFO: [defect] vs good: var_ratio=1.62 std_ratio=1.27
+[2026-03-12 03:50:06] INFO: }
+[2026-03-12 03:50:06] INFO: top2_mean {
+[2026-03-12 03:50:06] INFO: ROC-AUC: 0.4359
+[2026-03-12 03:50:06] INFO: AP: 0.6102
+[2026-03-12 03:50:06] INFO: [all] n=150 std=1.56457 var=2.44789
+[2026-03-12 03:50:06] INFO: [good] n=58 std=1.22854 var=1.5093
+[2026-03-12 03:50:06] INFO: [defect] n=92 std=1.73195 var=2.99964
+[2026-03-12 03:50:06] INFO: [defect] vs good: var_ratio=1.99 std_ratio=1.41
+[2026-03-12 03:50:06] INFO: }
+[2026-03-12 03:50:06] INFO: top1_mean {
+[2026-03-12 03:50:06] INFO: ROC-AUC: 0.4112
+[2026-03-12 03:50:06] INFO: AP: 0.5999
+[2026-03-12 03:50:06] INFO: [all] n=150 std=2.05547 var=4.22495
+[2026-03-12 03:50:06] INFO: [good] n=58 std=1.52694 var=2.33156
+[2026-03-12 03:50:06] INFO: [defect] n=92 std=2.2945 var=5.26474
+[2026-03-12 03:50:06] INFO: [defect] vs good: var_ratio=2.26 std_ratio=1.5
+[2026-03-12 03:50:06] INFO: }
+[2026-03-12 03:50:06] INFO: top0.5_mean {
+[2026-03-12 03:50:06] INFO: ROC-AUC: 0.3853
+[2026-03-12 03:50:06] INFO: AP: 0.5892
+[2026-03-12 03:50:06] INFO: [all] n=150 std=2.74241 var=7.5208
+[2026-03-12 03:50:06] INFO: [good] n=58 std=1.96474 var=3.86022
+[2026-03-12 03:50:06] INFO: [defect] n=92 std=3.06487 var=9.39343
+[2026-03-12 03:50:06] INFO: [defect] vs good: var_ratio=2.43 std_ratio=1.56
+[2026-03-12 03:50:06] INFO: }
+[2026-03-12 03:50:06] INFO: top0.1_mean {
+[2026-03-12 03:50:06] INFO: ROC-AUC: 0.3521
+[2026-03-12 03:50:06] INFO: AP: 0.5412
+[2026-03-12 03:50:06] INFO: [all] n=150 std=4.96532 var=24.6544
+[2026-03-12 03:50:06] INFO: [good] n=58 std=3.6182 var=13.0913
+[2026-03-12 03:50:06] INFO: [defect] n=92 std=5.43235 var=29.5105
+[2026-03-12 03:50:06] INFO: [defect] vs good: var_ratio=2.25 std_ratio=1.5
+[2026-03-12 03:50:06] INFO: }
+[2026-03-12 03:50:06] INFO: Program end

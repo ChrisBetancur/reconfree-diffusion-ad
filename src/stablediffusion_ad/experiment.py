@@ -55,7 +55,8 @@ class Experiment:
         self.anomaly_score_mse = {}
         self.anomaly_score_max = {}
         self.anomaly_score_topk = {}
-
+        self.anomaly_score_var = {}
+        self.anomaly_score_std = {}
 
 
 
@@ -234,17 +235,6 @@ class Experiment:
             good_stats = _log_var_std("good", good_scores)
             defect_stats = _log_var_std("defect", defect_scores)
 
-            if good_stats is not None and defect_stats is not None:
-                var_ratio = (
-                    defect_stats["var"] / good_stats["var"]
-                    if good_stats["var"] > 0 else float("nan")
-                )
-                std_ratio = (
-                    defect_stats["std"] / good_stats["std"]
-                    if good_stats["std"] > 0 else float("nan")
-                )
-                self.log.info(f"[defect] vs good: var_ratio={var_ratio:.3g} std_ratio={std_ratio:.3g}")
-
         def _evaluate_score_family(name, score_map):
 
             self.log.info(f"---{name}---")
@@ -256,7 +246,9 @@ class Experiment:
         score_families = [
             ("MSE", self.anomaly_score_mse),
             ("MAX", self.anomaly_score_max),
-            ("TOP-K", self.anomaly_score_topk)
+            ("TOP-K", self.anomaly_score_topk),
+            ("VAR", self.anomaly_score_var),
+            ("STD", self.anomaly_score_std)
         ]
 
         for name, score_map in score_families:
@@ -290,7 +282,7 @@ class Experiment:
                 sample_interval = self.sample_interval
             )
         else:
-            anomaly_score_map = {"mse": [], "max": [], "topk": {}}
+            anomaly_score_map = {"mse": [], "max": [], "topk": {}, "var": [], "std": []}
             
             n = len(samples)
             steps_per_sample = math.ceil(self.total_timesteps / self.sample_interval)
@@ -326,7 +318,8 @@ class Experiment:
                             anomaly_score_map["topk"][topk_name] = []
                         anomaly_score_map["topk"][topk_name].extend([s.detach().cpu() for s in topk_tensor])
 
-
+                    anomaly_score_map["var"].extend([s.detach().cpu() for s in scores["var"]])
+                    anomaly_score_map["std"].extend([s.detach().cpu() for s in scores["std"]])
 
 
                     del scores
@@ -345,7 +338,8 @@ class Experiment:
             micro_batch_size = micro_batch_size
         )
 
-        anomaly_score_map["mse"] = self.calibrate_scores(anomaly_score_map["mse"])
+        if self.is_calibrated:
+            anomaly_score_map["mse"] = self.calibrate_scores(anomaly_score_map["mse"])
         # anomaly_score_map["max"] = self.calibrate_scores(anomaly_score_map["max"])
 
         if self.defect_type != "calibration":
@@ -355,10 +349,12 @@ class Experiment:
             self.anomaly_score_mse[self.defect_type] = anomaly_score_map["mse"]
             self.anomaly_score_max[self.defect_type] = anomaly_score_map["max"]
             self.anomaly_score_topk[self.defect_type] = anomaly_score_map["topk"]
+            self.anomaly_score_var[self.defect_type] = anomaly_score_map["var"]
+            self.anomaly_score_std[self.defect_type] = anomaly_score_map["std"]
 
-            self.log.info(self.anomaly_score_mse[self.defect_type])
+            '''self.log.info(self.anomaly_score_mse[self.defect_type])
             self.log.info(self.anomaly_score_max[self.defect_type])
-            self.log.info(self.anomaly_score_topk[self.defect_type])
+            self.log.info(self.anomaly_score_topk[self.defect_type])'''
 
 
             if "good" in self.anomaly_score_mse and len(self.anomaly_score_mse) >= 2:
@@ -388,6 +384,22 @@ class Experiment:
                     self.log.info(topk_name + " {")
                     self.report_ROC(local_map)
                     self.log.info("}")
+
+            if "good" in self.anomaly_score_var and len(self.anomaly_score_var) >= 2:
+                local_map = {
+                    "good": self.anomaly_score_var["good"],
+                    self.defect_type: self.anomaly_score_var[self.defect_type],
+                }
+                self.log.info("---VAR---")
+                self.report_ROC(local_map)
+
+            if "good" in self.anomaly_score_std and len(self.anomaly_score_std) >= 2:
+                local_map = {
+                    "good": self.anomaly_score_std["good"],
+                    self.defect_type: self.anomaly_score_std[self.defect_type],
+                }
+                self.log.info("---STD---")
+                self.report_ROC(local_map)
 
             self.log.info("Experiment end")
 

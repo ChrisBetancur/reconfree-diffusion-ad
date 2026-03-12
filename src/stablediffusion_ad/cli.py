@@ -86,7 +86,7 @@ def main() -> int:
         exp.measure_performance()'''
 
         # cable
-        '''exp = Experiment(log, "config.yaml", "cable")
+        exp = Experiment(log, "config.yaml", "cable")
         exp.configure_exp("experiments/baseline_exp.yaml", "good");                 exp.run_experiment(2)
         exp.configure_exp("experiments/baseline_exp.yaml", "bent_wire");            exp.run_experiment(2)
         exp.configure_exp("experiments/baseline_exp.yaml", "cable_swap");           exp.run_experiment(2)
@@ -96,17 +96,17 @@ def main() -> int:
         exp.configure_exp("experiments/baseline_exp.yaml", "missing_cable");        exp.run_experiment(2)
         exp.configure_exp("experiments/baseline_exp.yaml", "missing_wire");         exp.run_experiment(2)
         exp.configure_exp("experiments/baseline_exp.yaml", "poke_insulation");      exp.run_experiment(2)
-        exp.measure_performance()'''
+        exp.measure_performance()
 
         # capsule
-        exp = Experiment(log, "config.yaml", "capsule")
+        '''exp = Experiment(log, "config.yaml", "capsule")
         exp.configure_exp("experiments/baseline_exp.yaml", "good");           exp.run_experiment()
         exp.configure_exp("experiments/baseline_exp.yaml", "crack");          exp.run_experiment()
         exp.configure_exp("experiments/baseline_exp.yaml", "faulty_imprint"); exp.run_experiment()
         exp.configure_exp("experiments/baseline_exp.yaml", "poke");           exp.run_experiment()
         exp.configure_exp("experiments/baseline_exp.yaml", "scratch");        exp.run_experiment()
         exp.configure_exp("experiments/baseline_exp.yaml", "squeeze");        exp.run_experiment()
-        exp.measure_performance()
+        exp.measure_performance()'''
 
         # carpet
         '''exp = Experiment(log, "config.yaml", "carpet")
