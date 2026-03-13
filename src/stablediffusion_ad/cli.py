@@ -109,14 +109,14 @@ def main() -> int:
         exp.measure_performance()'''
 
         # carpet
-        '''exp = Experiment(log, "config.yaml", "carpet")
+        exp = Experiment(log, "config.yaml", "carpet")
         exp.configure_exp("experiments/baseline_exp.yaml", "good");                exp.run_experiment()
         exp.configure_exp("experiments/baseline_exp.yaml", "color");               exp.run_experiment()
         exp.configure_exp("experiments/baseline_exp.yaml", "cut");                 exp.run_experiment()
         exp.configure_exp("experiments/baseline_exp.yaml", "hole");                exp.run_experiment()
         exp.configure_exp("experiments/baseline_exp.yaml", "metal_contamination"); exp.run_experiment()
         exp.configure_exp("experiments/baseline_exp.yaml", "thread");              exp.run_experiment()
-        exp.measure_performance()'''
+        exp.measure_performance()
 
         # grid
         '''exp = Experiment(log, "config.yaml", "grid")
@@ -166,10 +166,10 @@ def main() -> int:
         exp.configure_exp("experiments/baseline_exp.yaml", "faulty_imprint"); exp.run_experiment(2)
         exp.configure_exp("experiments/baseline_exp.yaml", "pill_type");      exp.run_experiment(2)
         exp.configure_exp("experiments/baseline_exp.yaml", "scratch");        exp.run_experiment(2)
-        exp.measure_performance()
+        exp.measure_performance()'''
 
         # screw
-        exp = Experiment(log, "config.yaml", "screw")
+        '''exp = Experiment(log, "config.yaml", "screw")
         exp.configure_exp("experiments/baseline_exp.yaml", "good");              exp.run_experiment(2)
         exp.configure_exp("experiments/baseline_exp.yaml", "manipulated_front"); exp.run_experiment(2)
         exp.configure_exp("experiments/baseline_exp.yaml", "scratch_head");      exp.run_experiment(2)
@@ -195,13 +195,13 @@ def main() -> int:
         exp.measure_performance()'''
 
         # transistor
-        exp = Experiment(log, "config.yaml", "transistor")
+        '''exp = Experiment(log, "config.yaml", "transistor")
         exp.configure_exp("experiments/baseline_exp.yaml", "good");         exp.run_experiment(2)
         exp.configure_exp("experiments/baseline_exp.yaml", "bent_lead");    exp.run_experiment(2)
         exp.configure_exp("experiments/baseline_exp.yaml", "cut_lead");     exp.run_experiment(2)
         exp.configure_exp("experiments/baseline_exp.yaml", "damaged_case"); exp.run_experiment(2)
         exp.configure_exp("experiments/baseline_exp.yaml", "misplaced");    exp.run_experiment(2)
-        exp.measure_performance()
+        exp.measure_performance()'''
 
         # wood
         '''exp = Experiment(log, "config.yaml", "wood")

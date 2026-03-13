@@ -408,26 +408,43 @@ class Experiment:
         return anomaly_score_map
 
 
-
     def run_experiment(self, micro_batch_size = -1):
         self.log.info("Experiment Start")
 
 
-        anomaly_score_map = self._generate_anomaly_score_map(
+        raw_anomaly_score_map = self._generate_anomaly_score_map(
             samples = self.mvtec_samples,
             text_prompt_batch = self.text_prompt_batch,
             micro_batch_size = micro_batch_size
         )
 
+        anomaly_score_map = {}
+
         if self.is_calibrated:
-            anomaly_score_map["mse"] = self.calibrate_scores(anomaly_score_map["mse"], "mse")
-            anomaly_score_map["max"] = self.calibrate_scores(anomaly_score_map["max"], "max")
+            anomaly_score_map["mse"] = self.calibrate_scores(raw_anomaly_score_map["mse"], "mse")
+            anomaly_score_map["max"] = self.calibrate_scores(raw_anomaly_score_map["max"], "max")
 
             for topk_name in anomaly_score_map["topk"]:
-                anomaly_score_map["topk"][topk_name] = self.calibrate_topk_scores(anomaly_score_map["topk"][topk_name], topk_name)
+                anomaly_score_map["topk"][topk_name] = self.calibrate_topk_scores(raw_anomaly_score_map["topk"][topk_name], topk_name)
 
-            anomaly_score_map["var"] = self.calibrate_scores(anomaly_score_map["var"], "var")
-            anomaly_score_map["std"] = self.calibrate_scores(anomaly_score_map["std"], "std")
+            anomaly_score_map["var"] = self.calibrate_scores(raw_anomaly_score_map["var"], "var")
+            anomaly_score_map["std"] = self.calibrate_scores(raw_anomaly_score_map["std"], "std")
+
+
+            raw = torch.cat([x.detach().float().flatten().cpu() for x in raw_anomaly_score_map["mse"]], dim=0)
+            cal = torch.cat([x.detach().float().flatten().cpu() for x in anomaly_score_map], dim=0)
+
+            med = float(self.calibration_params["mse_median_good"])
+            mad = float(self.calibration_params["mse_mad_good"])
+
+            pred = (raw - med) / mad
+
+            print("same shape:", raw.shape, cal.shape, pred.shape)
+            print("cal equals predicted:", torch.allclose(cal, pred, atol=1e-6, rtol=1e-6))
+            print("max abs diff:", (cal - pred).abs().max().item())
+            print(torch.equal(torch.argsort(raw), torch.argsort(cal)))
+
+            exit(1)
 
         if self.defect_type != "calibration":
 
