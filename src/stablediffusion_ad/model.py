@@ -129,7 +129,6 @@ class StableDiffusion_AD:
         self.log.info(f"    num_train_timesteps: {getattr(self.pipe.scheduler.config, 'num_train_timesteps', None)}")
         self.log.info(f"    beta_schedule: {getattr(self.pipe.scheduler.config, 'beta_schedule', None)}")
         self.log.info(f"    steps_offset: {getattr(self.pipe.scheduler.config, 'steps_offset', None)}")
-        self.log.info("}")
 
   
         if self.generator != "-1":

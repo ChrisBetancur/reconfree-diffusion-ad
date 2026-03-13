@@ -184,9 +184,30 @@ class Experiment:
             self.calibration_params["std_n_good"] = int(sum(x.numel() for x in anomaly_score_map["std"]))
 
 
-            self.log.info("Calibration params):")
-            self.log.info(f"    mse_median_good: {self.calibration_params['median_good']:.6e}")
-            self.log.info(f"    mse_mad_good: {self.calibration_params['mad_good']:.6e}")
+            self.log.info("Calibration params:")
+            self.log.info(f"    mse_median_good: {self.calibration_params['mse_median_good']:.6e}")
+            self.log.info(f"    mse_mad_good: {self.calibration_params['mse_mad_good']:.6e}")
+            self.log.info(f"    mse_n_good: {self.calibration_params['mse_n_good']}")
+
+            self.log.info(f"    max_median_good: {self.calibration_params['max_median_good']:.6e}")
+            self.log.info(f"    max_mad_good: {self.calibration_params['max_mad_good']:.6e}")
+            self.log.info(f"    max_n_good: {self.calibration_params['max_n_good']}")
+
+            self.log.info(f"    var_median_good: {self.calibration_params['var_median_good']:.6e}")
+            self.log.info(f"    var_mad_good: {self.calibration_params['var_mad_good']:.6e}")
+            self.log.info(f"    var_n_good: {self.calibration_params['var_n_good']}")
+
+            self.log.info(f"    std_median_good: {self.calibration_params['std_median_good']:.6e}")
+            self.log.info(f"    std_mad_good: {self.calibration_params['std_mad_good']:.6e}")
+            self.log.info(f"    std_n_good: {self.calibration_params['std_n_good']}")
+
+            if "topk" in self.calibration_params:
+                self.log.info("    topk:")
+                for topk_name, params in self.calibration_params["topk"].items():
+                    self.log.info(f"        {topk_name}:")
+                    self.log.info(f"            median_good: {params['median_good']:.6e}")
+                    self.log.info(f"            mad_good: {params['mad_good']:.6e}")
+                    self.log.info(f"            n_good: {params['n_good']}")
 
             self.model.setup_calibration_params(self.calibration_params)
 
@@ -339,9 +360,14 @@ class Experiment:
         else:
             anomaly_score_map = {"mse": [], "max": [], "topk": {}, "var": [], "std": []}
             
-            n = len(samples)
+            '''n = len(samples)
             steps_per_sample = math.ceil(self.total_timesteps / self.sample_interval)
-            total = n * steps_per_sample
+            total = n * steps_per_sample'''
+
+            n = len(samples)
+            num_chunks = math.ceil(n / micro_batch_size)
+            steps_per_chunk = len(range(self.sample_interval // 2, self.total_timesteps, self.sample_interval))
+            total = num_chunks * steps_per_chunk
 
             with tqdm(total=total, desc="Experiment", unit="step") as pbar:
                 for i in range(0, len(samples), micro_batch_size):
