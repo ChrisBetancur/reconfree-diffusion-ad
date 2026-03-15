@@ -1,0 +1,350 @@
+[2026-03-14 03:06:05] INFO: Program start
+[2026-03-14 03:06:05] INFO: ===StableDiffusion AD Model Class===
+[2026-03-14 03:06:05] INFO: StableDiffusion AD Model Configurations:
+[2026-03-14 03:06:05] INFO: StableDiffusion AD Model Configurations {
+[2026-03-14 03:06:05] INFO: model:
+[2026-03-14 03:06:05] INFO:     model_id: None
+[2026-03-14 03:06:05] INFO:     revision: f03de327dd89b501a01da37fc5240cf4fdba85a1
+[2026-03-14 03:06:05] INFO:     torch_dtype: torch.float16
+[2026-03-14 03:06:05] INFO:     torch_device: cuda
+[2026-03-14 03:06:05] INFO:     seed: 123456789
+[2026-03-14 03:06:05] INFO: model_tokenizer:
+[2026-03-14 03:06:05] INFO:     padding: max_length
+[2026-03-14 03:06:05] INFO:     max_length: pipe.tokenizer.model_max_length
+[2026-03-14 03:06:05] INFO:     truncation: True
+[2026-03-14 03:06:05] INFO:     return_tensors: pt
+[2026-03-14 03:06:05] INFO: }
+[2026-03-14 03:06:07] INFO: scheduler_prediction:
+[2026-03-14 03:06:07] INFO:     scheduler_class: DDPMScheduler
+[2026-03-14 03:06:07] INFO:     prediction_type: epsilon
+[2026-03-14 03:06:07] INFO:     num_train_timesteps: 1000
+[2026-03-14 03:06:07] INFO:     beta_schedule: scaled_linear
+[2026-03-14 03:06:07] INFO:     steps_offset: 1
+[2026-03-14 03:06:07] INFO: Experiment Configurations <grid, good>
+[2026-03-14 03:06:07] INFO: Experiment Configurations {
+[2026-03-14 03:06:07] INFO: baseline_configs:
+[2026-03-14 03:06:07] INFO:     text_prompt_set: empty
+[2026-03-14 03:06:07] INFO:     image_batch:
+[2026-03-14 03:06:07] INFO:         class_name: grid
+[2026-03-14 03:06:07] INFO:         defect_type: good
+[2026-03-14 03:06:07] INFO:     batch_size: 21
+[2026-03-14 03:06:07] INFO:     residual_definition_type: default
+[2026-03-14 03:06:07] INFO:     timestep_strategy: default
+[2026-03-14 03:06:07] INFO:     total_timesteps: 1000
+[2026-03-14 03:06:07] INFO:     sample_interval: 25
+[2026-03-14 03:06:07] INFO:     is_calibrated: False
+[2026-03-14 03:06:07] INFO: }
+[2026-03-14 03:06:07] INFO: Experiment Start
+[2026-03-14 03:13:13] INFO: ---Anomaly Scores---
+[2026-03-14 03:13:13] INFO: Experiment end
+[2026-03-14 03:13:13] INFO: Experiment Configurations <grid, bent>
+[2026-03-14 03:13:14] INFO: Experiment Configurations {
+[2026-03-14 03:13:14] INFO: baseline_configs:
+[2026-03-14 03:13:14] INFO:     text_prompt_set: empty
+[2026-03-14 03:13:14] INFO:     image_batch:
+[2026-03-14 03:13:14] INFO:         class_name: grid
+[2026-03-14 03:13:14] INFO:         defect_type: bent
+[2026-03-14 03:13:14] INFO:     batch_size: 12
+[2026-03-14 03:13:14] INFO:     residual_definition_type: default
+[2026-03-14 03:13:14] INFO:     timestep_strategy: default
+[2026-03-14 03:13:14] INFO:     total_timesteps: 1000
+[2026-03-14 03:13:14] INFO:     sample_interval: 25
+[2026-03-14 03:13:14] INFO:     is_calibrated: False
+[2026-03-14 03:13:14] INFO: }
+[2026-03-14 03:13:14] INFO: Experiment Start
+[2026-03-14 03:17:22] INFO: ---Anomaly Scores---
+[2026-03-14 03:17:22] INFO: ---MSE---
+[2026-03-14 03:17:25] INFO: ROC-AUC: 0.7103
+[2026-03-14 03:17:25] INFO: AP: 0.5857
+[2026-03-14 03:17:25] INFO: ---MAX---
+[2026-03-14 03:17:25] INFO: ROC-AUC: 0.5238
+[2026-03-14 03:17:25] INFO: AP: 0.4478
+[2026-03-14 03:17:25] INFO: ---TOPK---
+[2026-03-14 03:17:25] INFO: top5_mean {
+[2026-03-14 03:17:25] INFO: ROC-AUC: 0.9762
+[2026-03-14 03:17:25] INFO: AP: 0.9646
+[2026-03-14 03:17:25] INFO: }
+[2026-03-14 03:17:25] INFO: top2_mean {
+[2026-03-14 03:17:25] INFO: ROC-AUC: 0.9960
+[2026-03-14 03:17:25] INFO: AP: 0.9936
+[2026-03-14 03:17:25] INFO: }
+[2026-03-14 03:17:25] INFO: top1_mean {
+[2026-03-14 03:17:25] INFO: ROC-AUC: 0.9921
+[2026-03-14 03:17:25] INFO: AP: 0.9881
+[2026-03-14 03:17:25] INFO: }
+[2026-03-14 03:17:25] INFO: top0.5_mean {
+[2026-03-14 03:17:25] INFO: ROC-AUC: 0.9762
+[2026-03-14 03:17:25] INFO: AP: 0.9663
+[2026-03-14 03:17:25] INFO: }
+[2026-03-14 03:17:25] INFO: top0.1_mean {
+[2026-03-14 03:17:25] INFO: ROC-AUC: 0.7579
+[2026-03-14 03:17:25] INFO: AP: 0.6603
+[2026-03-14 03:17:25] INFO: }
+[2026-03-14 03:17:25] INFO: ---VAR---
+[2026-03-14 03:17:25] INFO: ROC-AUC: 0.7063
+[2026-03-14 03:17:25] INFO: AP: 0.6726
+[2026-03-14 03:17:25] INFO: ---STD---
+[2026-03-14 03:17:25] INFO: ROC-AUC: 0.7063
+[2026-03-14 03:17:25] INFO: AP: 0.6726
+[2026-03-14 03:17:25] INFO: Experiment end
+[2026-03-14 03:17:25] INFO: Experiment Configurations <grid, broken>
+[2026-03-14 03:17:25] INFO: Experiment Configurations {
+[2026-03-14 03:17:25] INFO: baseline_configs:
+[2026-03-14 03:17:25] INFO:     text_prompt_set: empty
+[2026-03-14 03:17:25] INFO:     image_batch:
+[2026-03-14 03:17:25] INFO:         class_name: grid
+[2026-03-14 03:17:25] INFO:         defect_type: broken
+[2026-03-14 03:17:25] INFO:     batch_size: 12
+[2026-03-14 03:17:25] INFO:     residual_definition_type: default
+[2026-03-14 03:17:25] INFO:     timestep_strategy: default
+[2026-03-14 03:17:25] INFO:     total_timesteps: 1000
+[2026-03-14 03:17:25] INFO:     sample_interval: 25
+[2026-03-14 03:17:25] INFO:     is_calibrated: False
+[2026-03-14 03:17:25] INFO: }
+[2026-03-14 03:17:25] INFO: Experiment Start
+[2026-03-14 03:21:29] INFO: ---Anomaly Scores---
+[2026-03-14 03:21:29] INFO: ---MSE---
+[2026-03-14 03:21:32] INFO: ROC-AUC: 0.8690
+[2026-03-14 03:21:32] INFO: AP: 0.8030
+[2026-03-14 03:21:32] INFO: ---MAX---
+[2026-03-14 03:21:32] INFO: ROC-AUC: 0.8056
+[2026-03-14 03:21:32] INFO: AP: 0.6057
+[2026-03-14 03:21:32] INFO: ---TOPK---
+[2026-03-14 03:21:32] INFO: top5_mean {
+[2026-03-14 03:21:32] INFO: ROC-AUC: 0.9722
+[2026-03-14 03:21:32] INFO: AP: 0.9693
+[2026-03-14 03:21:32] INFO: }
+[2026-03-14 03:21:32] INFO: top2_mean {
+[2026-03-14 03:21:32] INFO: ROC-AUC: 0.9683
+[2026-03-14 03:21:32] INFO: AP: 0.9667
+[2026-03-14 03:21:32] INFO: }
+[2026-03-14 03:21:32] INFO: top1_mean {
+[2026-03-14 03:21:32] INFO: ROC-AUC: 0.9722
+[2026-03-14 03:21:32] INFO: AP: 0.9693
+[2026-03-14 03:21:32] INFO: }
+[2026-03-14 03:21:32] INFO: top0.5_mean {
+[2026-03-14 03:21:32] INFO: ROC-AUC: 0.9683
+[2026-03-14 03:21:32] INFO: AP: 0.9667
+[2026-03-14 03:21:32] INFO: }
+[2026-03-14 03:21:32] INFO: top0.1_mean {
+[2026-03-14 03:21:32] INFO: ROC-AUC: 0.8929
+[2026-03-14 03:21:32] INFO: AP: 0.8543
+[2026-03-14 03:21:32] INFO: }
+[2026-03-14 03:21:32] INFO: ---VAR---
+[2026-03-14 03:21:32] INFO: ROC-AUC: 0.9127
+[2026-03-14 03:21:32] INFO: AP: 0.8796
+[2026-03-14 03:21:32] INFO: ---STD---
+[2026-03-14 03:21:32] INFO: ROC-AUC: 0.9127
+[2026-03-14 03:21:32] INFO: AP: 0.8796
+[2026-03-14 03:21:32] INFO: Experiment end
+[2026-03-14 03:21:32] INFO: Experiment Configurations <grid, glue>
+[2026-03-14 03:21:33] INFO: Experiment Configurations {
+[2026-03-14 03:21:33] INFO: baseline_configs:
+[2026-03-14 03:21:33] INFO:     text_prompt_set: empty
+[2026-03-14 03:21:33] INFO:     image_batch:
+[2026-03-14 03:21:33] INFO:         class_name: grid
+[2026-03-14 03:21:33] INFO:         defect_type: glue
+[2026-03-14 03:21:33] INFO:     batch_size: 11
+[2026-03-14 03:21:33] INFO:     residual_definition_type: default
+[2026-03-14 03:21:33] INFO:     timestep_strategy: default
+[2026-03-14 03:21:33] INFO:     total_timesteps: 1000
+[2026-03-14 03:21:33] INFO:     sample_interval: 25
+[2026-03-14 03:21:33] INFO:     is_calibrated: False
+[2026-03-14 03:21:33] INFO: }
+[2026-03-14 03:21:33] INFO: Experiment Start
+[2026-03-14 03:25:17] INFO: ---Anomaly Scores---
+[2026-03-14 03:25:17] INFO: ---MSE---
+[2026-03-14 03:25:20] INFO: ROC-AUC: 0.7835
+[2026-03-14 03:25:20] INFO: AP: 0.6819
+[2026-03-14 03:25:20] INFO: ---MAX---
+[2026-03-14 03:25:20] INFO: ROC-AUC: 0.6667
+[2026-03-14 03:25:20] INFO: AP: 0.5084
+[2026-03-14 03:25:20] INFO: ---TOPK---
+[2026-03-14 03:25:20] INFO: top5_mean {
+[2026-03-14 03:25:20] INFO: ROC-AUC: 0.9264
+[2026-03-14 03:25:20] INFO: AP: 0.8864
+[2026-03-14 03:25:20] INFO: }
+[2026-03-14 03:25:20] INFO: top2_mean {
+[2026-03-14 03:25:20] INFO: ROC-AUC: 0.9654
+[2026-03-14 03:25:20] INFO: AP: 0.9506
+[2026-03-14 03:25:20] INFO: }
+[2026-03-14 03:25:20] INFO: top1_mean {
+[2026-03-14 03:25:20] INFO: ROC-AUC: 0.9697
+[2026-03-14 03:25:20] INFO: AP: 0.9646
+[2026-03-14 03:25:20] INFO: }
+[2026-03-14 03:25:20] INFO: top0.5_mean {
+[2026-03-14 03:25:20] INFO: ROC-AUC: 0.9221
+[2026-03-14 03:25:20] INFO: AP: 0.8892
+[2026-03-14 03:25:20] INFO: }
+[2026-03-14 03:25:20] INFO: top0.1_mean {
+[2026-03-14 03:25:20] INFO: ROC-AUC: 0.7576
+[2026-03-14 03:25:20] INFO: AP: 0.6903
+[2026-03-14 03:25:20] INFO: }
+[2026-03-14 03:25:20] INFO: ---VAR---
+[2026-03-14 03:25:20] INFO: ROC-AUC: 0.9134
+[2026-03-14 03:25:20] INFO: AP: 0.8542
+[2026-03-14 03:25:20] INFO: ---STD---
+[2026-03-14 03:25:20] INFO: ROC-AUC: 0.9134
+[2026-03-14 03:25:20] INFO: AP: 0.8542
+[2026-03-14 03:25:20] INFO: Experiment end
+[2026-03-14 03:25:20] INFO: Experiment Configurations <grid, metal_contamination>
+[2026-03-14 03:25:20] INFO: Experiment Configurations {
+[2026-03-14 03:25:20] INFO: baseline_configs:
+[2026-03-14 03:25:20] INFO:     text_prompt_set: empty
+[2026-03-14 03:25:20] INFO:     image_batch:
+[2026-03-14 03:25:20] INFO:         class_name: grid
+[2026-03-14 03:25:20] INFO:         defect_type: metal_contamination
+[2026-03-14 03:25:20] INFO:     batch_size: 11
+[2026-03-14 03:25:20] INFO:     residual_definition_type: default
+[2026-03-14 03:25:20] INFO:     timestep_strategy: default
+[2026-03-14 03:25:20] INFO:     total_timesteps: 1000
+[2026-03-14 03:25:20] INFO:     sample_interval: 25
+[2026-03-14 03:25:20] INFO:     is_calibrated: False
+[2026-03-14 03:25:20] INFO: }
+[2026-03-14 03:25:20] INFO: Experiment Start
+[2026-03-14 03:29:04] INFO: ---Anomaly Scores---
+[2026-03-14 03:29:04] INFO: ---MSE---
+[2026-03-14 03:29:07] INFO: ROC-AUC: 0.4156
+[2026-03-14 03:29:07] INFO: AP: 0.3627
+[2026-03-14 03:29:07] INFO: ---MAX---
+[2026-03-14 03:29:07] INFO: ROC-AUC: 0.5801
+[2026-03-14 03:29:07] INFO: AP: 0.5114
+[2026-03-14 03:29:07] INFO: ---TOPK---
+[2026-03-14 03:29:07] INFO: top5_mean {
+[2026-03-14 03:29:07] INFO: ROC-AUC: 0.7143
+[2026-03-14 03:29:07] INFO: AP: 0.6612
+[2026-03-14 03:29:07] INFO: }
+[2026-03-14 03:29:07] INFO: top2_mean {
+[2026-03-14 03:29:07] INFO: ROC-AUC: 0.7965
+[2026-03-14 03:29:07] INFO: AP: 0.7545
+[2026-03-14 03:29:07] INFO: }
+[2026-03-14 03:29:07] INFO: top1_mean {
+[2026-03-14 03:29:07] INFO: ROC-AUC: 0.8182
+[2026-03-14 03:29:07] INFO: AP: 0.7645
+[2026-03-14 03:29:07] INFO: }
+[2026-03-14 03:29:07] INFO: top0.5_mean {
+[2026-03-14 03:29:07] INFO: ROC-AUC: 0.8052
+[2026-03-14 03:29:07] INFO: AP: 0.7661
+[2026-03-14 03:29:07] INFO: }
+[2026-03-14 03:29:07] INFO: top0.1_mean {
+[2026-03-14 03:29:07] INFO: ROC-AUC: 0.7489
+[2026-03-14 03:29:07] INFO: AP: 0.6758
+[2026-03-14 03:29:07] INFO: }
+[2026-03-14 03:29:07] INFO: ---VAR---
+[2026-03-14 03:29:07] INFO: ROC-AUC: 0.4935
+[2026-03-14 03:29:07] INFO: AP: 0.4859
+[2026-03-14 03:29:07] INFO: ---STD---
+[2026-03-14 03:29:07] INFO: ROC-AUC: 0.4935
+[2026-03-14 03:29:07] INFO: AP: 0.4859
+[2026-03-14 03:29:07] INFO: Experiment end
+[2026-03-14 03:29:07] INFO: Experiment Configurations <grid, thread>
+[2026-03-14 03:29:07] INFO: Experiment Configurations {
+[2026-03-14 03:29:07] INFO: baseline_configs:
+[2026-03-14 03:29:07] INFO:     text_prompt_set: empty
+[2026-03-14 03:29:07] INFO:     image_batch:
+[2026-03-14 03:29:07] INFO:         class_name: grid
+[2026-03-14 03:29:07] INFO:         defect_type: thread
+[2026-03-14 03:29:07] INFO:     batch_size: 11
+[2026-03-14 03:29:07] INFO:     residual_definition_type: default
+[2026-03-14 03:29:07] INFO:     timestep_strategy: default
+[2026-03-14 03:29:07] INFO:     total_timesteps: 1000
+[2026-03-14 03:29:07] INFO:     sample_interval: 25
+[2026-03-14 03:29:07] INFO:     is_calibrated: False
+[2026-03-14 03:29:07] INFO: }
+[2026-03-14 03:29:07] INFO: Experiment Start
+[2026-03-14 03:32:52] INFO: ---Anomaly Scores---
+[2026-03-14 03:32:52] INFO: ---MSE---
+[2026-03-14 03:32:54] INFO: ROC-AUC: 0.8961
+[2026-03-14 03:32:54] INFO: AP: 0.8415
+[2026-03-14 03:32:54] INFO: ---MAX---
+[2026-03-14 03:32:54] INFO: ROC-AUC: 0.7316
+[2026-03-14 03:32:54] INFO: AP: 0.6047
+[2026-03-14 03:32:54] INFO: ---TOPK---
+[2026-03-14 03:32:54] INFO: top5_mean {
+[2026-03-14 03:32:54] INFO: ROC-AUC: 0.9784
+[2026-03-14 03:32:54] INFO: AP: 0.9675
+[2026-03-14 03:32:54] INFO: }
+[2026-03-14 03:32:54] INFO: top2_mean {
+[2026-03-14 03:32:54] INFO: ROC-AUC: 0.9784
+[2026-03-14 03:32:54] INFO: AP: 0.9675
+[2026-03-14 03:32:54] INFO: }
+[2026-03-14 03:32:54] INFO: top1_mean {
+[2026-03-14 03:32:54] INFO: ROC-AUC: 0.9654
+[2026-03-14 03:32:54] INFO: AP: 0.9506
+[2026-03-14 03:32:54] INFO: }
+[2026-03-14 03:32:54] INFO: top0.5_mean {
+[2026-03-14 03:32:54] INFO: ROC-AUC: 0.9004
+[2026-03-14 03:32:54] INFO: AP: 0.8579
+[2026-03-14 03:32:54] INFO: }
+[2026-03-14 03:32:54] INFO: top0.1_mean {
+[2026-03-14 03:32:54] INFO: ROC-AUC: 0.6450
+[2026-03-14 03:32:54] INFO: AP: 0.6326
+[2026-03-14 03:32:54] INFO: }
+[2026-03-14 03:32:54] INFO: ---VAR---
+[2026-03-14 03:32:54] INFO: ROC-AUC: 0.8961
+[2026-03-14 03:32:54] INFO: AP: 0.8967
+[2026-03-14 03:32:54] INFO: ---STD---
+[2026-03-14 03:32:54] INFO: ROC-AUC: 0.8961
+[2026-03-14 03:32:54] INFO: AP: 0.8967
+[2026-03-14 03:32:54] INFO: Experiment end
+[2026-03-14 03:32:54] INFO: ---MSE---
+[2026-03-14 03:32:54] INFO: ROC-AUC: 0.7368
+[2026-03-14 03:32:54] INFO: AP: 0.8882
+[2026-03-14 03:32:54] INFO: [all] n=78 std=0.00373706 var=1.39656e-05
+[2026-03-14 03:32:54] INFO: [good] n=21 std=0.00292391 var=8.54923e-06
+[2026-03-14 03:32:54] INFO: [defect] n=57 std=0.00369184 var=1.36297e-05
+[2026-03-14 03:32:54] INFO: ---MAX---
+[2026-03-14 03:32:54] INFO: ROC-AUC: 0.6617
+[2026-03-14 03:32:54] INFO: AP: 0.8290
+[2026-03-14 03:32:54] INFO: [all] n=78 std=2.93209 var=8.59715
+[2026-03-14 03:32:54] INFO: [good] n=21 std=1.89121 var=3.57668
+[2026-03-14 03:32:54] INFO: [defect] n=57 std=3.16553 var=10.0206
+[2026-03-14 03:32:54] INFO: ---TOP-K---
+[2026-03-14 03:32:54] INFO: top5_mean {
+[2026-03-14 03:32:54] INFO: ROC-AUC: 0.9156
+[2026-03-14 03:32:54] INFO: AP: 0.9708
+[2026-03-14 03:32:54] INFO: [all] n=78 std=0.983405 var=0.967086
+[2026-03-14 03:32:54] INFO: [good] n=21 std=0.494448 var=0.244479
+[2026-03-14 03:32:54] INFO: [defect] n=57 std=0.858656 var=0.73729
+[2026-03-14 03:32:54] INFO: }
+[2026-03-14 03:32:54] INFO: top2_mean {
+[2026-03-14 03:32:54] INFO: ROC-AUC: 0.9424
+[2026-03-14 03:32:54] INFO: AP: 0.9803
+[2026-03-14 03:32:54] INFO: [all] n=78 std=1.47568 var=2.17763
+[2026-03-14 03:32:54] INFO: [good] n=21 std=0.753685 var=0.568041
+[2026-03-14 03:32:54] INFO: [defect] n=57 std=1.23745 var=1.53127
+[2026-03-14 03:32:54] INFO: }
+[2026-03-14 03:32:54] INFO: top1_mean {
+[2026-03-14 03:32:54] INFO: ROC-AUC: 0.9449
+[2026-03-14 03:32:54] INFO: AP: 0.9808
+[2026-03-14 03:32:54] INFO: [all] n=78 std=1.96556 var=3.86341
+[2026-03-14 03:32:54] INFO: [good] n=21 std=1.08579 var=1.17894
+[2026-03-14 03:32:54] INFO: [defect] n=57 std=1.63986 var=2.68914
+[2026-03-14 03:32:54] INFO: }
+[2026-03-14 03:32:54] INFO: top0.5_mean {
+[2026-03-14 03:32:54] INFO: ROC-AUC: 0.9165
+[2026-03-14 03:32:54] INFO: AP: 0.9698
+[2026-03-14 03:32:54] INFO: [all] n=78 std=2.58297 var=6.67171
+[2026-03-14 03:32:54] INFO: [good] n=21 std=1.58285 var=2.50542
+[2026-03-14 03:32:54] INFO: [defect] n=57 std=2.21229 var=4.89422
+[2026-03-14 03:32:54] INFO: }
+[2026-03-14 03:32:54] INFO: top0.1_mean {
+[2026-03-14 03:32:54] INFO: ROC-AUC: 0.7627
+[2026-03-14 03:32:54] INFO: AP: 0.9036
+[2026-03-14 03:32:54] INFO: [all] n=78 std=4.78415 var=22.8881
+[2026-03-14 03:32:54] INFO: [good] n=21 std=3.52642 var=12.4357
+[2026-03-14 03:32:54] INFO: [defect] n=57 std=4.75827 var=22.6412
+[2026-03-14 03:32:54] INFO: }
+[2026-03-14 03:32:54] INFO: ---VAR---
+[2026-03-14 03:32:54] INFO: ROC-AUC: 0.7853
+[2026-03-14 03:32:54] INFO: AP: 0.9219
+[2026-03-14 03:32:54] INFO: [all] n=78 std=0.000891016 var=7.9391e-07
+[2026-03-14 03:32:54] INFO: [good] n=21 std=0.00058559 var=3.42915e-07
+[2026-03-14 03:32:54] INFO: [defect] n=57 std=0.000866794 var=7.51332e-07
+[2026-03-14 03:32:54] INFO: ---STD---
+[2026-03-14 03:32:54] INFO: ROC-AUC: 0.7853
+[2026-03-14 03:32:54] INFO: AP: 0.9219
+[2026-03-14 03:32:54] INFO: [all] n=78 std=0.00425597 var=1.81133e-05
+[2026-03-14 03:32:54] INFO: [good] n=21 std=0.0029293 var=8.58077e-06
+[2026-03-14 03:32:54] INFO: [defect] n=57 std=0.00409829 var=1.67959e-05
+[2026-03-14 03:32:55] INFO: Program end
