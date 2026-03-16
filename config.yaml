@@ -5,7 +5,14 @@ model:
   revision: f03de327dd89b501a01da37fc5240cf4fdba85a1
   torch_dtype: float16
   torch_device: cuda
-  seed: 123456789
+  seed:
+    - 123456789
+    - 234567891
+    - 345678912
+    - 456789123
+    - 567891234
+    - 678912345
+    - 789123456
 
 model_tokenizer:
     padding: max_length

@@ -130,11 +130,7 @@ class StableDiffusion_AD:
         self.log.info(f"    beta_schedule: {getattr(self.pipe.scheduler.config, 'beta_schedule', None)}")
         self.log.info(f"    steps_offset: {getattr(self.pipe.scheduler.config, 'steps_offset', None)}")
 
-  
-        if self.generator != "-1":
-            self.generator = torch.Generator(device=self.torch_device).manual_seed(self.seed)  # Seed generator to create the initial latent noise
-        else:
-            self.generator = torch.Generator(device=self.torch_device)
+        self.k_run = 0
 
         self.use_calibration_params = False
 
@@ -248,6 +244,16 @@ class StableDiffusion_AD:
             # Using latent_dist.sample() injects extra randomness into the “original” latent, so the noise-residual score varies even for the same image and blurs normal vs anomaly separation.
             # Using latent_dist.mean gives a deterministic latent anchor, so residual errors reflect the image content/model fit instead of VAE sampling noise, improving stability and detection.
             latents = latent_dist.mean * self.pipe.vae.config.scaling_factor  # (B, 4, h, w)
+
+        if self.seed != "-1":
+            if isinstance(self.seed, list) or len(self.seed) > 1:
+                if self.k_run >= len(self.seed):
+                    self.log.error(f"Exceeded number of seeds defined in config file (Max number of runs defined {len(self.seed)})")
+                self.generator = torch.Generator(device=self.torch_device).manual_seed(self.seed[self.k_run])
+            else:
+                self.generator = torch.Generator(device=self.torch_device).manual_seed(self.seed)  # Seed generator to create the initial latent noise
+        else:
+            self.generator = torch.Generator(device=self.torch_device)
 
 
         '''self.log.info(f"init_noise_sigma={self.pipe.scheduler.init_noise_sigma}")'''
@@ -389,7 +395,7 @@ class StableDiffusion_AD:
             anomaly_score_map["mse"]= (anomaly_score_map["mse"]- m).abs() / (mad + eps)
 
 
-    
+        
 
 
 
