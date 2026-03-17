@@ -1,0 +1,56 @@
+{
+  "class_name": "metal_nut",
+  "good": [
+    "train/good/059.png",
+    "train/good/129.png",
+    "train/good/154.png",
+    "train/good/006.png",
+    "train/good/143.png",
+    "train/good/050.png",
+    "train/good/183.png",
+    "train/good/166.png",
+    "train/good/179.png",
+    "train/good/139.png",
+    "train/good/107.png",
+    "train/good/056.png",
+    "train/good/114.png",
+    "train/good/150.png",
+    "train/good/071.png",
+    "train/good/207.png",
+    "train/good/001.png"
+  ],
+  "defects": {
+    "bent": [
+      "test/bent/020.png",
+      "test/bent/003.png",
+      "test/bent/000.png",
+      "test/bent/023.png",
+      "test/bent/008.png"
+    ],
+    "color": [
+      "test/color/007.png",
+      "test/color/004.png",
+      "test/color/003.png",
+      "test/color/021.png"
+    ],
+    "flip": [
+      "test/flip/017.png",
+      "test/flip/002.png",
+      "test/flip/018.png",
+      "test/flip/013.png"
+    ],
+    "scratch": [
+      "test/scratch/001.png",
+      "test/scratch/000.png",
+      "test/scratch/002.png",
+      "test/scratch/006.png"
+    ]
+  },
+  "summary": {
+    "ratio": 0.2,
+    "seed": 42,
+    "num_good": 17,
+    "num_defect_total": 17,
+    "good_source": "train/good"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "class_name": "cable",
+  "good": [
+    "train/good/055.png",
+    "train/good/059.png",
+    "train/good/129.png",
+    "train/good/154.png",
+    "train/good/006.png",
+    "train/good/143.png",
+    "train/good/050.png",
+    "train/good/183.png",
+    "train/good/166.png",
+    "train/good/179.png",
+    "train/good/139.png",
+    "train/good/107.png",
+    "train/good/056.png",
+    "train/good/114.png",
+    "train/good/150.png",
+    "train/good/071.png"
+  ],
+  "defects": {
+    "bent_wire": [
+      "test/bent_wire/010.png",
+      "test/bent_wire/001.png"
+    ],
+    "cable_swap": [
+      "test/cable_swap/000.png",
+      "test/cable_swap/004.png"
+    ],
+    "combined": [
+      "test/combined/003.png",
+      "test/combined/010.png"
+    ],
+    "cut_inner_insulation": [
+      "test/cut_inner_insulation/002.png",
+      "test/cut_inner_insulation/011.png"
+    ],
+    "cut_outer_insulation": [
+      "test/cut_outer_insulation/001.png",
+      "test/cut_outer_insulation/008.png"
+    ],
+    "missing_cable": [
+      "test/missing_cable/001.png",
+      "test/missing_cable/009.png"
+    ],
+    "missing_wire": [
+      "test/missing_wire/006.png",
+      "test/missing_wire/000.png"
+    ],
+    "poke_insulation": [
+      "test/poke_insulation/000.png",
+      "test/poke_insulation/001.png"
+    ]
+  },
+  "summary": {
+    "ratio": 0.2,
+    "seed": 42,
+    "num_good": 16,
+    "num_defect_total": 16,
+    "good_source": "train/good"
+  }
+}

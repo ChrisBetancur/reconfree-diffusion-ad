@@ -1,0 +1,46 @@
+{
+  "class_name": "hazelnut",
+  "good": [
+    "train/good/111.png",
+    "train/good/119.png",
+    "train/good/258.png",
+    "train/good/308.png",
+    "train/good/013.png",
+    "train/good/287.png",
+    "train/good/101.png",
+    "train/good/366.png",
+    "train/good/332.png",
+    "train/good/359.png",
+    "train/good/279.png",
+    "train/good/214.png"
+  ],
+  "defects": {
+    "crack": [
+      "test/crack/003.png",
+      "test/crack/000.png",
+      "test/crack/008.png"
+    ],
+    "cut": [
+      "test/cut/007.png",
+      "test/cut/016.png",
+      "test/cut/002.png"
+    ],
+    "hole": [
+      "test/hole/003.png",
+      "test/hole/002.png",
+      "test/hole/013.png"
+    ],
+    "print": [
+      "test/print/001.png",
+      "test/print/000.png",
+      "test/print/016.png"
+    ]
+  },
+  "summary": {
+    "ratio": 0.2,
+    "seed": 42,
+    "num_good": 12,
+    "num_defect_total": 12,
+    "good_source": "train/good"
+  }
+}

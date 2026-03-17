@@ -13,6 +13,7 @@ INCLUDE_ITEMS=(
   "src/"
   "config.yaml"
   "experiments"
+  "create_calibration_dataset.py"
 )
 
 EXCLUDES=(
@@ -31,7 +32,6 @@ EXCLUDES=(
   ".gitignore"
   "README.md"
   "proposal"
-  "demo.py"
 )
 
 # ========= SCRIPT =========

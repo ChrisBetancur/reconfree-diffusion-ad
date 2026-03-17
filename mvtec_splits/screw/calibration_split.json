@@ -1,0 +1,66 @@
+{
+  "class_name": "screw",
+  "good": [
+    "train/good/308.png",
+    "train/good/013.png",
+    "train/good/287.png",
+    "train/good/101.png",
+    "train/good/279.png",
+    "train/good/214.png",
+    "train/good/112.png",
+    "train/good/229.png",
+    "train/good/301.png",
+    "train/good/142.png",
+    "train/good/003.png",
+    "train/good/081.png",
+    "train/good/216.png",
+    "train/good/174.png",
+    "train/good/079.png",
+    "train/good/110.png",
+    "train/good/172.png",
+    "train/good/052.png",
+    "train/good/047.png",
+    "train/good/194.png",
+    "train/good/049.png"
+  ],
+  "defects": {
+    "manipulated_front": [
+      "test/manipulated_front/020.png",
+      "test/manipulated_front/003.png",
+      "test/manipulated_front/000.png",
+      "test/manipulated_front/023.png"
+    ],
+    "scratch_head": [
+      "test/scratch_head/008.png",
+      "test/scratch_head/007.png",
+      "test/scratch_head/004.png",
+      "test/scratch_head/023.png"
+    ],
+    "scratch_neck": [
+      "test/scratch_neck/003.png",
+      "test/scratch_neck/021.png",
+      "test/scratch_neck/023.png",
+      "test/scratch_neck/017.png",
+      "test/scratch_neck/002.png"
+    ],
+    "thread_side": [
+      "test/thread_side/018.png",
+      "test/thread_side/013.png",
+      "test/thread_side/001.png",
+      "test/thread_side/000.png"
+    ],
+    "thread_top": [
+      "test/thread_top/002.png",
+      "test/thread_top/006.png",
+      "test/thread_top/007.png",
+      "test/thread_top/016.png"
+    ]
+  },
+  "summary": {
+    "ratio": 0.2,
+    "seed": 42,
+    "num_good": 21,
+    "num_defect_total": 21,
+    "good_source": "train/good"
+  }
+}

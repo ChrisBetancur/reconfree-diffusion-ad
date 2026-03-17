@@ -1,0 +1,70 @@
+{
+  "class_name": "zipper",
+  "good": [
+    "train/good/150.png",
+    "train/good/071.png",
+    "train/good/207.png",
+    "train/good/222.png",
+    "train/good/001.png",
+    "train/good/194.png",
+    "train/good/206.png",
+    "train/good/040.png",
+    "train/good/178.png",
+    "train/good/108.png",
+    "train/good/087.png",
+    "train/good/039.png",
+    "train/good/055.png",
+    "train/good/195.png",
+    "train/good/086.png",
+    "train/good/026.png",
+    "train/good/023.png",
+    "train/good/097.png",
+    "train/good/024.png",
+    "train/good/091.png",
+    "train/good/216.png"
+  ],
+  "defects": {
+    "broken_teeth": [
+      "test/broken_teeth/003.png",
+      "test/broken_teeth/000.png",
+      "test/broken_teeth/008.png"
+    ],
+    "combined": [
+      "test/combined/007.png",
+      "test/combined/003.png",
+      "test/combined/002.png"
+    ],
+    "fabric_border": [
+      "test/fabric_border/003.png",
+      "test/fabric_border/002.png",
+      "test/fabric_border/009.png"
+    ],
+    "fabric_interior": [
+      "test/fabric_interior/013.png",
+      "test/fabric_interior/000.png",
+      "test/fabric_interior/014.png"
+    ],
+    "rough": [
+      "test/rough/002.png",
+      "test/rough/006.png",
+      "test/rough/003.png"
+    ],
+    "split_teeth": [
+      "test/split_teeth/016.png",
+      "test/split_teeth/000.png",
+      "test/split_teeth/006.png"
+    ],
+    "squeezed_teeth": [
+      "test/squeezed_teeth/013.png",
+      "test/squeezed_teeth/003.png",
+      "test/squeezed_teeth/007.png"
+    ]
+  },
+  "summary": {
+    "ratio": 0.2,
+    "seed": 42,
+    "num_good": 21,
+    "num_defect_total": 21,
+    "good_source": "train/good"
+  }
+}

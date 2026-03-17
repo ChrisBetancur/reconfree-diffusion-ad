@@ -1,0 +1,54 @@
+{
+  "class_name": "carpet",
+  "good": [
+    "train/good/258.png",
+    "train/good/013.png",
+    "train/good/101.png",
+    "train/good/279.png",
+    "train/good/214.png",
+    "train/good/112.png",
+    "train/good/229.png",
+    "train/good/142.png",
+    "train/good/003.png",
+    "train/good/081.png",
+    "train/good/216.png",
+    "train/good/174.png",
+    "train/good/079.png",
+    "train/good/110.png",
+    "train/good/172.png"
+  ],
+  "defects": {
+    "color": [
+      "test/color/003.png",
+      "test/color/000.png",
+      "test/color/008.png"
+    ],
+    "cut": [
+      "test/cut/007.png",
+      "test/cut/016.png",
+      "test/cut/002.png"
+    ],
+    "hole": [
+      "test/hole/003.png",
+      "test/hole/002.png",
+      "test/hole/009.png"
+    ],
+    "metal_contamination": [
+      "test/metal_contamination/013.png",
+      "test/metal_contamination/001.png",
+      "test/metal_contamination/000.png"
+    ],
+    "thread": [
+      "test/thread/002.png",
+      "test/thread/006.png",
+      "test/thread/007.png"
+    ]
+  },
+  "summary": {
+    "ratio": 0.2,
+    "seed": 42,
+    "num_good": 15,
+    "num_defect_total": 15,
+    "good_source": "train/good"
+  }
+}
