@@ -91,9 +91,6 @@ class Experiment:
         self.batch_size = len(self.mvtec_samples)
 
         self.model.k_run = 0
-
-
-
         
         # TEMPORARY USING ONLY EMPTY
         if self.text_prompt_set == "empty":

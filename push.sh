@@ -14,6 +14,7 @@ INCLUDE_ITEMS=(
   "config.yaml"
   "experiments"
   "create_calibration_dataset.py"
+  "mvtec_splits"
 )
 
 EXCLUDES=(

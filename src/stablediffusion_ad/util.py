@@ -4,6 +4,9 @@ from datetime import datetime
 import torch
 from PIL import Image
 from diffusers import StableDiffusionImg2ImgPipeline
+import json
+from pathlib import Path
+from PIL import Image
 
 
 
@@ -66,6 +69,7 @@ class MvtecSample:
 
 
 # HERE
+'''
 def get_anomaly_imgs(class_name: str, defect_type : str, limiter: int):
     base_dataset_dirpath = "dataset/mvtec_anomaly_detection"
     if defect_type != "calibration":
@@ -93,8 +97,53 @@ def get_anomaly_imgs(class_name: str, defect_type : str, limiter: int):
             count += 1
     
 
-    return mvtec_samples
+    return mvtec_samples'''
 
+def get_anomaly_imgs(
+    class_name: str,
+    defect_type: str,
+    limiter: int = 0,
+    split: str = "test",
+):
+    base_dataset_dirpath = Path("dataset/mvtec_anomaly_detection")
+    split_json_path = Path("mvtec_splits") / class_name / f"{split}_split.json"
+
+    if not split_json_path.exists():
+        raise FileNotFoundError(f"Split file not found: {split_json_path}")
+
+    with open(split_json_path, "r") as f:
+        split_data = json.load(f)
+
+    # Get the list of image relative paths from the JSON
+    if defect_type == "good":
+        rel_paths = split_data.get("good", [])
+        is_defect = 0
+    else:
+        rel_paths = split_data.get("defects", {}).get(defect_type, [])
+        is_defect = 1
+
+    if defect_type != "good" and defect_type not in split_data.get("defects", {}):
+        raise ValueError(
+            f"Defect type '{defect_type}' not found in {split_json_path}"
+        )
+
+    if limiter > 0:
+        rel_paths = rel_paths[:limiter]
+
+    mvtec_samples = []
+    class_root = base_dataset_dirpath / class_name
+
+    for rel_path in rel_paths:
+        img_path = class_root / rel_path
+        print(f"Loading image: {img_path} (defect={is_defect})")
+
+        if not img_path.exists():
+            raise FileNotFoundError(f"Image not found: {img_path}")
+
+        img = Image.open(img_path).convert("RGB")
+        mvtec_samples.append(MvtecSample(img, is_defect, Path(rel_path).name))
+
+    return mvtec_samples
 
 def compute_median_mad(scores: list[torch.Tensor], eps: float = 1e-12):
     if len(scores) == 0:

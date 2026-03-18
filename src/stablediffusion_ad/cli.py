@@ -109,14 +109,14 @@ def main() -> int:
         exp.measure_performance()'''
 
         # carpet
-        '''exp = Experiment(log, "config.yaml", "carpet")
+        exp = Experiment(log, "config.yaml", "carpet")
         exp.configure_exp("experiments/baseline_exp.yaml", "good");                exp.run_experiment()
         exp.configure_exp("experiments/baseline_exp.yaml", "color");               exp.run_experiment()
         exp.configure_exp("experiments/baseline_exp.yaml", "cut");                 exp.run_experiment()
         exp.configure_exp("experiments/baseline_exp.yaml", "hole");                exp.run_experiment()
         exp.configure_exp("experiments/baseline_exp.yaml", "metal_contamination"); exp.run_experiment()
         exp.configure_exp("experiments/baseline_exp.yaml", "thread");              exp.run_experiment()
-        exp.measure_performance()'''
+        exp.measure_performance()
 
         # grid
         '''exp = Experiment(log, "config.yaml", "grid")
@@ -140,15 +140,53 @@ def main() -> int:
         # leather
         '''exp = Experiment(log, "config.yaml", "leather")
         exp.configure_exp("experiments/baseline_exp.yaml", "good"); exp.run_experiment(2)
+        exp.run_experiment(2)
+        exp.run_experiment(2)
+        exp.run_experiment(2)
+        exp.run_experiment(2)
+        exp.run_experiment(2)
+        exp.run_experiment(2)
         exp.configure_exp("experiments/baseline_exp.yaml", "color"); exp.run_experiment(2)
+        exp.run_experiment(2)
+        exp.run_experiment(2)
+        exp.run_experiment(2)
+        exp.run_experiment(2)
+        exp.run_experiment(2)
+        exp.run_experiment(2)
         exp.configure_exp("experiments/baseline_exp.yaml", "cut");   exp.run_experiment(2)
+        exp.run_experiment(2)
+        exp.run_experiment(2)
+        exp.run_experiment(2)
+        exp.run_experiment(2)
+        exp.run_experiment(2)
+        exp.run_experiment(2)
         exp.configure_exp("experiments/baseline_exp.yaml", "fold");  exp.run_experiment(2)
+        exp.run_experiment(2)
+        exp.run_experiment(2)
+        exp.run_experiment(2)
+        exp.run_experiment(2)
+        exp.run_experiment(2)
+        exp.run_experiment(2)
         exp.configure_exp("experiments/baseline_exp.yaml", "glue");  exp.run_experiment(2)
+        exp.run_experiment(2)
+        exp.run_experiment(2)
+        exp.run_experiment(2)
+        exp.run_experiment(2)
+        exp.run_experiment(2)
+        exp.run_experiment(2)
         exp.configure_exp("experiments/baseline_exp.yaml", "poke");  exp.run_experiment(2)
-        exp.measure_performance()'''
+        exp.run_experiment(2)
+        exp.run_experiment(2)
+        exp.run_experiment(2)
+        exp.run_experiment(2)
+        exp.run_experiment(2)
+        exp.run_experiment(2)
+
+        exp.write_roc_auc_score_history()
+        #exp.measure_performance()'''
 
         # metal_nut
-        exp = Experiment(log, "config.yaml", "metal_nut")
+        '''exp = Experiment(log, "config.yaml", "metal_nut")
         exp.configure_exp("experiments/baseline_exp.yaml", "good");    exp.run_experiment(2)
         exp.run_experiment(2)
         exp.run_experiment(2)
@@ -187,7 +225,7 @@ def main() -> int:
         exp.run_experiment(2)
         exp.run_experiment(2)
 
-        exp.write_roc_auc_score_history()
+        exp.write_roc_auc_score_history()'''
 
         # exp.measure_performance()
 
