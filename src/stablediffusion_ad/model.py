@@ -9,6 +9,9 @@ from tqdm.auto import tqdm
 from PIL import Image
 
 import inspect
+import os
+import matplotlib.pyplot as plt
+import uuid
 
 '''
         TODO:
@@ -26,6 +29,8 @@ image_test_batch = []
 image_size
 
 '''
+
+
 
 
 
@@ -255,6 +260,22 @@ class StableDiffusion_AD:
         else:
             self.generator = torch.Generator(device=self.torch_device)
 
+        plot_timesteps = []
+        plot_values = []
+
+        save_dir = "plots"
+        os.makedirs(save_dir, exist_ok=True)
+        unique_id = uuid.uuid4().hex
+        plot_path = os.path.join(save_dir, f"residual_vs_timestep_{unique_id}.png")
+
+        # interactive figure
+        plt.ion()
+        fig, ax = plt.subplots(figsize=(8, 5))
+        (line,) = ax.plot([], [], marker="o")
+        ax.set_xlabel("Diffusion timestep")
+        ax.set_ylabel("Residual score")
+        ax.set_title("Residual vs diffusion timestep")
+        ax.grid(True)
 
         '''self.log.info(f"init_noise_sigma={self.pipe.scheduler.init_noise_sigma}")'''
 
@@ -376,12 +397,27 @@ class StableDiffusion_AD:
                 topk_mean = topk_vals.mean(dim=1)                                       # [B]
                 anomaly_score_map["topk"][key] += topk_mean
 
+            t_scalar = int(t[0].item())
+            y_scalar = float(mse_t.mean().item())   # batch-mean MSE at this timestep
+
+            plot_timesteps.append(t_scalar)
+            plot_values.append(y_scalar)
+
+            line.set_xdata(plot_timesteps)
+            line.set_ydata(plot_values)
+
+            ax.relim()
+            ax.autoscale_view()
+
+            fig.canvas.draw()
+            fig.canvas.flush_events()
+            plt.pause(0.001)
+
 
             del noise_pred, residuals, latent_model_input, latents, noise
 
             if progress_cb is not None:
                 progress_cb(1)
-
 
 
         anomaly_score_map["mse"] /= len(timesteps)
@@ -396,6 +432,9 @@ class StableDiffusion_AD:
 
 
         
+        fig.savefig(plot_path, dpi=200, bbox_inches="tight")
+        plt.ioff()
+        plt.close(fig)
 
 
 

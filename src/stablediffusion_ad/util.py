@@ -119,8 +119,21 @@ def get_anomaly_imgs(
         rel_paths = split_data.get("good", [])
         is_defect = 0
     else:
-        rel_paths = split_data.get("defects", {}).get(defect_type, [])
-        is_defect = 1
+        if defect_type == "*":
+            return {
+                defect_name: [
+                    MvtecSample(
+                        Image.open((base_dataset_dirpath / class_name / rel_path)).convert("RGB"),
+                        1,
+                        Path(rel_path).name,
+                    )
+                    for rel_path in rel_paths
+                ]
+                for defect_name, rel_paths in split_data.get("defects", {}).items()
+            }
+        else:
+            rel_paths = split_data.get("defects", {}).get(defect_type, [])
+        is_defect = 1  
 
     if defect_type != "good" and defect_type not in split_data.get("defects", {}):
         raise ValueError(
@@ -135,7 +148,6 @@ def get_anomaly_imgs(
 
     for rel_path in rel_paths:
         img_path = class_root / rel_path
-        print(f"Loading image: {img_path} (defect={is_defect})")
 
         if not img_path.exists():
             raise FileNotFoundError(f"Image not found: {img_path}")

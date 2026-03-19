@@ -15,4 +15,4 @@ baseline_configs:
   total_timesteps: 1000
   sample_interval: 25
 
-  calibration: false
+  calibration: true
