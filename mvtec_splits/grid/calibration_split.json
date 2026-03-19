@@ -1,44 +1,18 @@
 {
   "class_name": "grid",
-  "good": [
-    "train/good/044.png",
-    "train/good/216.png",
-    "train/good/016.png",
-    "train/good/015.png",
-    "train/good/047.png",
-    "train/good/111.png",
-    "train/good/119.png",
-    "train/good/258.png",
-    "train/good/013.png",
-    "train/good/101.png"
-  ],
+  "good": [],
   "defects": {
-    "bent": [
-      "test/bent/010.png",
-      "test/bent/001.png"
-    ],
-    "broken": [
-      "test/broken/000.png",
-      "test/broken/004.png"
-    ],
-    "glue": [
-      "test/glue/003.png",
-      "test/glue/010.png"
-    ],
-    "metal_contamination": [
-      "test/metal_contamination/002.png",
-      "test/metal_contamination/001.png"
-    ],
-    "thread": [
-      "test/thread/010.png",
-      "test/thread/008.png"
-    ]
+    "bent": [],
+    "broken": [],
+    "glue": [],
+    "metal_contamination": [],
+    "thread": []
   },
   "summary": {
-    "ratio": 0.2,
+    "ratio": 0.0,
     "seed": 42,
-    "num_good": 10,
-    "num_defect_total": 10,
+    "num_good": 0,
+    "num_defect_total": 0,
     "good_source": "train/good"
   }
 }

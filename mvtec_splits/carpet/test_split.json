@@ -32,12 +32,15 @@
   ],
   "defects": {
     "color": [
+      "test/color/000.png",
       "test/color/001.png",
       "test/color/002.png",
+      "test/color/003.png",
       "test/color/004.png",
       "test/color/005.png",
       "test/color/006.png",
       "test/color/007.png",
+      "test/color/008.png",
       "test/color/009.png",
       "test/color/010.png",
       "test/color/011.png",
@@ -52,10 +55,12 @@
     "cut": [
       "test/cut/000.png",
       "test/cut/001.png",
+      "test/cut/002.png",
       "test/cut/003.png",
       "test/cut/004.png",
       "test/cut/005.png",
       "test/cut/006.png",
+      "test/cut/007.png",
       "test/cut/008.png",
       "test/cut/009.png",
       "test/cut/010.png",
@@ -63,16 +68,20 @@
       "test/cut/012.png",
       "test/cut/013.png",
       "test/cut/014.png",
-      "test/cut/015.png"
+      "test/cut/015.png",
+      "test/cut/016.png"
     ],
     "hole": [
       "test/hole/000.png",
       "test/hole/001.png",
+      "test/hole/002.png",
+      "test/hole/003.png",
       "test/hole/004.png",
       "test/hole/005.png",
       "test/hole/006.png",
       "test/hole/007.png",
       "test/hole/008.png",
+      "test/hole/009.png",
       "test/hole/010.png",
       "test/hole/011.png",
       "test/hole/012.png",
@@ -82,6 +91,8 @@
       "test/hole/016.png"
     ],
     "metal_contamination": [
+      "test/metal_contamination/000.png",
+      "test/metal_contamination/001.png",
       "test/metal_contamination/002.png",
       "test/metal_contamination/003.png",
       "test/metal_contamination/004.png",
@@ -93,6 +104,7 @@
       "test/metal_contamination/010.png",
       "test/metal_contamination/011.png",
       "test/metal_contamination/012.png",
+      "test/metal_contamination/013.png",
       "test/metal_contamination/014.png",
       "test/metal_contamination/015.png",
       "test/metal_contamination/016.png"
@@ -100,9 +112,12 @@
     "thread": [
       "test/thread/000.png",
       "test/thread/001.png",
+      "test/thread/002.png",
       "test/thread/003.png",
       "test/thread/004.png",
       "test/thread/005.png",
+      "test/thread/006.png",
+      "test/thread/007.png",
       "test/thread/008.png",
       "test/thread/009.png",
       "test/thread/010.png",
@@ -117,10 +132,10 @@
     ]
   },
   "summary": {
-    "ratio": 0.2,
+    "ratio": 0.0,
     "seed": 42,
     "num_good": 28,
-    "num_defect_total": 74,
+    "num_defect_total": 89,
     "good_source": "test/good"
   }
 }

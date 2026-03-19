@@ -10,9 +10,10 @@ baseline_configs:
   limiter: -1
     
   residual_definition_type: default
-  timestep_strategy: default
+  timestep_strategy: exponential
 
   total_timesteps: 1000
   sample_interval: 25
+  timestep_percent: 0.70
 
-  calibration: true
+  calibration: false

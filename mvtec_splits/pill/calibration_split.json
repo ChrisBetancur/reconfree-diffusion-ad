@@ -1,78 +1,20 @@
 {
   "class_name": "pill",
-  "good": [
-    "train/good/142.png",
-    "train/good/003.png",
-    "train/good/081.png",
-    "train/good/216.png",
-    "train/good/174.png",
-    "train/good/266.png",
-    "train/good/079.png",
-    "train/good/110.png",
-    "train/good/172.png",
-    "train/good/052.png",
-    "train/good/047.png",
-    "train/good/194.png",
-    "train/good/024.png",
-    "train/good/091.png",
-    "train/good/263.png",
-    "train/good/088.png",
-    "train/good/154.png",
-    "train/good/067.png",
-    "train/good/206.png",
-    "train/good/011.png",
-    "train/good/186.png",
-    "train/good/117.png",
-    "train/good/137.png",
-    "train/good/031.png",
-    "train/good/236.png"
-  ],
+  "good": [],
   "defects": {
-    "color": [
-      "test/color/020.png",
-      "test/color/003.png",
-      "test/color/000.png",
-      "test/color/023.png",
-      "test/color/008.png"
-    ],
-    "combined": [
-      "test/combined/007.png",
-      "test/combined/016.png",
-      "test/combined/002.png"
-    ],
-    "contamination": [
-      "test/contamination/003.png",
-      "test/contamination/017.png",
-      "test/contamination/002.png",
-      "test/contamination/013.png"
-    ],
-    "crack": [
-      "test/crack/001.png",
-      "test/crack/000.png",
-      "test/crack/002.png",
-      "test/crack/006.png",
-      "test/crack/007.png"
-    ],
-    "faulty_imprint": [
-      "test/faulty_imprint/016.png",
-      "test/faulty_imprint/000.png",
-      "test/faulty_imprint/006.png"
-    ],
-    "pill_type": [
-      "test/pill_type/008.png"
-    ],
-    "scratch": [
-      "test/scratch/013.png",
-      "test/scratch/007.png",
-      "test/scratch/014.png",
-      "test/scratch/018.png"
-    ]
+    "color": [],
+    "combined": [],
+    "contamination": [],
+    "crack": [],
+    "faulty_imprint": [],
+    "pill_type": [],
+    "scratch": []
   },
   "summary": {
-    "ratio": 0.2,
+    "ratio": 0.0,
     "seed": 42,
-    "num_good": 25,
-    "num_defect_total": 25,
+    "num_good": 0,
+    "num_defect_total": 0,
     "good_source": "train/good"
   }
 }

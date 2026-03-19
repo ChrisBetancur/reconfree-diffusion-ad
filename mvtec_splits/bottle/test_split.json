@@ -24,11 +24,15 @@
   ],
   "defects": {
     "broken_large": [
+      "test/broken_large/000.png",
       "test/broken_large/001.png",
       "test/broken_large/002.png",
+      "test/broken_large/003.png",
       "test/broken_large/004.png",
       "test/broken_large/005.png",
       "test/broken_large/006.png",
+      "test/broken_large/007.png",
+      "test/broken_large/008.png",
       "test/broken_large/009.png",
       "test/broken_large/010.png",
       "test/broken_large/011.png",
@@ -45,8 +49,11 @@
       "test/broken_small/000.png",
       "test/broken_small/001.png",
       "test/broken_small/002.png",
+      "test/broken_small/003.png",
+      "test/broken_small/004.png",
       "test/broken_small/005.png",
       "test/broken_small/006.png",
+      "test/broken_small/007.png",
       "test/broken_small/008.png",
       "test/broken_small/009.png",
       "test/broken_small/010.png",
@@ -59,11 +66,13 @@
       "test/broken_small/017.png",
       "test/broken_small/018.png",
       "test/broken_small/019.png",
-      "test/broken_small/020.png"
+      "test/broken_small/020.png",
+      "test/broken_small/021.png"
     ],
     "contamination": [
       "test/contamination/000.png",
       "test/contamination/001.png",
+      "test/contamination/002.png",
       "test/contamination/003.png",
       "test/contamination/004.png",
       "test/contamination/005.png",
@@ -74,18 +83,21 @@
       "test/contamination/010.png",
       "test/contamination/011.png",
       "test/contamination/012.png",
+      "test/contamination/013.png",
       "test/contamination/014.png",
       "test/contamination/015.png",
       "test/contamination/016.png",
+      "test/contamination/017.png",
+      "test/contamination/018.png",
       "test/contamination/019.png",
       "test/contamination/020.png"
     ]
   },
   "summary": {
-    "ratio": 0.2,
+    "ratio": 0.0,
     "seed": 42,
     "num_good": 20,
-    "num_defect_total": 51,
+    "num_defect_total": 63,
     "good_source": "test/good"
   }
 }

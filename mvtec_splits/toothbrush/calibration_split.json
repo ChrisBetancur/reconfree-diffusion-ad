@@ -1,28 +1,14 @@
 {
   "class_name": "toothbrush",
-  "good": [
-    "train/good/014.png",
-    "train/good/008.png",
-    "train/good/047.png",
-    "train/good/006.png",
-    "train/good/043.png",
-    "train/good/057.png"
-  ],
+  "good": [],
   "defects": {
-    "defective": [
-      "test/defective/020.png",
-      "test/defective/003.png",
-      "test/defective/000.png",
-      "test/defective/023.png",
-      "test/defective/008.png",
-      "test/defective/007.png"
-    ]
+    "defective": []
   },
   "summary": {
-    "ratio": 0.2,
+    "ratio": 0.0,
     "seed": 42,
-    "num_good": 6,
-    "num_defect_total": 6,
+    "num_good": 0,
+    "num_defect_total": 0,
     "good_source": "train/good"
   }
 }

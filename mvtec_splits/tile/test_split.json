@@ -37,8 +37,10 @@
   ],
   "defects": {
     "crack": [
+      "test/crack/000.png",
       "test/crack/001.png",
       "test/crack/002.png",
+      "test/crack/003.png",
       "test/crack/004.png",
       "test/crack/005.png",
       "test/crack/006.png",
@@ -46,6 +48,7 @@
       "test/crack/008.png",
       "test/crack/009.png",
       "test/crack/010.png",
+      "test/crack/011.png",
       "test/crack/012.png",
       "test/crack/013.png",
       "test/crack/014.png",
@@ -60,6 +63,8 @@
       "test/glue_strip/004.png",
       "test/glue_strip/005.png",
       "test/glue_strip/006.png",
+      "test/glue_strip/007.png",
+      "test/glue_strip/008.png",
       "test/glue_strip/009.png",
       "test/glue_strip/010.png",
       "test/glue_strip/011.png",
@@ -67,18 +72,22 @@
       "test/glue_strip/013.png",
       "test/glue_strip/014.png",
       "test/glue_strip/015.png",
+      "test/glue_strip/016.png",
       "test/glue_strip/017.png"
     ],
     "gray_stroke": [
       "test/gray_stroke/000.png",
+      "test/gray_stroke/001.png",
       "test/gray_stroke/002.png",
       "test/gray_stroke/003.png",
+      "test/gray_stroke/004.png",
       "test/gray_stroke/005.png",
       "test/gray_stroke/006.png",
       "test/gray_stroke/007.png",
       "test/gray_stroke/008.png",
       "test/gray_stroke/009.png",
       "test/gray_stroke/010.png",
+      "test/gray_stroke/011.png",
       "test/gray_stroke/012.png",
       "test/gray_stroke/013.png",
       "test/gray_stroke/014.png",
@@ -87,6 +96,7 @@
     "oil": [
       "test/oil/000.png",
       "test/oil/001.png",
+      "test/oil/002.png",
       "test/oil/003.png",
       "test/oil/004.png",
       "test/oil/005.png",
@@ -97,11 +107,15 @@
       "test/oil/010.png",
       "test/oil/011.png",
       "test/oil/012.png",
+      "test/oil/013.png",
       "test/oil/014.png",
       "test/oil/015.png",
-      "test/oil/016.png"
+      "test/oil/016.png",
+      "test/oil/017.png"
     ],
     "rough": [
+      "test/rough/000.png",
+      "test/rough/001.png",
       "test/rough/002.png",
       "test/rough/003.png",
       "test/rough/004.png",
@@ -113,14 +127,15 @@
       "test/rough/010.png",
       "test/rough/011.png",
       "test/rough/012.png",
-      "test/rough/013.png"
+      "test/rough/013.png",
+      "test/rough/014.png"
     ]
   },
   "summary": {
-    "ratio": 0.2,
+    "ratio": 0.0,
     "seed": 42,
     "num_good": 33,
-    "num_defect_total": 69,
+    "num_defect_total": 84,
     "good_source": "test/good"
   }
 }

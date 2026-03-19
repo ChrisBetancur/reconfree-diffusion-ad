@@ -36,12 +36,15 @@
   ],
   "defects": {
     "color": [
+      "test/color/000.png",
       "test/color/001.png",
       "test/color/002.png",
+      "test/color/003.png",
       "test/color/004.png",
       "test/color/005.png",
       "test/color/006.png",
       "test/color/007.png",
+      "test/color/008.png",
       "test/color/009.png",
       "test/color/010.png",
       "test/color/011.png",
@@ -58,8 +61,10 @@
       "test/cut/001.png",
       "test/cut/002.png",
       "test/cut/003.png",
+      "test/cut/004.png",
       "test/cut/005.png",
       "test/cut/006.png",
+      "test/cut/007.png",
       "test/cut/008.png",
       "test/cut/009.png",
       "test/cut/010.png",
@@ -69,16 +74,20 @@
       "test/cut/014.png",
       "test/cut/015.png",
       "test/cut/016.png",
-      "test/cut/017.png"
+      "test/cut/017.png",
+      "test/cut/018.png"
     ],
     "fold": [
       "test/fold/000.png",
       "test/fold/001.png",
+      "test/fold/002.png",
+      "test/fold/003.png",
       "test/fold/004.png",
       "test/fold/005.png",
       "test/fold/006.png",
       "test/fold/007.png",
       "test/fold/008.png",
+      "test/fold/009.png",
       "test/fold/010.png",
       "test/fold/011.png",
       "test/fold/012.png",
@@ -88,6 +97,8 @@
       "test/fold/016.png"
     ],
     "glue": [
+      "test/glue/000.png",
+      "test/glue/001.png",
       "test/glue/002.png",
       "test/glue/003.png",
       "test/glue/004.png",
@@ -99,6 +110,7 @@
       "test/glue/010.png",
       "test/glue/011.png",
       "test/glue/012.png",
+      "test/glue/013.png",
       "test/glue/014.png",
       "test/glue/015.png",
       "test/glue/016.png",
@@ -108,9 +120,12 @@
     "poke": [
       "test/poke/000.png",
       "test/poke/001.png",
+      "test/poke/002.png",
       "test/poke/003.png",
       "test/poke/004.png",
       "test/poke/005.png",
+      "test/poke/006.png",
+      "test/poke/007.png",
       "test/poke/008.png",
       "test/poke/009.png",
       "test/poke/010.png",
@@ -124,10 +139,10 @@
     ]
   },
   "summary": {
-    "ratio": 0.2,
+    "ratio": 0.0,
     "seed": 42,
     "num_good": 32,
-    "num_defect_total": 77,
+    "num_defect_total": 92,
     "good_source": "test/good"
   }
 }

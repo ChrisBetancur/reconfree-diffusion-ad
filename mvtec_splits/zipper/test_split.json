@@ -36,12 +36,15 @@
   ],
   "defects": {
     "broken_teeth": [
+      "test/broken_teeth/000.png",
       "test/broken_teeth/001.png",
       "test/broken_teeth/002.png",
+      "test/broken_teeth/003.png",
       "test/broken_teeth/004.png",
       "test/broken_teeth/005.png",
       "test/broken_teeth/006.png",
       "test/broken_teeth/007.png",
+      "test/broken_teeth/008.png",
       "test/broken_teeth/009.png",
       "test/broken_teeth/010.png",
       "test/broken_teeth/011.png",
@@ -56,9 +59,12 @@
     "combined": [
       "test/combined/000.png",
       "test/combined/001.png",
+      "test/combined/002.png",
+      "test/combined/003.png",
       "test/combined/004.png",
       "test/combined/005.png",
       "test/combined/006.png",
+      "test/combined/007.png",
       "test/combined/008.png",
       "test/combined/009.png",
       "test/combined/010.png",
@@ -71,11 +77,14 @@
     "fabric_border": [
       "test/fabric_border/000.png",
       "test/fabric_border/001.png",
+      "test/fabric_border/002.png",
+      "test/fabric_border/003.png",
       "test/fabric_border/004.png",
       "test/fabric_border/005.png",
       "test/fabric_border/006.png",
       "test/fabric_border/007.png",
       "test/fabric_border/008.png",
+      "test/fabric_border/009.png",
       "test/fabric_border/010.png",
       "test/fabric_border/011.png",
       "test/fabric_border/012.png",
@@ -85,6 +94,7 @@
       "test/fabric_border/016.png"
     ],
     "fabric_interior": [
+      "test/fabric_interior/000.png",
       "test/fabric_interior/001.png",
       "test/fabric_interior/002.png",
       "test/fabric_interior/003.png",
@@ -97,13 +107,18 @@
       "test/fabric_interior/010.png",
       "test/fabric_interior/011.png",
       "test/fabric_interior/012.png",
+      "test/fabric_interior/013.png",
+      "test/fabric_interior/014.png",
       "test/fabric_interior/015.png"
     ],
     "rough": [
       "test/rough/000.png",
       "test/rough/001.png",
+      "test/rough/002.png",
+      "test/rough/003.png",
       "test/rough/004.png",
       "test/rough/005.png",
+      "test/rough/006.png",
       "test/rough/007.png",
       "test/rough/008.png",
       "test/rough/009.png",
@@ -116,11 +131,13 @@
       "test/rough/016.png"
     ],
     "split_teeth": [
+      "test/split_teeth/000.png",
       "test/split_teeth/001.png",
       "test/split_teeth/002.png",
       "test/split_teeth/003.png",
       "test/split_teeth/004.png",
       "test/split_teeth/005.png",
+      "test/split_teeth/006.png",
       "test/split_teeth/007.png",
       "test/split_teeth/008.png",
       "test/split_teeth/009.png",
@@ -130,29 +147,33 @@
       "test/split_teeth/013.png",
       "test/split_teeth/014.png",
       "test/split_teeth/015.png",
+      "test/split_teeth/016.png",
       "test/split_teeth/017.png"
     ],
     "squeezed_teeth": [
       "test/squeezed_teeth/000.png",
       "test/squeezed_teeth/001.png",
       "test/squeezed_teeth/002.png",
+      "test/squeezed_teeth/003.png",
       "test/squeezed_teeth/004.png",
       "test/squeezed_teeth/005.png",
       "test/squeezed_teeth/006.png",
+      "test/squeezed_teeth/007.png",
       "test/squeezed_teeth/008.png",
       "test/squeezed_teeth/009.png",
       "test/squeezed_teeth/010.png",
       "test/squeezed_teeth/011.png",
       "test/squeezed_teeth/012.png",
+      "test/squeezed_teeth/013.png",
       "test/squeezed_teeth/014.png",
       "test/squeezed_teeth/015.png"
     ]
   },
   "summary": {
-    "ratio": 0.2,
+    "ratio": 0.0,
     "seed": 42,
     "num_good": 32,
-    "num_defect_total": 98,
+    "num_defect_total": 119,
     "good_source": "test/good"
   }
 }

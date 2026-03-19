@@ -99,12 +99,24 @@ class Experiment:
         if self.text_prompt_set == "empty":
             self.text_prompt_batch = [""] * self.batch_size
             # self.text_prompt_batch = [f"a photo of a {self.defect_type} {self.class_name}"] * self.batch_size
+        elif self.text_prompt_set == "class_specific":
+            self.text_prompt_batch = [f"a photo of a {self.class_name}"] * self.batch_size
+        elif self.text_prompt_set == "class_defect_specific":
+            self.text_prompt_batch = [f"a photo of a {self.defect_type} {self.class_name}"] * self.batch_size
         else:
             self.log.error("Temporary implementation, invalid text_prompt_set type")
             raise TypeError("Temporary implementation, invalid text_prompt_set type")
 
         self.residual_definition_type = cfg["baseline_configs"]["residual_definition_type"]
         self.timestep_strategy = cfg["baseline_configs"]["timestep_strategy"]
+
+        if self.timestep_strategy == "default":
+            self.timestep_strategy = TimestepStrategy.DEFAULT
+        elif self.timestep_strategy == "exponential":
+            self.timestep_strategy = TimestepStrategy.EXPONENTIAL
+
+        self.timestep_percent = float(cfg["baseline_configs"]["timestep_percent"])
+
         # self.inference_step = cfg["baseline_configs"]["inference_step"]
         self.total_timesteps = cfg["baseline_configs"]["total_timesteps"]
         self.sample_interval = cfg["baseline_configs"]["sample_interval"]
@@ -124,6 +136,7 @@ class Experiment:
         self.log.info(f"    batch_size: {self.batch_size}")
         self.log.info(f"    residual_definition_type: {self.residual_definition_type}")
         self.log.info(f"    timestep_strategy: {self.timestep_strategy}")
+        self.log.info(f"    timestep_percent: {self.timestep_percent}")
         self.log.info(f"    total_timesteps: {self.total_timesteps}")
         self.log.info(f"    sample_interval: {self.sample_interval}")
         self.log.info(f"    is_calibrated: {self.is_calibrated}")
@@ -420,6 +433,7 @@ class Experiment:
                 text_prompt_batch=text_prompt_batch,
                 residualDefinitionType=self.residual_definition_type,
                 timestep_strategy=self.timestep_strategy,
+                timestep_percent = self.timestep_percent,
                 total_timesteps = self.total_timesteps,
                 sample_interval = self.sample_interval
             )
@@ -450,6 +464,7 @@ class Experiment:
                         text_prompt_batch=prompt_chunk,
                         residualDefinitionType=self.residual_definition_type,
                         timestep_strategy=self.timestep_strategy,
+                        timestep_percent = self.timestep_percent,
                         total_timesteps=self.total_timesteps,
                         sample_interval=self.sample_interval,
                         show_progress=False,
@@ -486,6 +501,8 @@ class Experiment:
             text_prompt_batch = self.text_prompt_batch,
             micro_batch_size = micro_batch_size
         )
+
+        print(raw_anomaly_score_map)
 
         anomaly_score_map = {}
 

@@ -26,6 +26,7 @@
   "defects": {
     "bent": [
       "test/bent/000.png",
+      "test/bent/001.png",
       "test/bent/002.png",
       "test/bent/003.png",
       "test/bent/004.png",
@@ -34,12 +35,15 @@
       "test/bent/007.png",
       "test/bent/008.png",
       "test/bent/009.png",
+      "test/bent/010.png",
       "test/bent/011.png"
     ],
     "broken": [
+      "test/broken/000.png",
       "test/broken/001.png",
       "test/broken/002.png",
       "test/broken/003.png",
+      "test/broken/004.png",
       "test/broken/005.png",
       "test/broken/006.png",
       "test/broken/007.png",
@@ -52,15 +56,19 @@
       "test/glue/000.png",
       "test/glue/001.png",
       "test/glue/002.png",
+      "test/glue/003.png",
       "test/glue/004.png",
       "test/glue/005.png",
       "test/glue/006.png",
       "test/glue/007.png",
       "test/glue/008.png",
-      "test/glue/009.png"
+      "test/glue/009.png",
+      "test/glue/010.png"
     ],
     "metal_contamination": [
       "test/metal_contamination/000.png",
+      "test/metal_contamination/001.png",
+      "test/metal_contamination/002.png",
       "test/metal_contamination/003.png",
       "test/metal_contamination/004.png",
       "test/metal_contamination/005.png",
@@ -79,14 +87,16 @@
       "test/thread/005.png",
       "test/thread/006.png",
       "test/thread/007.png",
-      "test/thread/009.png"
+      "test/thread/008.png",
+      "test/thread/009.png",
+      "test/thread/010.png"
     ]
   },
   "summary": {
-    "ratio": 0.2,
+    "ratio": 0.0,
     "seed": 42,
     "num_good": 21,
-    "num_defect_total": 47,
+    "num_defect_total": 57,
     "good_source": "test/good"
   }
 }

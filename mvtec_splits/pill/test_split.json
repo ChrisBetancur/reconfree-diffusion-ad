@@ -30,12 +30,15 @@
   ],
   "defects": {
     "color": [
+      "test/color/000.png",
       "test/color/001.png",
       "test/color/002.png",
+      "test/color/003.png",
       "test/color/004.png",
       "test/color/005.png",
       "test/color/006.png",
       "test/color/007.png",
+      "test/color/008.png",
       "test/color/009.png",
       "test/color/010.png",
       "test/color/011.png",
@@ -47,17 +50,21 @@
       "test/color/017.png",
       "test/color/018.png",
       "test/color/019.png",
+      "test/color/020.png",
       "test/color/021.png",
       "test/color/022.png",
+      "test/color/023.png",
       "test/color/024.png"
     ],
     "combined": [
       "test/combined/000.png",
       "test/combined/001.png",
+      "test/combined/002.png",
       "test/combined/003.png",
       "test/combined/004.png",
       "test/combined/005.png",
       "test/combined/006.png",
+      "test/combined/007.png",
       "test/combined/008.png",
       "test/combined/009.png",
       "test/combined/010.png",
@@ -65,11 +72,14 @@
       "test/combined/012.png",
       "test/combined/013.png",
       "test/combined/014.png",
-      "test/combined/015.png"
+      "test/combined/015.png",
+      "test/combined/016.png"
     ],
     "contamination": [
       "test/contamination/000.png",
       "test/contamination/001.png",
+      "test/contamination/002.png",
+      "test/contamination/003.png",
       "test/contamination/004.png",
       "test/contamination/005.png",
       "test/contamination/006.png",
@@ -79,17 +89,24 @@
       "test/contamination/010.png",
       "test/contamination/011.png",
       "test/contamination/012.png",
+      "test/contamination/013.png",
       "test/contamination/014.png",
       "test/contamination/015.png",
       "test/contamination/016.png",
+      "test/contamination/017.png",
       "test/contamination/018.png",
       "test/contamination/019.png",
       "test/contamination/020.png"
     ],
     "crack": [
+      "test/crack/000.png",
+      "test/crack/001.png",
+      "test/crack/002.png",
       "test/crack/003.png",
       "test/crack/004.png",
       "test/crack/005.png",
+      "test/crack/006.png",
+      "test/crack/007.png",
       "test/crack/008.png",
       "test/crack/009.png",
       "test/crack/010.png",
@@ -110,11 +127,13 @@
       "test/crack/025.png"
     ],
     "faulty_imprint": [
+      "test/faulty_imprint/000.png",
       "test/faulty_imprint/001.png",
       "test/faulty_imprint/002.png",
       "test/faulty_imprint/003.png",
       "test/faulty_imprint/004.png",
       "test/faulty_imprint/005.png",
+      "test/faulty_imprint/006.png",
       "test/faulty_imprint/007.png",
       "test/faulty_imprint/008.png",
       "test/faulty_imprint/009.png",
@@ -124,6 +143,7 @@
       "test/faulty_imprint/013.png",
       "test/faulty_imprint/014.png",
       "test/faulty_imprint/015.png",
+      "test/faulty_imprint/016.png",
       "test/faulty_imprint/017.png",
       "test/faulty_imprint/018.png"
     ],
@@ -135,7 +155,8 @@
       "test/pill_type/004.png",
       "test/pill_type/005.png",
       "test/pill_type/006.png",
-      "test/pill_type/007.png"
+      "test/pill_type/007.png",
+      "test/pill_type/008.png"
     ],
     "scratch": [
       "test/scratch/000.png",
@@ -145,14 +166,18 @@
       "test/scratch/004.png",
       "test/scratch/005.png",
       "test/scratch/006.png",
+      "test/scratch/007.png",
       "test/scratch/008.png",
       "test/scratch/009.png",
       "test/scratch/010.png",
       "test/scratch/011.png",
       "test/scratch/012.png",
+      "test/scratch/013.png",
+      "test/scratch/014.png",
       "test/scratch/015.png",
       "test/scratch/016.png",
       "test/scratch/017.png",
+      "test/scratch/018.png",
       "test/scratch/019.png",
       "test/scratch/020.png",
       "test/scratch/021.png",
@@ -161,10 +186,10 @@
     ]
   },
   "summary": {
-    "ratio": 0.2,
+    "ratio": 0.0,
     "seed": 42,
     "num_good": 26,
-    "num_defect_total": 116,
+    "num_defect_total": 141,
     "good_source": "test/good"
   }
 }

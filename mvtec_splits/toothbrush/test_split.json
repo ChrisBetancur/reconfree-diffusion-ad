@@ -16,11 +16,15 @@
   ],
   "defects": {
     "defective": [
+      "test/defective/000.png",
       "test/defective/001.png",
       "test/defective/002.png",
+      "test/defective/003.png",
       "test/defective/004.png",
       "test/defective/005.png",
       "test/defective/006.png",
+      "test/defective/007.png",
+      "test/defective/008.png",
       "test/defective/009.png",
       "test/defective/010.png",
       "test/defective/011.png",
@@ -32,8 +36,10 @@
       "test/defective/017.png",
       "test/defective/018.png",
       "test/defective/019.png",
+      "test/defective/020.png",
       "test/defective/021.png",
       "test/defective/022.png",
+      "test/defective/023.png",
       "test/defective/024.png",
       "test/defective/025.png",
       "test/defective/026.png",
@@ -43,10 +49,10 @@
     ]
   },
   "summary": {
-    "ratio": 0.2,
+    "ratio": 0.0,
     "seed": 42,
     "num_good": 12,
-    "num_defect_total": 24,
+    "num_defect_total": 30,
     "good_source": "test/good"
   }
 }

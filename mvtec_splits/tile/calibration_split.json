@@ -1,54 +1,18 @@
 {
   "class_name": "tile",
-  "good": [
-    "train/good/055.png",
-    "train/good/059.png",
-    "train/good/129.png",
-    "train/good/154.png",
-    "train/good/006.png",
-    "train/good/143.png",
-    "train/good/050.png",
-    "train/good/183.png",
-    "train/good/166.png",
-    "train/good/179.png",
-    "train/good/139.png",
-    "train/good/107.png",
-    "train/good/056.png",
-    "train/good/114.png",
-    "train/good/150.png"
-  ],
+  "good": [],
   "defects": {
-    "crack": [
-      "test/crack/003.png",
-      "test/crack/000.png",
-      "test/crack/011.png"
-    ],
-    "glue_strip": [
-      "test/glue_strip/008.png",
-      "test/glue_strip/007.png",
-      "test/glue_strip/016.png"
-    ],
-    "gray_stroke": [
-      "test/gray_stroke/004.png",
-      "test/gray_stroke/011.png",
-      "test/gray_stroke/001.png"
-    ],
-    "oil": [
-      "test/oil/017.png",
-      "test/oil/002.png",
-      "test/oil/013.png"
-    ],
-    "rough": [
-      "test/rough/000.png",
-      "test/rough/014.png",
-      "test/rough/001.png"
-    ]
+    "crack": [],
+    "glue_strip": [],
+    "gray_stroke": [],
+    "oil": [],
+    "rough": []
   },
   "summary": {
-    "ratio": 0.2,
+    "ratio": 0.0,
     "seed": 42,
-    "num_good": 15,
-    "num_defect_total": 15,
+    "num_good": 0,
+    "num_defect_total": 0,
     "good_source": "train/good"
   }
 }

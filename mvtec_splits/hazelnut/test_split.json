@@ -44,12 +44,15 @@
   ],
   "defects": {
     "crack": [
+      "test/crack/000.png",
       "test/crack/001.png",
       "test/crack/002.png",
+      "test/crack/003.png",
       "test/crack/004.png",
       "test/crack/005.png",
       "test/crack/006.png",
       "test/crack/007.png",
+      "test/crack/008.png",
       "test/crack/009.png",
       "test/crack/010.png",
       "test/crack/011.png",
@@ -63,10 +66,12 @@
     "cut": [
       "test/cut/000.png",
       "test/cut/001.png",
+      "test/cut/002.png",
       "test/cut/003.png",
       "test/cut/004.png",
       "test/cut/005.png",
       "test/cut/006.png",
+      "test/cut/007.png",
       "test/cut/008.png",
       "test/cut/009.png",
       "test/cut/010.png",
@@ -74,11 +79,14 @@
       "test/cut/012.png",
       "test/cut/013.png",
       "test/cut/014.png",
-      "test/cut/015.png"
+      "test/cut/015.png",
+      "test/cut/016.png"
     ],
     "hole": [
       "test/hole/000.png",
       "test/hole/001.png",
+      "test/hole/002.png",
+      "test/hole/003.png",
       "test/hole/004.png",
       "test/hole/005.png",
       "test/hole/006.png",
@@ -88,12 +96,15 @@
       "test/hole/010.png",
       "test/hole/011.png",
       "test/hole/012.png",
+      "test/hole/013.png",
       "test/hole/014.png",
       "test/hole/015.png",
       "test/hole/016.png",
       "test/hole/017.png"
     ],
     "print": [
+      "test/print/000.png",
+      "test/print/001.png",
       "test/print/002.png",
       "test/print/003.png",
       "test/print/004.png",
@@ -107,14 +118,15 @@
       "test/print/012.png",
       "test/print/013.png",
       "test/print/014.png",
-      "test/print/015.png"
+      "test/print/015.png",
+      "test/print/016.png"
     ]
   },
   "summary": {
-    "ratio": 0.2,
+    "ratio": 0.0,
     "seed": 42,
     "num_good": 40,
-    "num_defect_total": 58,
+    "num_defect_total": 70,
     "good_source": "test/good"
   }
 }

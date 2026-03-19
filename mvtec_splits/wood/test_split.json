@@ -24,6 +24,7 @@
   "defects": {
     "color": [
       "test/color/000.png",
+      "test/color/001.png",
       "test/color/002.png",
       "test/color/003.png",
       "test/color/004.png",
@@ -32,9 +33,11 @@
       "test/color/007.png"
     ],
     "combined": [
+      "test/combined/000.png",
       "test/combined/001.png",
       "test/combined/002.png",
       "test/combined/003.png",
+      "test/combined/004.png",
       "test/combined/005.png",
       "test/combined/006.png",
       "test/combined/007.png",
@@ -46,14 +49,18 @@
       "test/hole/000.png",
       "test/hole/001.png",
       "test/hole/002.png",
+      "test/hole/003.png",
       "test/hole/004.png",
       "test/hole/005.png",
       "test/hole/006.png",
       "test/hole/007.png",
-      "test/hole/008.png"
+      "test/hole/008.png",
+      "test/hole/009.png"
     ],
     "liquid": [
       "test/liquid/000.png",
+      "test/liquid/001.png",
+      "test/liquid/002.png",
       "test/liquid/003.png",
       "test/liquid/004.png",
       "test/liquid/005.png",
@@ -65,6 +72,7 @@
     "scratch": [
       "test/scratch/000.png",
       "test/scratch/001.png",
+      "test/scratch/002.png",
       "test/scratch/003.png",
       "test/scratch/004.png",
       "test/scratch/005.png",
@@ -75,18 +83,21 @@
       "test/scratch/010.png",
       "test/scratch/011.png",
       "test/scratch/012.png",
+      "test/scratch/013.png",
       "test/scratch/014.png",
       "test/scratch/015.png",
       "test/scratch/016.png",
+      "test/scratch/017.png",
+      "test/scratch/018.png",
       "test/scratch/019.png",
       "test/scratch/020.png"
     ]
   },
   "summary": {
-    "ratio": 0.2,
+    "ratio": 0.0,
     "seed": 42,
     "num_good": 19,
-    "num_defect_total": 49,
+    "num_defect_total": 60,
     "good_source": "test/good"
   }
 }

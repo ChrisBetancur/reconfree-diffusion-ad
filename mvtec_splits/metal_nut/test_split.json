@@ -26,12 +26,15 @@
   ],
   "defects": {
     "bent": [
+      "test/bent/000.png",
       "test/bent/001.png",
       "test/bent/002.png",
+      "test/bent/003.png",
       "test/bent/004.png",
       "test/bent/005.png",
       "test/bent/006.png",
       "test/bent/007.png",
+      "test/bent/008.png",
       "test/bent/009.png",
       "test/bent/010.png",
       "test/bent/011.png",
@@ -43,16 +46,21 @@
       "test/bent/017.png",
       "test/bent/018.png",
       "test/bent/019.png",
+      "test/bent/020.png",
       "test/bent/021.png",
       "test/bent/022.png",
+      "test/bent/023.png",
       "test/bent/024.png"
     ],
     "color": [
       "test/color/000.png",
       "test/color/001.png",
       "test/color/002.png",
+      "test/color/003.png",
+      "test/color/004.png",
       "test/color/005.png",
       "test/color/006.png",
+      "test/color/007.png",
       "test/color/008.png",
       "test/color/009.png",
       "test/color/010.png",
@@ -65,11 +73,13 @@
       "test/color/017.png",
       "test/color/018.png",
       "test/color/019.png",
-      "test/color/020.png"
+      "test/color/020.png",
+      "test/color/021.png"
     ],
     "flip": [
       "test/flip/000.png",
       "test/flip/001.png",
+      "test/flip/002.png",
       "test/flip/003.png",
       "test/flip/004.png",
       "test/flip/005.png",
@@ -80,18 +90,25 @@
       "test/flip/010.png",
       "test/flip/011.png",
       "test/flip/012.png",
+      "test/flip/013.png",
       "test/flip/014.png",
       "test/flip/015.png",
       "test/flip/016.png",
+      "test/flip/017.png",
+      "test/flip/018.png",
       "test/flip/019.png",
       "test/flip/020.png",
       "test/flip/021.png",
       "test/flip/022.png"
     ],
     "scratch": [
+      "test/scratch/000.png",
+      "test/scratch/001.png",
+      "test/scratch/002.png",
       "test/scratch/003.png",
       "test/scratch/004.png",
       "test/scratch/005.png",
+      "test/scratch/006.png",
       "test/scratch/007.png",
       "test/scratch/008.png",
       "test/scratch/009.png",
@@ -111,10 +128,10 @@
     ]
   },
   "summary": {
-    "ratio": 0.2,
+    "ratio": 0.0,
     "seed": 42,
     "num_good": 22,
-    "num_defect_total": 76,
+    "num_defect_total": 93,
     "good_source": "test/good"
   }
 }

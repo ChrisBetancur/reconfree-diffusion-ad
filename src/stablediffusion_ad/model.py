@@ -38,9 +38,12 @@ class ResidualDefinitionType (Enum):
     DEFAULT = auto()
 
 class TimestepStrategy (Enum):
+    EXPONENTIAL = auto()
     DEFAULT = auto()
 
 class TextPromptSet (Enum):
+    CLASS_SPECIFIC = auto()
+    CLASS_DEFECT_SPECIFIC = auto()
     EMPTY = auto()
 
 class StableDiffusion_AD:
@@ -143,26 +146,40 @@ class StableDiffusion_AD:
         self.calibration_params = calibration_params
         self.use_calibration_params = True
 
-    def _generate_timestep_batch(self, timestep_strategy, max_timesteps, num_inference_steps):
+    def _generate_timestep_batch(self, timestep_strategy, max_timesteps, sample_interval, timestep_percent):
+        T = max_timesteps + 1
+
+        if not (0.0 <= timestep_percent <= 1.0):
+            msg = f"timestep_percent must be in [0, 1], got {timestep_percent!r}"
+            self.log.error(msg)
+            raise ValueError(msg)
+
+        cutoff = int(max_timesteps * timestep_percent)
+
         if timestep_strategy == TimestepStrategy.DEFAULT:
-            return (
-                torch.linspace(max_timesteps, 0, steps=num_inference_steps)
-                .round()
-                .to(torch.long)
-            )
+            timesteps = list(range(sample_interval // 2, T, sample_interval))
+            return [t for t in timesteps if t <= cutoff]
 
-        self.log.error(f"Unknown timestep_strategy: {timestep_strategy!r}")
+        if timestep_strategy == TimestepStrategy.EXPONENTIAL:
+            num_inference_steps = max(2, T // sample_interval)
+
+            x = torch.linspace(0, 1, steps=num_inference_steps)
+            start = 1.0
+            end = float(max_timesteps) if max_timesteps > 0 else 1.0
+
+            timesteps = start * (end / start) ** x
+            timesteps = timesteps.round().to(torch.long)
+
+            timesteps[0] = 0
+            timesteps[-1] = max_timesteps
+
+            timesteps = torch.unique_consecutive(timesteps)
+            timesteps = timesteps[timesteps <= cutoff]
+            return timesteps.tolist()
+
+        msg = f"Unknown timestep_strategy: {timestep_strategy!r}"
+        self.log.error(msg)
         raise ValueError(msg)
-
-    def _check_finite(self, name: str, x: torch.Tensor, t=None):
-        if not torch.isfinite(x).all():
-            bad = x[~torch.isfinite(x)]
-            self.log.error(
-                f"[NaN/Inf] {name} at t={t} | dtype={x.dtype} device={x.device} "
-                f"| min={x.min().item()} max={x.max().item()} "
-                f"| bad_count={bad.numel()}"
-            )
-            raise RuntimeError(f"Non-finite values in {name} at t={t}")
 
 
     def _extract_images(self, mvtec_samples: list):
@@ -181,7 +198,7 @@ class StableDiffusion_AD:
         text_prompt_batch: list,
         residualDefinitionType: ResidualDefinitionType,
         timestep_strategy: TimestepStrategy,
-        # num_inference_steps: int,
+        timestep_percent: float,
         total_timesteps: int,
         sample_interval: int,
         progress_cb=None, 
@@ -265,17 +282,9 @@ class StableDiffusion_AD:
 
         save_dir = "plots"
         os.makedirs(save_dir, exist_ok=True)
-        unique_id = uuid.uuid4().hex
-        plot_path = os.path.join(save_dir, f"residual_vs_timestep_{unique_id}.png")
 
-        # interactive figure
-        plt.ion()
-        fig, ax = plt.subplots(figsize=(8, 5))
-        (line,) = ax.plot([], [], marker="o")
-        ax.set_xlabel("Diffusion timestep")
-        ax.set_ylabel("Residual score")
-        ax.set_title("Residual vs diffusion timestep")
-        ax.grid(True)
+       
+        
 
         '''self.log.info(f"init_noise_sigma={self.pipe.scheduler.init_noise_sigma}")'''
 
@@ -323,12 +332,24 @@ class StableDiffusion_AD:
         del image_tensor, latent_dist
         gc.collect()
 
+        plot_timesteps = []
+        per_image_scores = [[] for _ in range(B)]
+
         # timesteps = self.pipe.scheduler.timesteps
         # iterator = timesteps if not show_progress else tqdm(timesteps)
 
-        T = int(getattr(self.pipe.scheduler.config, "num_train_timesteps", total_timesteps))
+        '''T = int(getattr(self.pipe.scheduler.config, "num_train_timesteps", total_timesteps))
         
-        timesteps = list(range(sample_interval // 2, T, sample_interval))
+        timesteps = list(range(sample_interval // 2, T, sample_interval))'''
+
+        T = int(getattr(self.pipe.scheduler.config, "num_train_timesteps", total_timesteps))
+
+        timesteps = self._generate_timestep_batch(
+            timestep_strategy=timestep_strategy,
+            max_timesteps=T - 1,
+            sample_interval=sample_interval,
+            timestep_percent=timestep_percent
+        )
 
         iterator = tqdm(timesteps, total=len(timesteps), desc="timesteps") if show_progress else timesteps
 
@@ -398,20 +419,10 @@ class StableDiffusion_AD:
                 anomaly_score_map["topk"][key] += topk_mean
 
             t_scalar = int(t[0].item())
-            y_scalar = float(mse_t.mean().item())   # batch-mean MSE at this timestep
-
             plot_timesteps.append(t_scalar)
-            plot_values.append(y_scalar)
-
-            line.set_xdata(plot_timesteps)
-            line.set_ydata(plot_values)
-
-            ax.relim()
-            ax.autoscale_view()
-
-            fig.canvas.draw()
-            fig.canvas.flush_events()
-            plt.pause(0.001)
+            mse_cpu = mse_t.detach().cpu().tolist()
+            for b in range(B):
+                per_image_scores[b].append(float(mse_cpu[b]))
 
 
             del noise_pred, residuals, latent_model_input, latents, noise
@@ -432,9 +443,64 @@ class StableDiffusion_AD:
 
 
         
-        fig.savefig(plot_path, dpi=200, bbox_inches="tight")
-        plt.ioff()
-        plt.close(fig)
+        flattened_count = 0
+
+        for b in range(B):
+            scores = per_image_scores[b]
+
+            # fallback image name
+            sample_name = f"image_{b}"
+            sample = mvtec_samples[b]
+
+            # try to use a useful identifier if available
+            if hasattr(sample, "image_path"):
+                sample_name = os.path.splitext(os.path.basename(sample.image_path))[0]
+            elif hasattr(sample, "path"):
+                sample_name = os.path.splitext(os.path.basename(sample.path))[0]
+            elif hasattr(sample, "name"):
+                sample_name = str(sample.name)
+
+            flattened = False
+            flatten_t = None
+
+            if len(scores) >= 4:
+                diffs = [abs(scores[j] - scores[j - 1]) for j in range(1, len(scores))]
+                score_range = max(scores) - min(scores)
+                eps_flat = max(1e-8, 0.05 * score_range)  # 5% of score range
+
+                # flatten if 3 consecutive small changes
+                for j in range(len(diffs) - 2):
+                    if diffs[j] < eps_flat and diffs[j + 1] < eps_flat and diffs[j + 2] < eps_flat:
+                        flattened = True
+                        flatten_t = plot_timesteps[j + 1]
+                        break
+
+            '''if flattened:
+                flattened_count += 1
+                self.log.info(f"[FLATTENED] image={sample_name}, flatten_timestep={flatten_t}")
+            else:
+                self.log.info(f"[NOT_FLATTENED] image={sample_name}")'''
+
+            # save one plot per image
+            fig, ax = plt.subplots(figsize=(8, 5))
+            ax.plot(plot_timesteps, scores, marker="o")
+            ax.set_xlabel("Diffusion timestep")
+            ax.set_ylabel("Residual score (MSE)")
+            ax.set_title(f"Residual vs timestep - {sample_name}")
+            ax.grid(True)
+
+            if flattened and flatten_t is not None:
+                ax.axvline(flatten_t, linestyle="--")
+                ax.text(flatten_t, max(scores), f"flatten @ {flatten_t}", fontsize=9)
+
+            plot_path = os.path.join(
+                save_dir,
+                f"residual_vs_timestep_run{self.k_run}_{sample_name}_{b}_{uuid.uuid4().hex[:8]}.png"
+            )
+            fig.savefig(plot_path, dpi=200, bbox_inches="tight")
+            plt.close(fig)
+
+        # self.log.info(f"Flattened images: {flattened_count}/{B}")
 
 
 

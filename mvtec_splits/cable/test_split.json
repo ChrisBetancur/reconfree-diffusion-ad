@@ -63,6 +63,7 @@
   "defects": {
     "bent_wire": [
       "test/bent_wire/000.png",
+      "test/bent_wire/001.png",
       "test/bent_wire/002.png",
       "test/bent_wire/003.png",
       "test/bent_wire/004.png",
@@ -71,13 +72,16 @@
       "test/bent_wire/007.png",
       "test/bent_wire/008.png",
       "test/bent_wire/009.png",
+      "test/bent_wire/010.png",
       "test/bent_wire/011.png",
       "test/bent_wire/012.png"
     ],
     "cable_swap": [
+      "test/cable_swap/000.png",
       "test/cable_swap/001.png",
       "test/cable_swap/002.png",
       "test/cable_swap/003.png",
+      "test/cable_swap/004.png",
       "test/cable_swap/005.png",
       "test/cable_swap/006.png",
       "test/cable_swap/007.png",
@@ -90,16 +94,19 @@
       "test/combined/000.png",
       "test/combined/001.png",
       "test/combined/002.png",
+      "test/combined/003.png",
       "test/combined/004.png",
       "test/combined/005.png",
       "test/combined/006.png",
       "test/combined/007.png",
       "test/combined/008.png",
-      "test/combined/009.png"
+      "test/combined/009.png",
+      "test/combined/010.png"
     ],
     "cut_inner_insulation": [
       "test/cut_inner_insulation/000.png",
       "test/cut_inner_insulation/001.png",
+      "test/cut_inner_insulation/002.png",
       "test/cut_inner_insulation/003.png",
       "test/cut_inner_insulation/004.png",
       "test/cut_inner_insulation/005.png",
@@ -108,21 +115,25 @@
       "test/cut_inner_insulation/008.png",
       "test/cut_inner_insulation/009.png",
       "test/cut_inner_insulation/010.png",
+      "test/cut_inner_insulation/011.png",
       "test/cut_inner_insulation/012.png",
       "test/cut_inner_insulation/013.png"
     ],
     "cut_outer_insulation": [
       "test/cut_outer_insulation/000.png",
+      "test/cut_outer_insulation/001.png",
       "test/cut_outer_insulation/002.png",
       "test/cut_outer_insulation/003.png",
       "test/cut_outer_insulation/004.png",
       "test/cut_outer_insulation/005.png",
       "test/cut_outer_insulation/006.png",
       "test/cut_outer_insulation/007.png",
+      "test/cut_outer_insulation/008.png",
       "test/cut_outer_insulation/009.png"
     ],
     "missing_cable": [
       "test/missing_cable/000.png",
+      "test/missing_cable/001.png",
       "test/missing_cable/002.png",
       "test/missing_cable/003.png",
       "test/missing_cable/004.png",
@@ -130,20 +141,25 @@
       "test/missing_cable/006.png",
       "test/missing_cable/007.png",
       "test/missing_cable/008.png",
+      "test/missing_cable/009.png",
       "test/missing_cable/010.png",
       "test/missing_cable/011.png"
     ],
     "missing_wire": [
+      "test/missing_wire/000.png",
       "test/missing_wire/001.png",
       "test/missing_wire/002.png",
       "test/missing_wire/003.png",
       "test/missing_wire/004.png",
       "test/missing_wire/005.png",
+      "test/missing_wire/006.png",
       "test/missing_wire/007.png",
       "test/missing_wire/008.png",
       "test/missing_wire/009.png"
     ],
     "poke_insulation": [
+      "test/poke_insulation/000.png",
+      "test/poke_insulation/001.png",
       "test/poke_insulation/002.png",
       "test/poke_insulation/003.png",
       "test/poke_insulation/004.png",
@@ -155,10 +171,10 @@
     ]
   },
   "summary": {
-    "ratio": 0.2,
+    "ratio": 0.0,
     "seed": 42,
     "num_good": 58,
-    "num_defect_total": 76,
+    "num_defect_total": 92,
     "good_source": "test/good"
   }
 }

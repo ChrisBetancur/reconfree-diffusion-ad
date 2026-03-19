@@ -1,38 +1,17 @@
 {
   "class_name": "transistor",
-  "good": [
-    "train/good/022.png",
-    "train/good/151.png",
-    "train/good/108.png",
-    "train/good/008.png",
-    "train/good/007.png",
-    "train/good/023.png",
-    "train/good/055.png",
-    "train/good/059.png"
-  ],
+  "good": [],
   "defects": {
-    "bent_lead": [
-      "test/bent_lead/001.png",
-      "test/bent_lead/000.png"
-    ],
-    "cut_lead": [
-      "test/cut_lead/004.png",
-      "test/cut_lead/003.png"
-    ],
-    "damaged_case": [
-      "test/damaged_case/003.png",
-      "test/damaged_case/002.png"
-    ],
-    "misplaced": [
-      "test/misplaced/001.png",
-      "test/misplaced/008.png"
-    ]
+    "bent_lead": [],
+    "cut_lead": [],
+    "damaged_case": [],
+    "misplaced": []
   },
   "summary": {
-    "ratio": 0.2,
+    "ratio": 0.0,
     "seed": 42,
-    "num_good": 8,
-    "num_defect_total": 8,
+    "num_good": 0,
+    "num_defect_total": 0,
     "good_source": "train/good"
   }
 }

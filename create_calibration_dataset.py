@@ -73,7 +73,7 @@ def process_class(class_dir: Path, output_root: Path, ratio: float, seed: int) -
             test_split["defects"][defect_dir.name] = []
             continue
 
-        k = max(1, int(n * ratio))
+        k = int(n * ratio)
         k = min(k, n)
 
         selected_cal = rng.sample(defect_images, k)

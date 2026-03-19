@@ -45,8 +45,10 @@
   ],
   "defects": {
     "manipulated_front": [
+      "test/manipulated_front/000.png",
       "test/manipulated_front/001.png",
       "test/manipulated_front/002.png",
+      "test/manipulated_front/003.png",
       "test/manipulated_front/004.png",
       "test/manipulated_front/005.png",
       "test/manipulated_front/006.png",
@@ -63,16 +65,21 @@
       "test/manipulated_front/017.png",
       "test/manipulated_front/018.png",
       "test/manipulated_front/019.png",
+      "test/manipulated_front/020.png",
       "test/manipulated_front/021.png",
-      "test/manipulated_front/022.png"
+      "test/manipulated_front/022.png",
+      "test/manipulated_front/023.png"
     ],
     "scratch_head": [
       "test/scratch_head/000.png",
       "test/scratch_head/001.png",
       "test/scratch_head/002.png",
       "test/scratch_head/003.png",
+      "test/scratch_head/004.png",
       "test/scratch_head/005.png",
       "test/scratch_head/006.png",
+      "test/scratch_head/007.png",
+      "test/scratch_head/008.png",
       "test/scratch_head/009.png",
       "test/scratch_head/010.png",
       "test/scratch_head/011.png",
@@ -86,11 +93,14 @@
       "test/scratch_head/019.png",
       "test/scratch_head/020.png",
       "test/scratch_head/021.png",
-      "test/scratch_head/022.png"
+      "test/scratch_head/022.png",
+      "test/scratch_head/023.png"
     ],
     "scratch_neck": [
       "test/scratch_neck/000.png",
       "test/scratch_neck/001.png",
+      "test/scratch_neck/002.png",
+      "test/scratch_neck/003.png",
       "test/scratch_neck/004.png",
       "test/scratch_neck/005.png",
       "test/scratch_neck/006.png",
@@ -104,13 +114,18 @@
       "test/scratch_neck/014.png",
       "test/scratch_neck/015.png",
       "test/scratch_neck/016.png",
+      "test/scratch_neck/017.png",
       "test/scratch_neck/018.png",
       "test/scratch_neck/019.png",
       "test/scratch_neck/020.png",
+      "test/scratch_neck/021.png",
       "test/scratch_neck/022.png",
+      "test/scratch_neck/023.png",
       "test/scratch_neck/024.png"
     ],
     "thread_side": [
+      "test/thread_side/000.png",
+      "test/thread_side/001.png",
       "test/thread_side/002.png",
       "test/thread_side/003.png",
       "test/thread_side/004.png",
@@ -122,10 +137,12 @@
       "test/thread_side/010.png",
       "test/thread_side/011.png",
       "test/thread_side/012.png",
+      "test/thread_side/013.png",
       "test/thread_side/014.png",
       "test/thread_side/015.png",
       "test/thread_side/016.png",
       "test/thread_side/017.png",
+      "test/thread_side/018.png",
       "test/thread_side/019.png",
       "test/thread_side/020.png",
       "test/thread_side/021.png",
@@ -134,9 +151,12 @@
     "thread_top": [
       "test/thread_top/000.png",
       "test/thread_top/001.png",
+      "test/thread_top/002.png",
       "test/thread_top/003.png",
       "test/thread_top/004.png",
       "test/thread_top/005.png",
+      "test/thread_top/006.png",
+      "test/thread_top/007.png",
       "test/thread_top/008.png",
       "test/thread_top/009.png",
       "test/thread_top/010.png",
@@ -145,6 +165,7 @@
       "test/thread_top/013.png",
       "test/thread_top/014.png",
       "test/thread_top/015.png",
+      "test/thread_top/016.png",
       "test/thread_top/017.png",
       "test/thread_top/018.png",
       "test/thread_top/019.png",
@@ -154,10 +175,10 @@
     ]
   },
   "summary": {
-    "ratio": 0.2,
+    "ratio": 0.0,
     "seed": 42,
     "num_good": 41,
-    "num_defect_total": 98,
+    "num_defect_total": 119,
     "good_source": "test/good"
   }
 }

@@ -64,6 +64,8 @@
   ],
   "defects": {
     "bent_lead": [
+      "test/bent_lead/000.png",
+      "test/bent_lead/001.png",
       "test/bent_lead/002.png",
       "test/bent_lead/003.png",
       "test/bent_lead/004.png",
@@ -77,6 +79,8 @@
       "test/cut_lead/000.png",
       "test/cut_lead/001.png",
       "test/cut_lead/002.png",
+      "test/cut_lead/003.png",
+      "test/cut_lead/004.png",
       "test/cut_lead/005.png",
       "test/cut_lead/006.png",
       "test/cut_lead/007.png",
@@ -86,6 +90,8 @@
     "damaged_case": [
       "test/damaged_case/000.png",
       "test/damaged_case/001.png",
+      "test/damaged_case/002.png",
+      "test/damaged_case/003.png",
       "test/damaged_case/004.png",
       "test/damaged_case/005.png",
       "test/damaged_case/006.png",
@@ -95,20 +101,22 @@
     ],
     "misplaced": [
       "test/misplaced/000.png",
+      "test/misplaced/001.png",
       "test/misplaced/002.png",
       "test/misplaced/003.png",
       "test/misplaced/004.png",
       "test/misplaced/005.png",
       "test/misplaced/006.png",
       "test/misplaced/007.png",
+      "test/misplaced/008.png",
       "test/misplaced/009.png"
     ]
   },
   "summary": {
-    "ratio": 0.2,
+    "ratio": 0.0,
     "seed": 42,
     "num_good": 60,
-    "num_defect_total": 32,
+    "num_defect_total": 40,
     "good_source": "test/good"
   }
 }
