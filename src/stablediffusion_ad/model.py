@@ -43,7 +43,6 @@ class TimestepStrategy (Enum):
 
 class TextPromptSet (Enum):
     CLASS_SPECIFIC = auto()
-    CLASS_DEFECT_SPECIFIC = auto()
     EMPTY = auto()
 
 class StableDiffusion_AD:
@@ -201,6 +200,8 @@ class StableDiffusion_AD:
         timestep_percent: float,
         total_timesteps: int,
         sample_interval: int,
+        guidance_scale: float = 1.0,
+        use_cfg: bool = False,
         progress_cb=None, 
         show_progress=True
     )->torch.Tensor:
@@ -219,34 +220,37 @@ class StableDiffusion_AD:
 
 
         text_input = self.pipe.tokenizer(
-            text_prompt_batch, 
-            padding = self.padding, 
-            max_length = self.pipe.tokenizer.model_max_length, 
-            truncation = self.truncation, 
-            return_tensors = self.return_tensors
+            text_prompt_batch,
+            padding=self.padding,
+            max_length=self.pipe.tokenizer.model_max_length,
+            truncation=self.truncation,
+            return_tensors=self.return_tensors,
         )
 
-        # We disble gradient computation because we are not training, therefore not necessary to use (it will potentially improve efficiency).
         with torch.no_grad():
-            # 3D text embedding is located in [0]
-            output = self.pipe.text_encoder(text_input.input_ids.to(self.torch_device))
-            text_embeddings = output[0]
-        
-        text_embeddings = text_embeddings.to(dtype=self.pipe.unet.dtype)  # fp16 if UNet is fp16
+            cond_embeddings = self.pipe.text_encoder(
+                text_input.input_ids.to(self.torch_device)
+            )[0]
 
+        cond_embeddings = cond_embeddings.to(dtype=self.pipe.unet.dtype)
 
-        max_length = text_input.input_ids.shape[-1]
-        
+        if use_cfg:
+            uncond_input = self.pipe.tokenizer(
+                [""] * len(text_prompt_batch),
+                padding=self.padding,
+                max_length=self.pipe.tokenizer.model_max_length,
+                truncation=self.truncation,
+                return_tensors=self.return_tensors,
+            )
 
-        text_prompt_batch_size = len(text_prompt_batch)
+            with torch.no_grad():
+                uncond_embeddings = self.pipe.text_encoder(
+                    uncond_input.input_ids.to(self.torch_device)
+                )[0]
 
-        uncond_input = self.pipe.tokenizer(
-            [""] * text_prompt_batch_size, # empty prompts for ALL padding added
-            padding = self.padding, 
-            max_length = self.pipe.tokenizer.model_max_length, 
-            truncation = self.truncation, 
-            return_tensors = self.return_tensors
-        )
+            uncond_embeddings = uncond_embeddings.to(dtype=self.pipe.unet.dtype)
+        else:
+            uncond_embeddings = None
 
         '''latents = torch.randn(
             (text_prompt_batch_size, self.pipe.unet.config.in_channels, image_H // 8, image_W // 8),
@@ -260,6 +264,8 @@ class StableDiffusion_AD:
         image_tensor = self.pipe.image_processor.preprocess(image_test_batch).to(
             device=self.torch_device, dtype=self.pipe.vae.dtype
         )  # should become (B, 3, H, W)
+
+
 
         with torch.no_grad():
             latent_dist = self.pipe.vae.encode(image_tensor).latent_dist
@@ -327,8 +333,9 @@ class StableDiffusion_AD:
         self.pipe.text_encoder.to("cpu")
         self.pipe.vae.to("cpu")
         
-
-        del text_input, output
+        if use_cfg:
+            del uncond_input
+        del text_input
         del image_tensor, latent_dist
         gc.collect()
 
@@ -385,7 +392,25 @@ class StableDiffusion_AD:
 
             # predict the noise residual and ensures we dont do backward_propagationa nd optimization
             with torch.inference_mode():
-                noise_pred = self.pipe.unet(latent_model_input, t_batch, encoder_hidden_states=text_embeddings).sample
+                if use_cfg:
+                    latent_model_input_cfg = torch.cat([latent_model_input, latent_model_input], dim=0)
+                    t_batch_cfg = torch.cat([t_batch, t_batch], dim=0)
+                    text_embeddings_cfg = torch.cat([uncond_embeddings, cond_embeddings], dim=0)
+
+                    noise_pred_all = self.pipe.unet(
+                        latent_model_input_cfg,
+                        t_batch_cfg,
+                        encoder_hidden_states=text_embeddings_cfg
+                    ).sample
+
+                    noise_pred_uncond, noise_pred_cond = noise_pred_all.chunk(2, dim=0)
+                    noise_pred = noise_pred_uncond + guidance_scale * (noise_pred_cond - noise_pred_uncond)
+                else:
+                    noise_pred = self.pipe.unet(
+                        latent_model_input,
+                        t_batch,
+                        encoder_hidden_states=cond_embeddings
+                    ).sample
             
             residuals = (noise_pred.float() - noise).detach()
 

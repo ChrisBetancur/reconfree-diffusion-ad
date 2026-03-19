@@ -78,6 +78,9 @@ class Experiment:
 
         # --- experiment configs (uses [] like your configure_ad) ---
         self.text_prompt_set = cfg["baseline_configs"]["text_prompt_set"]
+        self.guidance_scale = cfg["baseline_configs"]["guidance_scale"]
+        self.use_cfg = cfg["baseline_configs"]["use_cfg"]
+
 
         self.defect_type = defect_type
         self.limiter = int(cfg["baseline_configs"]["limiter"])
@@ -100,9 +103,7 @@ class Experiment:
             self.text_prompt_batch = [""] * self.batch_size
             # self.text_prompt_batch = [f"a photo of a {self.defect_type} {self.class_name}"] * self.batch_size
         elif self.text_prompt_set == "class_specific":
-            self.text_prompt_batch = [f"a photo of a {self.class_name}"] * self.batch_size
-        elif self.text_prompt_set == "class_defect_specific":
-            self.text_prompt_batch = [f"a photo of a {self.defect_type} {self.class_name}"] * self.batch_size
+            self.text_prompt_batch = [f"a clean photo of a {self.class_name}"] * self.batch_size
         else:
             self.log.error("Temporary implementation, invalid text_prompt_set type")
             raise TypeError("Temporary implementation, invalid text_prompt_set type")
@@ -435,7 +436,9 @@ class Experiment:
                 timestep_strategy=self.timestep_strategy,
                 timestep_percent = self.timestep_percent,
                 total_timesteps = self.total_timesteps,
-                sample_interval = self.sample_interval
+                sample_interval = self.sample_interval,
+                guidance_scale = self.guidance_scale,
+                use_cfg = self.use_cfg
             )
         else:
             anomaly_score_map = {"mse": [], "max": [], "topk": {}, "var": [], "std": []}

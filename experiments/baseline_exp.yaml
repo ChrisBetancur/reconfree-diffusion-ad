@@ -1,6 +1,8 @@
 
 baseline_configs:
   text_prompt_set: empty
+  guidance_scale: 1.0
+  use_cfg: true
 
   # WILL IMPLEMENT DIFF TYPES OF IMAGES
   image_batch:
