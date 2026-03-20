@@ -404,6 +404,21 @@ class StableDiffusion_AD:
                     ).sample
 
                     noise_pred_uncond, noise_pred_cond = noise_pred_all.chunk(2, dim=0)
+
+                    if i == 0:
+                        pred_gap = (noise_pred_cond - noise_pred_uncond).abs().mean().item()
+                        pred_mag_uncond = noise_pred_uncond.abs().mean().item()
+                        pred_mag_cond = noise_pred_cond.abs().mean().item()
+                        pred_gap_ratio = pred_gap / (pred_mag_cond + 1e-12)
+
+                        self.log.info(
+                            f"pred_gap={pred_gap:.8f}, "
+                            f"pred_mag_uncond={pred_mag_uncond:.8f}, "
+                            f"pred_mag_cond={pred_mag_cond:.8f}, "
+                            f"pred_gap_ratio={pred_gap_ratio:.6f}, "
+                            f"guidance_scale={guidance_scale}"
+                        )
+
                     noise_pred = noise_pred_uncond + guidance_scale * (noise_pred_cond - noise_pred_uncond)
                 else:
                     noise_pred = self.pipe.unet(

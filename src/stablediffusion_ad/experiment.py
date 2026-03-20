@@ -470,6 +470,8 @@ class Experiment:
                         timestep_percent = self.timestep_percent,
                         total_timesteps=self.total_timesteps,
                         sample_interval=self.sample_interval,
+                        guidance_scale = self.guidance_scale,
+                        use_cfg = self.use_cfg
                         show_progress=False,
                         progress_cb=cb
                     )
