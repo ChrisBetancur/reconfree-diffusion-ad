@@ -237,32 +237,60 @@ class Experiment:
         def _log_distribution_stats(y_true, y_score):
             y_true_np = np.asarray(y_true, dtype=np.int32)
             y_score_np = np.asarray(y_score, dtype=np.float64)
-            good_scores    = y_score_np[y_true_np == 0]
-            defect_scores  = y_score_np[y_true_np == 1]
+            good_scores   = y_score_np[y_true_np == 0]
+            defect_scores = y_score_np[y_true_np == 1]
             _log_var_std("all",    y_score_np)
             _log_var_std("good",   good_scores)
             _log_var_std("defect", defect_scores)
 
+        def _flatten_good(score_map):
+            """If good scores are nested lists (multi-seed), flatten all runs into one list."""
+            result = {}
+            for defect_name, scores in score_map.items():
+                if (defect_name == "good"
+                        and isinstance(scores, list)
+                        and len(scores) > 0
+                        and isinstance(scores[0], list)):
+                    result[defect_name] = [s for run in scores for s in run]
+                else:
+                    result[defect_name] = scores
+            return result
+
         def _evaluate_score_family(name, score_map):
             self.log.info(f"---{name}---")
-            _validate_score_map(name, score_map)
-            y_true, y_score = self.report_ROC("overall", name, score_map, True)
+            flat_map = _flatten_good(score_map)
+            _validate_score_map(name, flat_map)
+            y_true, y_score = self.report_ROC("overall", name, flat_map, True)
             _log_distribution_stats(y_true, y_score)
 
         def _evaluate_topk_family(topk_score_map, label_suffix=""):
-            """Handles both topk and topk_clip since they have the same nested structure."""
             self.log.info(f"---TOPK{label_suffix}---")
-            for topk_name in topk_score_map["good"]:
-                topk_map = {
-                    defect_name: defect_topk_map[topk_name]
-                    for defect_name, defect_topk_map in topk_score_map.items()
-                }
+
+            # get topk key names safely for both single and multi-seed
+            good_val = topk_score_map["good"]
+            if isinstance(good_val, list) and len(good_val) > 0 and isinstance(good_val[0], dict):
+                topk_keys = good_val[0].keys()   # multi-seed: list of dicts
+            else:
+                topk_keys = good_val.keys()       # single-seed: plain dict
+
+            for topk_name in topk_keys:
+                topk_map = {}
+                for defect_name, defect_topk_map in topk_score_map.items():
+                    if (defect_name == "good"
+                            and isinstance(defect_topk_map, list)
+                            and len(defect_topk_map) > 0
+                            and isinstance(defect_topk_map[0], dict)):
+                        # multi-seed: flatten all runs into one list
+                        topk_map[defect_name] = [s for run in defect_topk_map for s in run[topk_name]]
+                    else:
+                        topk_map[defect_name] = defect_topk_map[topk_name]
+
                 self.log.info(topk_name + " {")
                 y_true, y_score = self.report_ROC("overall", topk_name + label_suffix, topk_map, True)
                 _log_distribution_stats(y_true, y_score)
                 self.log.info("}")
 
-        # ── plain SD residual scores ──────────────────────────────────────────────
+        # ── plain SD residual scores ──────────────────────────────────────────
         score_families = [
             ("mse", self.anomaly_score_mse),
             ("max", self.anomaly_score_max),
@@ -276,6 +304,7 @@ class Experiment:
         if "good" in self.anomaly_score_topk and len(self.anomaly_score_topk) >= 2:
             _evaluate_topk_family(self.anomaly_score_topk, label_suffix="")
 
+        # ── clip combined scores ──────────────────────────────────────────────
         if self.is_calibrated:
             clip_families = [
                 ("mse_clip", self.anomaly_score_mse_clip),
