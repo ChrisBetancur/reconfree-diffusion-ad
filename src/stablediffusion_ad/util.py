@@ -124,6 +124,9 @@ def get_membank_imgs(
 
     return train_samples
 
+
+
+
 def get_anomaly_imgs(
     class_name: str,
     defect_type: str,

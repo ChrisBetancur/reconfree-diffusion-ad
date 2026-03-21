@@ -47,6 +47,36 @@ class TextPromptSet (Enum):
     CLASS_SPECIFIC = auto()
     EMPTY = auto()
 
+def generate_timestep_batch(timestep_strategy, max_timesteps, sample_interval, timestep_percent):
+    T = max_timesteps + 1
+
+    if not (0.0 <= timestep_percent <= 1.0):
+        msg = f"timestep_percent must be in [0, 1], got {timestep_percent!r}"
+        raise ValueError(msg)
+
+    cutoff = int(max_timesteps * timestep_percent)
+
+    if timestep_strategy == TimestepStrategy.DEFAULT:
+        timesteps = list(range(sample_interval // 2, T, sample_interval))
+        return [t for t in timesteps if t <= cutoff]
+
+    if timestep_strategy == TimestepStrategy.EXPONENTIAL:
+        num_inference_steps = max(2, T // sample_interval)
+
+        x = torch.linspace(0, 1, steps=num_inference_steps)
+        start = 1.0
+        end = float(max_timesteps) if max_timesteps > 0 else 1.0
+
+        timesteps = start * (end / start) ** x
+        timesteps = timesteps.round().to(torch.long)
+
+        timesteps[0] = 0
+        timesteps[-1] = max_timesteps
+
+        timesteps = torch.unique_consecutive(timesteps)
+        timesteps = timesteps[timesteps <= cutoff]
+        return timesteps.tolist()
+
 class StableDiffusion_AD:
     def __init__(self, log: CoreLog):
 
@@ -147,36 +177,7 @@ class StableDiffusion_AD:
         self.calibration_params = calibration_params
         self.use_calibration_params = True
 
-    def _generate_timestep_batch(self, timestep_strategy, max_timesteps, sample_interval, timestep_percent):
-        T = max_timesteps + 1
 
-        if not (0.0 <= timestep_percent <= 1.0):
-            msg = f"timestep_percent must be in [0, 1], got {timestep_percent!r}"
-            self.log.error(msg)
-            raise ValueError(msg)
-
-        cutoff = int(max_timesteps * timestep_percent)
-
-        if timestep_strategy == TimestepStrategy.DEFAULT:
-            timesteps = list(range(sample_interval // 2, T, sample_interval))
-            return [t for t in timesteps if t <= cutoff]
-
-        if timestep_strategy == TimestepStrategy.EXPONENTIAL:
-            num_inference_steps = max(2, T // sample_interval)
-
-            x = torch.linspace(0, 1, steps=num_inference_steps)
-            start = 1.0
-            end = float(max_timesteps) if max_timesteps > 0 else 1.0
-
-            timesteps = start * (end / start) ** x
-            timesteps = timesteps.round().to(torch.long)
-
-            timesteps[0] = 0
-            timesteps[-1] = max_timesteps
-
-            timesteps = torch.unique_consecutive(timesteps)
-            timesteps = timesteps[timesteps <= cutoff]
-            return timesteps.tolist()
 
         msg = f"Unknown timestep_strategy: {timestep_strategy!r}"
         self.log.error(msg)
@@ -389,7 +390,7 @@ class StableDiffusion_AD:
 
         T = int(getattr(self.pipe.scheduler.config, "num_train_timesteps", total_timesteps))
 
-        timesteps = self._generate_timestep_batch(
+        timesteps = generate_timestep_batch(
             timestep_strategy=timestep_strategy,
             max_timesteps=T - 1,
             sample_interval=sample_interval,

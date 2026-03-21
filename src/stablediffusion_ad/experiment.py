@@ -376,7 +376,17 @@ class Experiment:
 
             n = len(samples)
             num_chunks = math.ceil(n / micro_batch_size)
-            steps_per_chunk = len(range(self.sample_interval // 2, self.total_timesteps, self.sample_interval))
+
+            timesteps = generate_timestep_batch(
+                timestep_strategy=self.timestep_strategy,
+                max_timesteps=self.total_timesteps - 1,
+                sample_interval=self.sample_interval,
+                timestep_percent=self.timestep_percent
+            )
+            
+            '''steps_per_chunk = len(range(self.sample_interval // 2, self.total_timesteps, self.sample_interval))
+            total = num_chunks * steps_per_chunk'''
+            steps_per_chunk = len(timesteps)
             total = num_chunks * steps_per_chunk
 
             with tqdm(total=total, desc="Experiment", unit="step") as pbar:
