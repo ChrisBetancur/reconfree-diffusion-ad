@@ -99,6 +99,31 @@ def get_anomaly_imgs(class_name: str, defect_type : str, limiter: int):
 
     return mvtec_samples'''
 
+def get_membank_imgs(
+    class_name: str,
+    limiter: int = 0,
+) -> list[MvtecSample]:
+    base_dataset_dirpath = Path("dataset/mvtec_anomaly_detection")
+    train_good_dir = base_dataset_dirpath / class_name / "train" / "good"
+
+    if not train_good_dir.exists():
+        raise FileNotFoundError(f"Training directory not found: {train_good_dir}")
+
+    img_paths = sorted(train_good_dir.glob("*.png"))
+
+    if len(img_paths) == 0:
+        raise ValueError(f"No images found in {train_good_dir}")
+
+    if limiter > 0:
+        img_paths = img_paths[:limiter]
+
+    train_samples = []
+    for img_path in img_paths:
+        img = Image.open(img_path).convert("RGB")
+        train_samples.append(MvtecSample(img, 0, img_path.name))
+
+    return train_samples
+
 def get_anomaly_imgs(
     class_name: str,
     defect_type: str,
@@ -183,3 +208,8 @@ def get_prompt(prompt_config_filepath: str, class_name: str) -> tuple[str, str]:
 
     prompts = prompt_map[class_name]
     return prompts["cond"], prompts["uncond"]
+
+def normalize(scores):
+    mu = scores.mean()
+    std = scores.std() + 1e-8
+    return (scores - mu) / std

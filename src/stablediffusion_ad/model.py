@@ -1,10 +1,11 @@
 from enum import Enum, auto
 from diffusers import StableDiffusionPipeline, EulerDiscreteScheduler, DDPMScheduler, DDIMScheduler
+import clip
 import torch
 import yaml
 import gc
 
-from .util import CoreLog, MvtecSample
+from .util import CoreLog, MvtecSample, normalize
 from tqdm.auto import tqdm
 from PIL import Image
 
@@ -12,6 +13,7 @@ import inspect
 import os
 import matplotlib.pyplot as plt
 import uuid
+import torch.nn.functional as F
 
 '''
         TODO:
@@ -187,7 +189,8 @@ class StableDiffusion_AD:
             img_batch.append(sample.image)
 
         return img_batch
-            
+
+   
         
     def compute_anomaly_scores(
         self,
@@ -203,6 +206,9 @@ class StableDiffusion_AD:
         sample_interval: int,
         guidance_scale: float = 1.0,
         use_cfg: bool = False,
+        membank: list = None,
+        clip_model=None,
+        clip_preprocess=None,
         progress_cb=None, 
         show_progress=True
     )->torch.Tensor:
@@ -224,6 +230,8 @@ class StableDiffusion_AD:
             )
             raise RuntimeError(f"Batch Shape Mismatch for uncond_prompt_batch")
         
+
+
         self.pipe.text_encoder.to(self.torch_device)
         self.pipe.vae.to(self.torch_device)
 
@@ -320,16 +328,24 @@ class StableDiffusion_AD:
             }
 
         anomaly_score_map["mse"] = torch.zeros(B, device=self.torch_device, dtype=torch.float32)
+        anomaly_score_map["mse_clip"] = torch.zeros(B, device=self.torch_device, dtype=torch.float32)
         anomaly_score_map["max"] = torch.zeros(B, device=self.torch_device, dtype=torch.float32)
+        anomaly_score_map["max_clip"] = torch.zeros(B, device=self.torch_device, dtype=torch.float32)
 
         mean = torch.zeros(B, device=self.torch_device, dtype=torch.float32)
         m2 = torch.zeros(B, device=self.torch_device, dtype=torch.float32)
         curr_count = torch.zeros(B, device=self.torch_device, dtype=torch.float32)
 
         anomaly_score_map["var"] = torch.zeros(B, device=self.torch_device, dtype=torch.float32)
+        anomaly_score_map["var_clip"] = torch.zeros(B, device=self.torch_device, dtype=torch.float32)
         anomaly_score_map["std"] = torch.zeros(B, device=self.torch_device, dtype=torch.float32)
+        anomaly_score_map["std_clip"] = torch.zeros(B, device=self.torch_device, dtype=torch.float32)
 
         anomaly_score_map["topk"] = {
+            key: torch.zeros(B, device=self.torch_device, dtype=torch.float32)
+            for key in topk_ratios
+        }
+        anomaly_score_map["topk_clip"] = {
             key: torch.zeros(B, device=self.torch_device, dtype=torch.float32)
             for key in topk_ratios
         }
@@ -347,6 +363,19 @@ class StableDiffusion_AD:
         del text_input
         del image_tensor, latent_dist
         gc.collect()
+
+        # compute similarity
+        if len(membank) > 0:
+            with torch.no_grad():
+                clip_feats = clip_model.encode_image(
+                    torch.stack([clip_preprocess(s.image) for s in mvtec_samples]).to(self.torch_device)
+                )
+                clip_feats = F.normalize(clip_feats.float(), dim=-1)          # (B, D)
+                bank = F.normalize(membank.float(), dim=-1).to(self.torch_device)  # (N, D)
+                sims = clip_feats @ bank.T                                    # (B, N)
+                clip_scores = 1.0 - sims.max(dim=1).values                   # (B,)  low=normal, high=anomalous
+
+            anomaly_score_map["clip"] = clip_scores
 
         plot_timesteps = []
         per_image_scores = [[] for _ in range(B)]
@@ -482,75 +511,18 @@ class StableDiffusion_AD:
 
         anomaly_score_map["mse"] /= len(timesteps)
 
-        # Should only be used when calibration is done.
-        if self.use_calibration_params:
-            eps = 1e-12
-            m = torch.tensor(self.calibration_params["mse_median_good"], device=anomaly_score_map["mse"].device)
-            mad = torch.tensor(self.calibration_params["mse_mad_good"], device=anomaly_score_map["max"].device)
+        if "clip" in anomaly_score_map:
+            clip_norm = normalize(anomaly_score_map["clip"])
 
-            anomaly_score_map["mse"]= (anomaly_score_map["mse"]- m).abs() / (mad + eps)
+            anomaly_score_map["mse_clip"]   = normalize(anomaly_score_map["mse"]) + clip_norm
+            anomaly_score_map["max_clip"]   = normalize(anomaly_score_map["max"]) + clip_norm
+            anomaly_score_map["var_clip"]   = normalize(anomaly_score_map["var"]) + clip_norm
+            anomaly_score_map["std_clip"]   = normalize(anomaly_score_map["std"]) + clip_norm
 
-
-        
-        flattened_count = 0
-
-        for b in range(B):
-            scores = per_image_scores[b]
-
-            # fallback image name
-            sample_name = f"image_{b}"
-            sample = mvtec_samples[b]
-
-            # try to use a useful identifier if available
-            if hasattr(sample, "image_path"):
-                sample_name = os.path.splitext(os.path.basename(sample.image_path))[0]
-            elif hasattr(sample, "path"):
-                sample_name = os.path.splitext(os.path.basename(sample.path))[0]
-            elif hasattr(sample, "name"):
-                sample_name = str(sample.name)
-
-            flattened = False
-            flatten_t = None
-
-            if len(scores) >= 4:
-                diffs = [abs(scores[j] - scores[j - 1]) for j in range(1, len(scores))]
-                score_range = max(scores) - min(scores)
-                eps_flat = max(1e-8, 0.05 * score_range)  # 5% of score range
-
-                # flatten if 3 consecutive small changes
-                for j in range(len(diffs) - 2):
-                    if diffs[j] < eps_flat and diffs[j + 1] < eps_flat and diffs[j + 2] < eps_flat:
-                        flattened = True
-                        flatten_t = plot_timesteps[j + 1]
-                        break
-
-            '''if flattened:
-                flattened_count += 1
-                self.log.info(f"[FLATTENED] image={sample_name}, flatten_timestep={flatten_t}")
-            else:
-                self.log.info(f"[NOT_FLATTENED] image={sample_name}")'''
-
-            # save one plot per image
-            fig, ax = plt.subplots(figsize=(8, 5))
-            ax.plot(plot_timesteps, scores, marker="o")
-            ax.set_xlabel("Diffusion timestep")
-            ax.set_ylabel("Residual score (MSE)")
-            ax.set_title(f"Residual vs timestep - {sample_name}")
-            ax.grid(True)
-
-            if flattened and flatten_t is not None:
-                ax.axvline(flatten_t, linestyle="--")
-                ax.text(flatten_t, max(scores), f"flatten @ {flatten_t}", fontsize=9)
-
-            plot_path = os.path.join(
-                save_dir,
-                f"residual_vs_timestep_run{self.k_run}_{sample_name}_{b}_{uuid.uuid4().hex[:8]}.png"
-            )
-            fig.savefig(plot_path, dpi=200, bbox_inches="tight")
-            plt.close(fig)
-
-        # self.log.info(f"Flattened images: {flattened_count}/{B}")
-
+            anomaly_score_map["topk_clip"] = {
+                key: normalize(anomaly_score_map["topk"][key]) + clip_norm
+                for key in topk_ratios
+    }
 
 
 

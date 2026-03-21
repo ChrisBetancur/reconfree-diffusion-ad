@@ -138,7 +138,7 @@ def main() -> int:
         exp.measure_performance()'''
 
         # leather
-        exp = Experiment(log, "config.yaml", "leather")
+        '''exp = Experiment(log, "config.yaml", "leather")
         exp.configure_exp("experiments/baseline_exp.yaml", "good"); exp.run_experiment(2)
         exp.configure_exp("experiments/baseline_exp.yaml", "color"); exp.run_experiment(2)
         exp.configure_exp("experiments/baseline_exp.yaml", "cut");   exp.run_experiment(2)
@@ -146,20 +146,20 @@ def main() -> int:
         exp.configure_exp("experiments/baseline_exp.yaml", "glue");  exp.run_experiment(2)
         exp.configure_exp("experiments/baseline_exp.yaml", "poke");  exp.run_experiment(2)
 
-        exp.write_roc_auc_score_history()
+        exp.write_roc_auc_score_history()'''
         #exp.measure_performance()
 
         # metal_nut
-        '''exp = Experiment(log, "config.yaml", "metal_nut")
+        exp = Experiment(log, "config.yaml", "metal_nut")
         exp.configure_exp("experiments/baseline_exp.yaml", "good");    exp.run_experiment(2)
         exp.configure_exp("experiments/baseline_exp.yaml", "bent");    exp.run_experiment(2)
         exp.configure_exp("experiments/baseline_exp.yaml", "color");   exp.run_experiment(2)
         exp.configure_exp("experiments/baseline_exp.yaml", "flip");    exp.run_experiment(2)
-        exp.configure_exp("experiments/baseline_exp.yaml", "scratch"); exp.run_experiment(2)'''
+        exp.configure_exp("experiments/baseline_exp.yaml", "scratch"); exp.run_experiment(2)
 
-        # exp.write_roc_auc_score_history()
+        exp.write_roc_auc_score_history()
 
-        # exp.measure_performance()
+        exp.measure_performance()
 
         # pill
         '''exp = Experiment(log, "config.yaml", "pill")

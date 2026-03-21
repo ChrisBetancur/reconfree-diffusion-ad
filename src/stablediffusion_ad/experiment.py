@@ -1,7 +1,7 @@
 import torch
 from PIL import Image
 import torchvision.transforms as T
-from .util import CoreLog, get_anomaly_imgs, MvtecSample, compute_median_mad, get_prompt
+from .util import CoreLog, get_anomaly_imgs, MvtecSample, compute_median_mad, get_prompt, get_membank_imgs
 from .model import StableDiffusion_AD, ResidualDefinitionType, TimestepStrategy, TextPromptSet
 import yaml
 from sklearn.metrics import roc_auc_score, average_precision_score, roc_curve, precision_recall_curve
@@ -10,6 +10,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import os
 import math
+import clip
 import csv
 
 THRESHOLD = 0.4
@@ -61,6 +62,12 @@ class Experiment:
         self.anomaly_score_var = {}
         self.anomaly_score_std = {}
 
+        self.anomaly_score_mse_clip = {}
+        self.anomaly_score_max_clip = {}
+        self.anomaly_score_topk_clip = {}
+        self.anomaly_score_var_clip = {}
+        self.anomaly_score_std_clip = {}
+
         self.roc_auc_score_hist = {}
 
 
@@ -68,6 +75,8 @@ class Experiment:
         self.class_name = class_name
         self.calibration_params = {}
         self.cached_good_scores = None
+
+        self.calibration_done = False
 
 
     def configure_exp(self, exp_config_filepath: str, defect_type: str) -> None:
@@ -92,7 +101,6 @@ class Experiment:
         self.mvtec_samples = get_anomaly_imgs(self.class_name, self.defect_type, self.limiter)
 
         self.is_calibrated = cfg["baseline_configs"]["calibration"]
-        self.calibration_done = True
 
         self.batch_size = len(self.mvtec_samples)
 
@@ -158,104 +166,25 @@ class Experiment:
         self.log.info(f"    is_calibrated: {self.is_calibrated}")
         self.log.info("}")
 
+        self.membank = []
+
         # SHOULD RUN ONLY ONCE
-        '''if self.is_calibrated and len(self.calibration_params) == 0:
-            self.calibration_done = False
-            self.calibration_params["defective_samples"] = get_anomaly_imgs(
-                self.class_name, "*", self.limiter, "calibration"
-            )
-            self.calibration_params["good_samples"] = get_anomaly_imgs(
-                self.class_name, "good", self.limiter, "calibration"
-            )
-
-            raw_defective_score_map = {}
-
-            for defect_type, img_list in self.calibration_params["defective_samples"].items():
-                curr_text_prompt_batch = [""] * len(img_list)
-
-                raw_defective_score_map[defect_type] = self._generate_anomaly_score_map(
-                    samples=img_list,
-                    text_prompt_batch=curr_text_prompt_batch,
-                    micro_batch_size=2
-                )
-
-            curr_text_prompt_batch = [""] * len(self.calibration_params["good_samples"])
-            raw_good_score_map = self._generate_anomaly_score_map(
-                samples=self.calibration_params["good_samples"],
-                text_prompt_batch=curr_text_prompt_batch,
-                micro_batch_size=2
-            )
-
-            self.direction_score_hist = {}
-
-            
-
-            for defect_type, score_map in raw_defective_score_map.items():
-                self.direction_score_hist[defect_type] = {}
-                metric_score_hist = []
-
-                roc_auc_list = []
-
-                local_map = {
-                    "good": raw_good_score_map["mse"],
-                    "defective": score_map["mse"],
-                }
-
-                roc_auc, _ = self.report_ROC("", "", local_map, True)
-                if roc_auc > 0:
-                    self.direction_score_hist[defect_type]["mse"] = 1 if roc_auc < THRESHOLD else 0
-                else:
-                    self.direction_score_hist[defect_type]["mse"] = 1
-
-                metric_score_hist.append(roc_auc)
-
-                roc_auc, _ = self.report_ROC("", "", local_map, True)
-                if roc_auc > 0:
-                    self.direction_score_hist[defect_type]["max"] = 1 if roc_auc < THRESHOLD else 0
-                else:
-                    self.direction_score_hist[defect_type]["max"] = 1
-
-                metric_score_hist.append(roc_auc)
-
-                topk_metrics = raw_good_score_map["topk"]
-                self.direction_score_hist[defect_type]["topk"] = {}
-
-                for topk_name in topk_metrics:
-                    local_map["good"] = raw_good_score_map["topk"][topk_name]
-                    local_map["defective"] = score_map["topk"][topk_name]
-                    roc_auc, _ = self.report_ROC("", "", local_map, True)
-                    if roc_auc > 0:
-                        self.direction_score_hist[defect_type]["topk"][topk_name] = 1 if roc_auc < THRESHOLD else 0
-                    else:
-                        self.direction_score_hist[defect_type]["topk"][topk_name] = 1
-                    metric_score_hist.append(roc_auc)
-
-                local_map["good"] = raw_good_score_map["var"]
-                local_map["defective"] = score_map["var"]
-                roc_auc, _ = self.report_ROC("", "", local_map, True)
-                if roc_auc > 0:
-                    self.direction_score_hist[defect_type]["var"] = 1 if roc_auc < THRESHOLD else 0
-                else:
-                    self.direction_score_hist[defect_type]["var"] = 1
-                metric_score_hist.append(roc_auc)
-
-                local_map["good"] = raw_good_score_map["std"]
-                local_map["defective"] = score_map["std"]
-                roc_auc, _ = self.report_ROC("", "", local_map, True)
-                if roc_auc > 0:
-                    self.direction_score_hist[defect_type]["std"] = 1 if roc_auc < THRESHOLD else 0
-                else:
-                    self.direction_score_hist[defect_type]["std"] = 1
-                metric_score_hist.append(roc_auc)
-
-                self.log.info(f"{defect_type} Direction={self.direction_score_hist[defect_type]}")
-            self.calibration_done = True'''
+        if self.is_calibrated and self.calibration_done == False:
+            self.clip_model, self.clip_preprocess = clip.load("ViT-B/32", device=self.model.torch_device)
+            self.clip_model.eval()
+            membank_samples = get_membank_imgs(self.class_name)
 
 
+            for good_sample in membank_samples:
+                with torch.no_grad():
+                    img_tensor = self.clip_preprocess(good_sample.image).unsqueeze(0).to(self.model.torch_device)  # (1, 3, 224, 224)
+                    feat = self.clip_model.encode_image(img_tensor)   # (1, D)
+                self.membank.append(feat.squeeze(0))   # store (D,) vector
 
-            
 
-        
+            self.membank = torch.stack(self.membank)
+
+            self.calibration_done = True
             
             
 
@@ -273,26 +202,7 @@ class Experiment:
 
         roc_auc = roc_auc_score(y_true, y_score)
         ap = average_precision_score(y_true, y_score)
-
-        if self.is_calibrated and self.calibration_done == False:
-            return roc_auc, ap
-
-        if roc_auc < THRESHOLD and self.is_calibrated:
-            y_score_np = np.asarray(y_score, dtype=np.float32)
-            flipped = roc_auc_score(y_true, -y_score_np)
-
-            if metric_name in ("mse", "max", "var", "std"):
-                direction_flag = self.direction_score_hist[defect_type][metric_name]
-            else:
-                direction_flag = self.direction_score_hist[defect_type]["topk"][metric_name]
-
-            if math.isclose(flipped, 1 - roc_auc, rel_tol=1e-9, abs_tol=1e-9) and direction_flag == 1:
-                self.log.info(f"Direction flipped, Old ROC-AUC {roc_auc:.4f}")
-                roc_auc = flipped
-                ap = average_precision_score(y_true, -y_score_np)
                 
-
-        
         self.log.info(f"ROC-AUC: {roc_auc:.4f}")
         self.log.info(f"AP: {ap:.4f}")
 
@@ -307,56 +217,6 @@ class Experiment:
         return y_true, y_score
 
 
-    def calibrate_scores(self, scores, metric_name):
-        if not self.is_calibrated:
-            return scores
-
-        if f"{metric_name}_median_good" not in self.calibration_params or f"{metric_name}_mad_good" not in self.calibration_params:
-            raise RuntimeError("Calibration params are missing. Run calibration first.")
-
-        median_good = float(self.calibration_params[f"{metric_name}_median_good"])
-        mad_good = float(self.calibration_params[f"{metric_name}_mad_good"])
-
-        if mad_good <= 0:
-            raise ValueError(f"Invalid mad_good={mad_good}. Must be > 0.")
-
-        calibrated = []
-        for s in scores:
-            if not torch.is_tensor(s):
-                raise TypeError("All scores must be torch.Tensor")
-            x = s.detach().float().cpu()
-            x = (x - median_good) / mad_good
-            calibrated.append(x)
-
-        return calibrated
-
-    # ONLY FOR TOPK METRICS
-    def calibrate_topk_scores(self, scores, topk_name):
-        if not self.is_calibrated:
-            return scores
-
-        if "topk" not in self.calibration_params or topk_name not in self.calibration_params["topk"]:
-            raise RuntimeError(f"Top-k calibration params missing for '{topk_name}'.")
-
-        median_good = float(self.calibration_params["topk"][topk_name]["median_good"])
-        mad_good = float(self.calibration_params["topk"][topk_name]["mad_good"])
-
-        if mad_good <= 0:
-            raise ValueError(f"Invalid mad_good={mad_good} for topk '{topk_name}'. Must be > 0.")
-
-        calibrated = []
-        for s in scores:
-            if not torch.is_tensor(s):
-                raise TypeError("All scores must be torch.Tensor")
-            x = s.detach().float().cpu()
-            x = (x - median_good) / mad_good
-            calibrated.append(x)
-
-        return calibrated
-
-    
-
-
     def measure_performance(self):
         def _validate_score_map(name, score_map):
             if "good" not in score_map:
@@ -369,53 +229,67 @@ class Experiment:
             if n < 2:
                 self.log.info(f"[{group_name}] n={n} (need >=2 for sample var/std)")
                 return None
-
-            var = float(arr.var(ddof=1))   # sample variance
-            std = float(arr.std(ddof=1))   # sample std
+            var = float(arr.var(ddof=1))
+            std = float(arr.std(ddof=1))
             self.log.info(f"[{group_name}] n={n} std={std:.6g} var={var:.6g}")
             return {"n": n, "std": std, "var": var}
 
         def _log_distribution_stats(y_true, y_score):
             y_true_np = np.asarray(y_true, dtype=np.int32)
             y_score_np = np.asarray(y_score, dtype=np.float64)
-
-            good_scores = y_score_np[y_true_np == 0]
-            defect_scores = y_score_np[y_true_np == 1]
-
-            all_stats = _log_var_std("all", y_score_np)
-            good_stats = _log_var_std("good", good_scores)
-            defect_stats = _log_var_std("defect", defect_scores)
+            good_scores    = y_score_np[y_true_np == 0]
+            defect_scores  = y_score_np[y_true_np == 1]
+            _log_var_std("all",    y_score_np)
+            _log_var_std("good",   good_scores)
+            _log_var_std("defect", defect_scores)
 
         def _evaluate_score_family(name, score_map):
-
             self.log.info(f"---{name}---")
-
             _validate_score_map(name, score_map)
-            y_true, y_score = self.report_ROC("overall", name, score_map, True) # DONT FLIP IT PLEASE, calibration is only meant for the defect specific cases
+            y_true, y_score = self.report_ROC("overall", name, score_map, True)
             _log_distribution_stats(y_true, y_score)
 
+        def _evaluate_topk_family(topk_score_map, label_suffix=""):
+            """Handles both topk and topk_clip since they have the same nested structure."""
+            self.log.info(f"---TOPK{label_suffix}---")
+            for topk_name in topk_score_map["good"]:
+                topk_map = {
+                    defect_name: defect_topk_map[topk_name]
+                    for defect_name, defect_topk_map in topk_score_map.items()
+                }
+                self.log.info(topk_name + " {")
+                y_true, y_score = self.report_ROC("overall", topk_name + label_suffix, topk_map, True)
+                _log_distribution_stats(y_true, y_score)
+                self.log.info("}")
+
+        # ── plain SD residual scores ──────────────────────────────────────────────
         score_families = [
             ("mse", self.anomaly_score_mse),
             ("max", self.anomaly_score_max),
-            ("topk", self.anomaly_score_topk),
             ("var", self.anomaly_score_var),
-            ("std", self.anomaly_score_std)
+            ("std", self.anomaly_score_std),
         ]
 
         for name, score_map in score_families:
-            if name == "TOP-K":
-                self.log.info("---TOP-K---")
-                for topk_name in self.anomaly_score_topk["good"]:
-                    topk_map = {}
-                    for defect_name, defect_topk_map in self.anomaly_score_topk.items():
-                        topk_map[defect_name] = defect_topk_map[topk_name]
-                    self.log.info(topk_name + " {")
-                    y_true, y_score = self.report_ROC("overall", topk_name, topk_map)
-                    _log_distribution_stats(y_true, y_score)
-                    self.log.info("}")
+            _evaluate_score_family(name, score_map)
 
-            else:
-                _evaluate_score_family(name, score_map)
+        if "good" in self.anomaly_score_topk and len(self.anomaly_score_topk) >= 2:
+            _evaluate_topk_family(self.anomaly_score_topk, label_suffix="")
+
+        if self.is_calibrated:
+            clip_families = [
+                ("mse_clip", self.anomaly_score_mse_clip),
+                ("max_clip", self.anomaly_score_max_clip),
+                ("var_clip", self.anomaly_score_var_clip),
+                ("std_clip", self.anomaly_score_std_clip),
+            ]
+
+            for name, score_map in clip_families:
+                if "good" in score_map and len(score_map) >= 2:
+                    _evaluate_score_family(name, score_map)
+
+            if "good" in self.anomaly_score_topk_clip and len(self.anomaly_score_topk_clip) >= 2:
+                _evaluate_topk_family(self.anomaly_score_topk_clip, label_suffix="_clip")
 
         
     def write_roc_auc_score_history(self):
@@ -454,10 +328,18 @@ class Experiment:
                 total_timesteps = self.total_timesteps,
                 sample_interval = self.sample_interval,
                 guidance_scale = self.guidance_scale,
-                use_cfg = self.use_cfg
+                use_cfg = self.use_cfg,
+                clip_model=self.clip_model if self.is_calibrated else None,
+                clip_preprocess=self.clip_preprocess if self.is_calibrated else None,
+                membank = self.membank
             )
         else:
-            anomaly_score_map = {"mse": [], "max": [], "topk": {}, "var": [], "std": []}
+            anomaly_score_map = {
+                "mse": [], "max": [], "var": [], "std": [],
+                "topk": {},
+                "mse_clip": [], "max_clip": [], "var_clip": [], "std_clip": [],
+                "topk_clip": {}
+            }
             
             '''n = len(samples)
             steps_per_sample = math.ceil(self.total_timesteps / self.sample_interval)
@@ -490,6 +372,9 @@ class Experiment:
                         sample_interval=self.sample_interval,
                         guidance_scale = self.guidance_scale,
                         use_cfg = self.use_cfg,
+                        clip_model=self.clip_model if self.is_calibrated else None,
+                        clip_preprocess=self.clip_preprocess if self.is_calibrated else None,
+                        membank = self.membank,
                         show_progress=False,
                         progress_cb=cb
                     )
@@ -505,6 +390,18 @@ class Experiment:
 
                     anomaly_score_map["var"].extend([s.detach().cpu() for s in scores["var"]])
                     anomaly_score_map["std"].extend([s.detach().cpu() for s in scores["std"]])
+
+                    if self.is_calibrated:
+                        anomaly_score_map["mse_clip"].extend([s.detach().cpu() for s in scores["mse_clip"]])
+                        anomaly_score_map["max_clip"].extend([s.detach().cpu() for s in scores["max_clip"]])
+                        
+                        for topk_name, topk_tensor in scores["topk_clip"].items():
+                            if topk_name not in anomaly_score_map["topk_clip"]:
+                                anomaly_score_map["topk_clip"][topk_name] = []
+                            anomaly_score_map["topk_clip"][topk_name].extend([s.detach().cpu() for s in topk_tensor])
+
+                        anomaly_score_map["var_clip"].extend([s.detach().cpu() for s in scores["var"]])
+                        anomaly_score_map["std_clip"].extend([s.detach().cpu() for s in scores["std_clip"]])
 
 
                     del scores
@@ -569,17 +466,37 @@ class Experiment:
                 self.anomaly_score_var[self.defect_type] = []
                 self.anomaly_score_std[self.defect_type] = []
 
+                if self.is_calibrated:
+                    self.anomaly_score_mse_clip[self.defect_type] = []
+                    self.anomaly_score_max_clip[self.defect_type] = []
+                    self.anomaly_score_var_clip[self.defect_type] = []
+                    self.anomaly_score_std_clip[self.defect_type] = []
+                    self.anomaly_score_topk_clip[self.defect_type] = []
+
             self.anomaly_score_mse[self.defect_type].append(raw_anomaly_score_map["mse"])
             self.anomaly_score_max[self.defect_type].append(raw_anomaly_score_map["max"])
             self.anomaly_score_topk[self.defect_type].append(raw_anomaly_score_map["topk"])
             self.anomaly_score_var[self.defect_type].append(raw_anomaly_score_map["var"])
             self.anomaly_score_std[self.defect_type].append(raw_anomaly_score_map["std"])
+
+            self.anomaly_score_mse_clip[self.defect_type].append(raw_anomaly_score_map["mse_clip"])
+            self.anomaly_score_max_clip[self.defect_type].append(raw_anomaly_score_map["max_clip"])
+            self.anomaly_score_var_clip[self.defect_type].append(raw_anomaly_score_map["var_clip"])
+            self.anomaly_score_std_clip[self.defect_type].append(raw_anomaly_score_map["std_clip"])
+            self.anomaly_score_topk_clip[self.defect_type].append(raw_anomaly_score_map["topk_clip"])
         else:
             self.anomaly_score_mse[self.defect_type] = raw_anomaly_score_map["mse"]
             self.anomaly_score_max[self.defect_type] = raw_anomaly_score_map["max"]
             self.anomaly_score_topk[self.defect_type] = raw_anomaly_score_map["topk"]
             self.anomaly_score_var[self.defect_type] = raw_anomaly_score_map["var"]
             self.anomaly_score_std[self.defect_type] = raw_anomaly_score_map["std"]
+
+            if self.is_calibrated:
+                self.anomaly_score_mse_clip[self.defect_type] = raw_anomaly_score_map["mse_clip"]
+                self.anomaly_score_max_clip[self.defect_type] = raw_anomaly_score_map["max_clip"]
+                self.anomaly_score_var_clip[self.defect_type] = raw_anomaly_score_map["var_clip"]
+                self.anomaly_score_std_clip[self.defect_type] = raw_anomaly_score_map["std_clip"]
+                self.anomaly_score_topk_clip[self.defect_type] = raw_anomaly_score_map["topk_clip"]
 
         '''self.log.info(self.anomaly_score_mse[self.defect_type])
         self.log.info(self.anomaly_score_max[self.defect_type])
@@ -670,6 +587,94 @@ class Experiment:
                 }
             self.log.info("---STD---")
             self.report_ROC(self.defect_type, "std", local_map)
+
+        
+
+
+
+        # CLIP
+        if "good" in self.anomaly_score_mse_clip and len(self.anomaly_score_mse_clip) >= 2:
+            if len(self.model.seed) > 1:
+                local_map = {
+                    "good": self.anomaly_score_mse_clip["good"][self.model.k_run],
+                    self.defect_type: self.anomaly_score_mse_clip[self.defect_type],
+                }
+            else:
+                local_map = {
+                    "good": self.anomaly_score_mse_clip["good"],
+                    self.defect_type: self.anomaly_score_mse_clip[self.defect_type],
+                }
+            self.log.info("---MSE+CLIP---")
+            self.report_ROC(self.defect_type, "mse_clip", local_map)
+
+        if "good" in self.anomaly_score_max_clip and len(self.anomaly_score_max_clip) >= 2:
+            if len(self.model.seed) > 1:
+                local_map = {
+                    "good": self.anomaly_score_max_clip["good"][self.model.k_run],
+                    self.defect_type: self.anomaly_score_max_clip[self.defect_type],
+                }
+            else:
+                local_map = {
+                    "good": self.anomaly_score_max_clip["good"],
+                    self.defect_type: self.anomaly_score_max_clip[self.defect_type],
+                }
+
+            self.log.info("---MAX+CLIP---")
+            self.report_ROC(self.defect_type, "max_clip", local_map)
+
+        if "good" in self.anomaly_score_var_clip and len(self.anomaly_score_var_clip) >= 2:
+            if len(self.model.seed) > 1:
+                local_map = {
+                    "good": self.anomaly_score_var_clip["good"][self.model.k_run],
+                    self.defect_type: self.anomaly_score_var_clip[self.defect_type],
+                }
+            else:
+                local_map = {
+                    "good": self.anomaly_score_var_clip["good"],
+                    self.defect_type: self.anomaly_score_var_clip[self.defect_type],
+                }
+
+            self.log.info("---VAR+CLIP---")
+            self.report_ROC(self.defect_type, "var_clip", local_map)
+
+        if "good" in self.anomaly_score_std_clip and len(self.anomaly_score_std_clip) >= 2:
+            if len(self.model.seed) > 1:
+                local_map = {
+                    "good": self.anomaly_score_std_clip["good"][self.model.k_run],
+                    self.defect_type: self.anomaly_score_std_clip[self.defect_type],
+                }
+            else:
+                local_map = {
+                    "good": self.anomaly_score_std_clip["good"],
+                    self.defect_type: self.anomaly_score_std_clip[self.defect_type],
+                }
+                
+            self.log.info("---STD+CLIP---")
+            self.report_ROC(self.defect_type, "std_clip", local_map)
+
+        if "good" in self.anomaly_score_topk_clip and len(self.anomaly_score_topk_clip) >= 2:
+            self.log.info("---TOPK+CLIP---")
+            topk_metrics = None
+            if len(self.model.seed) > 1:
+                topk_metrics = self.anomaly_score_topk_clip["good"][self.model.k_run]
+            else:
+                topk_metrics = self.anomaly_score_topk_clip["good"]
+
+            for topk_name in topk_metrics:
+                if len(self.model.seed) > 1:
+                    local_map = {
+                        "good": self.anomaly_score_topk_clip["good"][self.model.k_run][topk_name],
+                        self.defect_type: self.anomaly_score_topk_clip[self.defect_type][topk_name],
+                    }
+                else:
+                    local_map = {
+                        "good": self.anomaly_score_topk_clip["good"][topk_name],
+                        self.defect_type: self.anomaly_score_topk_clip[self.defect_type][topk_name],
+                    }
+                self.log.info(topk_name + " {")
+                self.report_ROC(self.defect_type, f"{topk_name}_clip", local_map)
+                self.log.info("}")
+
 
         self.log.info("Experiment end")
         
