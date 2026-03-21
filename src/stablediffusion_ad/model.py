@@ -194,7 +194,8 @@ class StableDiffusion_AD:
         mvtec_samples: MvtecSample, 
         image_W: int, 
         image_H: int,
-        text_prompt_batch: list,
+        cond_prompt_batch: list,
+        uncond_prompt_batch: list,
         residualDefinitionType: ResidualDefinitionType,
         timestep_strategy: TimestepStrategy,
         timestep_percent: float,
@@ -209,18 +210,26 @@ class StableDiffusion_AD:
         self.log.info(f"image_H: {image_H}")
         self.log.info(f"residualDefinitionType: {residualDefinitionType}")'''
 
-        if len(mvtec_samples) != len(text_prompt_batch):
+        if len(mvtec_samples) != len(cond_prompt_batch):
             self.log.error(
                 f"Batch Shape Mismatch, mvtec_samples.size={len(mvtec_samples)} "
-                f"does not match text_prompt_batch.size={len(text_prompt_batch)}"
+                f"does not match cond_prompt_batch.size={len(cond_prompt_batch)}"
             )
-            raise RuntimeError(f"Batch Shape Mismatch, mvtec_samples.size={len(mvtec_samples)} does not match text_prompt_batch.size={len(text_prompt_batch)}")
+            raise RuntimeError(f"Batch Shape Mismatch, mvtec_samples.size={len(mvtec_samples)} does not match cond_prompt_batch.size={len(cond_prompt_batch)}")
+        
+        if use_cfg and len(mvtec_samples) != len(uncond_prompt_batch):
+            self.log.error(
+                f"Batch Shape Mismatch, mvtec_samples.size={len(mvtec_samples)} "
+                f"does not match uncond_prompt_batch.size={len(uncond_prompt_batch)}"
+            )
+            raise RuntimeError(f"Batch Shape Mismatch for uncond_prompt_batch")
+        
         self.pipe.text_encoder.to(self.torch_device)
         self.pipe.vae.to(self.torch_device)
 
 
         text_input = self.pipe.tokenizer(
-            text_prompt_batch,
+            cond_prompt_batch,
             padding=self.padding,
             max_length=self.pipe.tokenizer.model_max_length,
             truncation=self.truncation,
@@ -236,7 +245,7 @@ class StableDiffusion_AD:
 
         if use_cfg:
             uncond_input = self.pipe.tokenizer(
-                [""] * len(text_prompt_batch),
+                uncond_prompt_batch,
                 padding=self.padding,
                 max_length=self.pipe.tokenizer.model_max_length,
                 truncation=self.truncation,
@@ -253,7 +262,7 @@ class StableDiffusion_AD:
             uncond_embeddings = None
 
         '''latents = torch.randn(
-            (text_prompt_batch_size, self.pipe.unet.config.in_channels, image_H // 8, image_W // 8),
+            (cond_prompt_batch_size, self.pipe.unet.config.in_channels, image_H // 8, image_W // 8),
             generator=self.generator,
             device=self.torch_device,
         )

@@ -1,7 +1,7 @@
 import torch
 from PIL import Image
 import torchvision.transforms as T
-from .util import CoreLog, get_anomaly_imgs, MvtecSample, compute_median_mad
+from .util import CoreLog, get_anomaly_imgs, MvtecSample, compute_median_mad, get_prompt
 from .model import StableDiffusion_AD, ResidualDefinitionType, TimestepStrategy, TextPromptSet
 import yaml
 from sklearn.metrics import roc_auc_score, average_precision_score, roc_curve, precision_recall_curve
@@ -98,12 +98,20 @@ class Experiment:
 
         self.model.k_run = 0
         
-        # TEMPORARY USING ONLY EMPTY
         if self.text_prompt_set == "empty":
-            self.text_prompt_batch = [""] * self.batch_size
-            # self.text_prompt_batch = [f"a photo of a {self.defect_type} {self.class_name}"] * self.batch_size
+            self.cond_prompt_batch = [""] * self.batch_size
+            self.uncond_prompt_batch = [""] * self.batch_size
+
+            if self.use_cfg:
+                self.log.warning(
+                    "use_cfg=True with text_prompt_set='empty': "
+                    "cond and uncond are both empty strings — CFG will have no effect."
+                )
         elif self.text_prompt_set == "class_specific":
-            self.text_prompt_batch = [f"a clean photo of a {self.class_name}"] * self.batch_size
+            cond_prompt, uncond_prompt = get_prompt(cfg["baseline_configs"]["prompt_config"], self.class_name)
+            # self.cond_prompt_batch = [f"a clean photo of a {self.class_name}"] * self.batch_size
+            self.cond_prompt_batch = [cond_prompt] * self.batch_size
+            self.uncond_prompt_batch = [uncond_prompt] * self.batch_size
         else:
             self.log.error("Temporary implementation, invalid text_prompt_set type")
             raise TypeError("Temporary implementation, invalid text_prompt_set type")
@@ -127,12 +135,19 @@ class Experiment:
 
         self.log.info("Experiment Configurations {")
         self.log.info("baseline_configs:")
-
         self.log.info(f"    text_prompt_set: {self.text_prompt_set}")
+        self.log.info(f"    use_cfg: {self.use_cfg}")
+        self.log.info(f"    guidance_scale: {self.guidance_scale}")
+
+        if self.text_prompt_set != "empty":
+            self.log.info(f"    cond_prompt: {self.cond_prompt_batch[0]}")
+            self.log.info(f"    uncond_prompt: {self.uncond_prompt_batch[0]}")
 
         self.log.info("    image_batch:")
         self.log.info(f"        class_name: {self.class_name}")
         self.log.info(f"        defect_type: {self.defect_type}")
+        self.log.info(f"        image_W: {self.image_W}")
+        self.log.info(f"        image_H: {self.image_H}")
 
         self.log.info(f"    batch_size: {self.batch_size}")
         self.log.info(f"    residual_definition_type: {self.residual_definition_type}")
@@ -144,7 +159,7 @@ class Experiment:
         self.log.info("}")
 
         # SHOULD RUN ONLY ONCE
-        if self.is_calibrated and len(self.calibration_params) == 0:
+        '''if self.is_calibrated and len(self.calibration_params) == 0:
             self.calibration_done = False
             self.calibration_params["defective_samples"] = get_anomaly_imgs(
                 self.class_name, "*", self.limiter, "calibration"
@@ -234,7 +249,7 @@ class Experiment:
                 metric_score_hist.append(roc_auc)
 
                 self.log.info(f"{defect_type} Direction={self.direction_score_hist[defect_type]}")
-            self.calibration_done = True
+            self.calibration_done = True'''
 
 
 
@@ -423,7 +438,7 @@ class Experiment:
 
 
     def _generate_anomaly_score_map(self, 
-        samples, text_prompt_batch, micro_batch_size):
+        samples, cond_prompt_batch, uncond_prompt_batch, micro_batch_size):
 
 
         if micro_batch_size == -1:      
@@ -431,7 +446,8 @@ class Experiment:
                 mvtec_samples=samples,
                 image_W=self.image_W,
                 image_H=self.image_H,
-                text_prompt_batch=text_prompt_batch,
+                cond_prompt_batch=cond_prompt_batch,
+                uncond_prompt_batch=uncond_prompt_batch,
                 residualDefinitionType=self.residual_definition_type,
                 timestep_strategy=self.timestep_strategy,
                 timestep_percent = self.timestep_percent,
@@ -455,7 +471,8 @@ class Experiment:
             with tqdm(total=total, desc="Experiment", unit="step") as pbar:
                 for i in range(0, len(samples), micro_batch_size):
                     sample_chunk = samples[i:i+micro_batch_size]
-                    prompt_chunk = text_prompt_batch[i:i+micro_batch_size]
+                    cond_prompt_chunk = cond_prompt_batch[i:i+micro_batch_size]
+                    uncond_prompt_chunk = uncond_prompt_batch[i:i+micro_batch_size]
 
                     def cb(k=1):
                         pbar.update(k)
@@ -464,14 +481,15 @@ class Experiment:
                         mvtec_samples=sample_chunk,
                         image_W=self.image_W,
                         image_H=self.image_H,
-                        text_prompt_batch=prompt_chunk,
+                        cond_prompt_batch=cond_prompt_chunk,
+                        uncond_prompt_batch=uncond_prompt_chunk,
                         residualDefinitionType=self.residual_definition_type,
                         timestep_strategy=self.timestep_strategy,
                         timestep_percent = self.timestep_percent,
                         total_timesteps=self.total_timesteps,
                         sample_interval=self.sample_interval,
                         guidance_scale = self.guidance_scale,
-                        use_cfg = self.use_cfg
+                        use_cfg = self.use_cfg,
                         show_progress=False,
                         progress_cb=cb
                     )
@@ -503,11 +521,10 @@ class Experiment:
 
         raw_anomaly_score_map = self._generate_anomaly_score_map(
             samples = self.mvtec_samples,
-            text_prompt_batch = self.text_prompt_batch,
+            cond_prompt_batch=self.cond_prompt_batch,
+            uncond_prompt_batch=self.uncond_prompt_batch,
             micro_batch_size = micro_batch_size
         )
-
-        print(raw_anomaly_score_map)
 
         anomaly_score_map = {}
 

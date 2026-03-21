@@ -1,0 +1,295 @@
+[2026-03-20 20:06:15] INFO: Program start
+[2026-03-20 20:06:15] INFO: ===StableDiffusion AD Model Class===
+[2026-03-20 20:06:15] INFO: StableDiffusion AD Model Configurations:
+[2026-03-20 20:06:15] INFO: StableDiffusion AD Model Configurations {
+[2026-03-20 20:06:15] INFO: model:
+[2026-03-20 20:06:15] INFO:     model_id: None
+[2026-03-20 20:06:15] INFO:     revision: f03de327dd89b501a01da37fc5240cf4fdba85a1
+[2026-03-20 20:06:15] INFO:     torch_dtype: torch.float16
+[2026-03-20 20:06:15] INFO:     torch_device: cuda
+[2026-03-20 20:06:15] INFO:     seed: [123456789, 234567891, 345678912, 456789123, 567891234, 678912345, 789123456]
+[2026-03-20 20:06:15] INFO: model_tokenizer:
+[2026-03-20 20:06:15] INFO:     padding: max_length
+[2026-03-20 20:06:15] INFO:     max_length: pipe.tokenizer.model_max_length
+[2026-03-20 20:06:15] INFO:     truncation: True
+[2026-03-20 20:06:15] INFO:     return_tensors: pt
+[2026-03-20 20:06:15] INFO: }
+[2026-03-20 20:07:22] INFO: scheduler_prediction:
+[2026-03-20 20:07:22] INFO:     scheduler_class: DDPMScheduler
+[2026-03-20 20:07:22] INFO:     prediction_type: epsilon
+[2026-03-20 20:07:22] INFO:     num_train_timesteps: 1000
+[2026-03-20 20:07:22] INFO:     beta_schedule: scaled_linear
+[2026-03-20 20:07:22] INFO:     steps_offset: 1
+[2026-03-20 20:07:22] INFO: Experiment Configurations <leather, good>
+[2026-03-20 20:07:23] INFO: Experiment Configurations {
+[2026-03-20 20:07:23] INFO: baseline_configs:
+[2026-03-20 20:07:23] INFO:     text_prompt_set: empty
+[2026-03-20 20:07:23] INFO:     image_batch:
+[2026-03-20 20:07:23] INFO:         class_name: leather
+[2026-03-20 20:07:23] INFO:         defect_type: good
+[2026-03-20 20:07:23] INFO:     batch_size: 32
+[2026-03-20 20:07:23] INFO:     residual_definition_type: default
+[2026-03-20 20:07:23] INFO:     timestep_strategy: TimestepStrategy.DEFAULT
+[2026-03-20 20:07:23] INFO:     timestep_percent: 1.0
+[2026-03-20 20:07:23] INFO:     total_timesteps: 1000
+[2026-03-20 20:07:23] INFO:     sample_interval: 25
+[2026-03-20 20:07:23] INFO:     is_calibrated: False
+[2026-03-20 20:07:23] INFO: }
+[2026-03-20 20:07:23] INFO: Experiment Start
+[2026-03-20 20:18:45] INFO: Experiment end
+[2026-03-20 20:18:45] INFO: Experiment Configurations <leather, color>
+[2026-03-20 20:18:46] INFO: Experiment Configurations {
+[2026-03-20 20:18:46] INFO: baseline_configs:
+[2026-03-20 20:18:46] INFO:     text_prompt_set: empty
+[2026-03-20 20:18:46] INFO:     image_batch:
+[2026-03-20 20:18:46] INFO:         class_name: leather
+[2026-03-20 20:18:46] INFO:         defect_type: color
+[2026-03-20 20:18:46] INFO:     batch_size: 19
+[2026-03-20 20:18:46] INFO:     residual_definition_type: default
+[2026-03-20 20:18:46] INFO:     timestep_strategy: TimestepStrategy.DEFAULT
+[2026-03-20 20:18:46] INFO:     timestep_percent: 1.0
+[2026-03-20 20:18:46] INFO:     total_timesteps: 1000
+[2026-03-20 20:18:46] INFO:     sample_interval: 25
+[2026-03-20 20:18:46] INFO:     is_calibrated: False
+[2026-03-20 20:18:46] INFO: }
+[2026-03-20 20:18:46] INFO: Experiment Start - Run 1/7
+[2026-03-20 20:25:33] INFO: ---Anomaly Scores---
+[2026-03-20 20:25:33] INFO: ---MSE---
+[2026-03-20 20:25:33] INFO: ROC-AUC: 0.7336
+[2026-03-20 20:25:33] INFO: AP: 0.5863
+[2026-03-20 20:25:33] INFO: ---MAX---
+[2026-03-20 20:25:33] INFO: ROC-AUC: 0.5362
+[2026-03-20 20:25:33] INFO: AP: 0.4105
+[2026-03-20 20:25:33] INFO: ---TOPK---
+[2026-03-20 20:25:33] INFO: top5_mean {
+[2026-03-20 20:25:33] INFO: ROC-AUC: 0.7072
+[2026-03-20 20:25:33] INFO: AP: 0.5792
+[2026-03-20 20:25:33] INFO: }
+[2026-03-20 20:25:33] INFO: top2_mean {
+[2026-03-20 20:25:33] INFO: ROC-AUC: 0.6234
+[2026-03-20 20:25:33] INFO: AP: 0.5195
+[2026-03-20 20:25:33] INFO: }
+[2026-03-20 20:25:33] INFO: top1_mean {
+[2026-03-20 20:25:33] INFO: ROC-AUC: 0.5641
+[2026-03-20 20:25:33] INFO: AP: 0.4711
+[2026-03-20 20:25:33] INFO: }
+[2026-03-20 20:25:33] INFO: top0.5_mean {
+[2026-03-20 20:25:33] INFO: ROC-AUC: 0.4704
+[2026-03-20 20:25:33] INFO: AP: 0.3953
+[2026-03-20 20:25:33] INFO: }
+[2026-03-20 20:25:33] INFO: top0.1_mean {
+[2026-03-20 20:25:33] INFO: ROC-AUC: 0.3586
+[2026-03-20 20:25:33] INFO: AP: 0.3079
+[2026-03-20 20:25:33] INFO: }
+[2026-03-20 20:25:33] INFO: ---VAR---
+[2026-03-20 20:25:33] INFO: ROC-AUC: 0.7319
+[2026-03-20 20:25:33] INFO: AP: 0.6640
+[2026-03-20 20:25:33] INFO: ---STD---
+[2026-03-20 20:25:33] INFO: ROC-AUC: 0.7319
+[2026-03-20 20:25:33] INFO: AP: 0.6640
+[2026-03-20 20:25:33] INFO: Experiment end
+[2026-03-20 20:25:33] INFO: Experiment Configurations <leather, cut>
+[2026-03-20 20:25:34] INFO: Experiment Configurations {
+[2026-03-20 20:25:34] INFO: baseline_configs:
+[2026-03-20 20:25:34] INFO:     text_prompt_set: empty
+[2026-03-20 20:25:34] INFO:     image_batch:
+[2026-03-20 20:25:34] INFO:         class_name: leather
+[2026-03-20 20:25:34] INFO:         defect_type: cut
+[2026-03-20 20:25:34] INFO:     batch_size: 19
+[2026-03-20 20:25:34] INFO:     residual_definition_type: default
+[2026-03-20 20:25:34] INFO:     timestep_strategy: TimestepStrategy.DEFAULT
+[2026-03-20 20:25:34] INFO:     timestep_percent: 1.0
+[2026-03-20 20:25:34] INFO:     total_timesteps: 1000
+[2026-03-20 20:25:34] INFO:     sample_interval: 25
+[2026-03-20 20:25:34] INFO:     is_calibrated: False
+[2026-03-20 20:25:34] INFO: }
+[2026-03-20 20:25:34] INFO: Experiment Start - Run 1/7
+[2026-03-20 20:32:20] INFO: ---Anomaly Scores---
+[2026-03-20 20:32:20] INFO: ---MSE---
+[2026-03-20 20:32:21] INFO: ROC-AUC: 0.1299
+[2026-03-20 20:32:21] INFO: AP: 0.2418
+[2026-03-20 20:32:21] INFO: ---MAX---
+[2026-03-20 20:32:21] INFO: ROC-AUC: 0.5641
+[2026-03-20 20:32:21] INFO: AP: 0.4561
+[2026-03-20 20:32:21] INFO: ---TOPK---
+[2026-03-20 20:32:21] INFO: top5_mean {
+[2026-03-20 20:32:21] INFO: ROC-AUC: 0.1349
+[2026-03-20 20:32:21] INFO: AP: 0.2527
+[2026-03-20 20:32:21] INFO: }
+[2026-03-20 20:32:21] INFO: top2_mean {
+[2026-03-20 20:32:21] INFO: ROC-AUC: 0.1299
+[2026-03-20 20:32:21] INFO: AP: 0.2601
+[2026-03-20 20:32:21] INFO: }
+[2026-03-20 20:32:21] INFO: top1_mean {
+[2026-03-20 20:32:21] INFO: ROC-AUC: 0.1349
+[2026-03-20 20:32:21] INFO: AP: 0.2609
+[2026-03-20 20:32:21] INFO: }
+[2026-03-20 20:32:21] INFO: top0.5_mean {
+[2026-03-20 20:32:21] INFO: ROC-AUC: 0.1365
+[2026-03-20 20:32:21] INFO: AP: 0.2486
+[2026-03-20 20:32:21] INFO: }
+[2026-03-20 20:32:21] INFO: top0.1_mean {
+[2026-03-20 20:32:21] INFO: ROC-AUC: 0.1661
+[2026-03-20 20:32:21] INFO: AP: 0.2482
+[2026-03-20 20:32:21] INFO: }
+[2026-03-20 20:32:21] INFO: ---VAR---
+[2026-03-20 20:32:21] INFO: ROC-AUC: 0.4539
+[2026-03-20 20:32:21] INFO: AP: 0.3338
+[2026-03-20 20:32:21] INFO: ---STD---
+[2026-03-20 20:32:21] INFO: ROC-AUC: 0.4539
+[2026-03-20 20:32:21] INFO: AP: 0.3338
+[2026-03-20 20:32:21] INFO: Experiment end
+[2026-03-20 20:32:21] INFO: Experiment Configurations <leather, fold>
+[2026-03-20 20:32:21] INFO: Experiment Configurations {
+[2026-03-20 20:32:21] INFO: baseline_configs:
+[2026-03-20 20:32:21] INFO:     text_prompt_set: empty
+[2026-03-20 20:32:21] INFO:     image_batch:
+[2026-03-20 20:32:21] INFO:         class_name: leather
+[2026-03-20 20:32:21] INFO:         defect_type: fold
+[2026-03-20 20:32:21] INFO:     batch_size: 17
+[2026-03-20 20:32:21] INFO:     residual_definition_type: default
+[2026-03-20 20:32:21] INFO:     timestep_strategy: TimestepStrategy.DEFAULT
+[2026-03-20 20:32:21] INFO:     timestep_percent: 1.0
+[2026-03-20 20:32:21] INFO:     total_timesteps: 1000
+[2026-03-20 20:32:21] INFO:     sample_interval: 25
+[2026-03-20 20:32:21] INFO:     is_calibrated: False
+[2026-03-20 20:32:21] INFO: }
+[2026-03-20 20:32:21] INFO: Experiment Start - Run 1/7
+[2026-03-20 20:38:26] INFO: ---Anomaly Scores---
+[2026-03-20 20:38:26] INFO: ---MSE---
+[2026-03-20 20:38:26] INFO: ROC-AUC: 0.6728
+[2026-03-20 20:38:26] INFO: AP: 0.4262
+[2026-03-20 20:38:26] INFO: ---MAX---
+[2026-03-20 20:38:26] INFO: ROC-AUC: 0.4246
+[2026-03-20 20:38:26] INFO: AP: 0.3105
+[2026-03-20 20:38:26] INFO: ---TOPK---
+[2026-03-20 20:38:26] INFO: top5_mean {
+[2026-03-20 20:38:26] INFO: ROC-AUC: 0.5882
+[2026-03-20 20:38:26] INFO: AP: 0.4005
+[2026-03-20 20:38:26] INFO: }
+[2026-03-20 20:38:26] INFO: top2_mean {
+[2026-03-20 20:38:26] INFO: ROC-AUC: 0.5441
+[2026-03-20 20:38:26] INFO: AP: 0.3697
+[2026-03-20 20:38:26] INFO: }
+[2026-03-20 20:38:26] INFO: top1_mean {
+[2026-03-20 20:38:26] INFO: ROC-AUC: 0.4596
+[2026-03-20 20:38:26] INFO: AP: 0.3299
+[2026-03-20 20:38:26] INFO: }
+[2026-03-20 20:38:26] INFO: top0.5_mean {
+[2026-03-20 20:38:26] INFO: ROC-AUC: 0.3989
+[2026-03-20 20:38:26] INFO: AP: 0.3206
+[2026-03-20 20:38:26] INFO: }
+[2026-03-20 20:38:26] INFO: top0.1_mean {
+[2026-03-20 20:38:26] INFO: ROC-AUC: 0.3180
+[2026-03-20 20:38:26] INFO: AP: 0.3645
+[2026-03-20 20:38:26] INFO: }
+[2026-03-20 20:38:26] INFO: ---VAR---
+[2026-03-20 20:38:26] INFO: ROC-AUC: 0.7040
+[2026-03-20 20:38:26] INFO: AP: 0.5289
+[2026-03-20 20:38:26] INFO: ---STD---
+[2026-03-20 20:38:26] INFO: ROC-AUC: 0.7040
+[2026-03-20 20:38:26] INFO: AP: 0.5289
+[2026-03-20 20:38:26] INFO: Experiment end
+[2026-03-20 20:38:26] INFO: Experiment Configurations <leather, glue>
+[2026-03-20 20:38:26] INFO: Experiment Configurations {
+[2026-03-20 20:38:26] INFO: baseline_configs:
+[2026-03-20 20:38:26] INFO:     text_prompt_set: empty
+[2026-03-20 20:38:26] INFO:     image_batch:
+[2026-03-20 20:38:26] INFO:         class_name: leather
+[2026-03-20 20:38:26] INFO:         defect_type: glue
+[2026-03-20 20:38:26] INFO:     batch_size: 19
+[2026-03-20 20:38:26] INFO:     residual_definition_type: default
+[2026-03-20 20:38:26] INFO:     timestep_strategy: TimestepStrategy.DEFAULT
+[2026-03-20 20:38:26] INFO:     timestep_percent: 1.0
+[2026-03-20 20:38:26] INFO:     total_timesteps: 1000
+[2026-03-20 20:38:26] INFO:     sample_interval: 25
+[2026-03-20 20:38:26] INFO:     is_calibrated: False
+[2026-03-20 20:38:26] INFO: }
+[2026-03-20 20:38:26] INFO: Experiment Start - Run 1/7
+[2026-03-20 20:45:13] INFO: ---Anomaly Scores---
+[2026-03-20 20:45:13] INFO: ---MSE---
+[2026-03-20 20:45:13] INFO: ROC-AUC: 0.2237
+[2026-03-20 20:45:13] INFO: AP: 0.3076
+[2026-03-20 20:45:13] INFO: ---MAX---
+[2026-03-20 20:45:13] INFO: ROC-AUC: 0.4260
+[2026-03-20 20:45:13] INFO: AP: 0.3570
+[2026-03-20 20:45:13] INFO: ---TOPK---
+[2026-03-20 20:45:13] INFO: top5_mean {
+[2026-03-20 20:45:13] INFO: ROC-AUC: 0.2220
+[2026-03-20 20:45:13] INFO: AP: 0.3083
+[2026-03-20 20:45:13] INFO: }
+[2026-03-20 20:45:13] INFO: top2_mean {
+[2026-03-20 20:45:13] INFO: ROC-AUC: 0.2007
+[2026-03-20 20:45:13] INFO: AP: 0.2759
+[2026-03-20 20:45:13] INFO: }
+[2026-03-20 20:45:13] INFO: top1_mean {
+[2026-03-20 20:45:13] INFO: ROC-AUC: 0.1678
+[2026-03-20 20:45:13] INFO: AP: 0.2478
+[2026-03-20 20:45:13] INFO: }
+[2026-03-20 20:45:13] INFO: top0.5_mean {
+[2026-03-20 20:45:13] INFO: ROC-AUC: 0.1382
+[2026-03-20 20:45:13] INFO: AP: 0.2439
+[2026-03-20 20:45:13] INFO: }
+[2026-03-20 20:45:13] INFO: top0.1_mean {
+[2026-03-20 20:45:13] INFO: ROC-AUC: 0.1842
+[2026-03-20 20:45:13] INFO: AP: 0.2528
+[2026-03-20 20:45:13] INFO: }
+[2026-03-20 20:45:13] INFO: ---VAR---
+[2026-03-20 20:45:13] INFO: ROC-AUC: 0.4260
+[2026-03-20 20:45:13] INFO: AP: 0.3691
+[2026-03-20 20:45:13] INFO: ---STD---
+[2026-03-20 20:45:13] INFO: ROC-AUC: 0.4260
+[2026-03-20 20:45:13] INFO: AP: 0.3691
+[2026-03-20 20:45:13] INFO: Experiment end
+[2026-03-20 20:45:13] INFO: Experiment Configurations <leather, poke>
+[2026-03-20 20:45:14] INFO: Experiment Configurations {
+[2026-03-20 20:45:14] INFO: baseline_configs:
+[2026-03-20 20:45:14] INFO:     text_prompt_set: empty
+[2026-03-20 20:45:14] INFO:     image_batch:
+[2026-03-20 20:45:14] INFO:         class_name: leather
+[2026-03-20 20:45:14] INFO:         defect_type: poke
+[2026-03-20 20:45:14] INFO:     batch_size: 18
+[2026-03-20 20:45:14] INFO:     residual_definition_type: default
+[2026-03-20 20:45:14] INFO:     timestep_strategy: TimestepStrategy.DEFAULT
+[2026-03-20 20:45:14] INFO:     timestep_percent: 1.0
+[2026-03-20 20:45:14] INFO:     total_timesteps: 1000
+[2026-03-20 20:45:14] INFO:     sample_interval: 25
+[2026-03-20 20:45:14] INFO:     is_calibrated: False
+[2026-03-20 20:45:14] INFO: }
+[2026-03-20 20:45:14] INFO: Experiment Start - Run 1/7
+[2026-03-20 20:51:39] INFO: ---Anomaly Scores---
+[2026-03-20 20:51:39] INFO: ---MSE---
+[2026-03-20 20:51:39] INFO: ROC-AUC: 0.6128
+[2026-03-20 20:51:39] INFO: AP: 0.4128
+[2026-03-20 20:51:39] INFO: ---MAX---
+[2026-03-20 20:51:39] INFO: ROC-AUC: 0.5469
+[2026-03-20 20:51:39] INFO: AP: 0.4170
+[2026-03-20 20:51:39] INFO: ---TOPK---
+[2026-03-20 20:51:39] INFO: top5_mean {
+[2026-03-20 20:51:39] INFO: ROC-AUC: 0.4740
+[2026-03-20 20:51:39] INFO: AP: 0.3863
+[2026-03-20 20:51:39] INFO: }
+[2026-03-20 20:51:39] INFO: top2_mean {
+[2026-03-20 20:51:39] INFO: ROC-AUC: 0.3872
+[2026-03-20 20:51:39] INFO: AP: 0.3470
+[2026-03-20 20:51:39] INFO: }
+[2026-03-20 20:51:39] INFO: top1_mean {
+[2026-03-20 20:51:39] INFO: ROC-AUC: 0.2812
+[2026-03-20 20:51:39] INFO: AP: 0.3115
+[2026-03-20 20:51:39] INFO: }
+[2026-03-20 20:51:39] INFO: top0.5_mean {
+[2026-03-20 20:51:39] INFO: ROC-AUC: 0.2014
+[2026-03-20 20:51:39] INFO: AP: 0.2934
+[2026-03-20 20:51:39] INFO: }
+[2026-03-20 20:51:39] INFO: top0.1_mean {
+[2026-03-20 20:51:39] INFO: ROC-AUC: 0.1632
+[2026-03-20 20:51:39] INFO: AP: 0.2873
+[2026-03-20 20:51:39] INFO: }
+[2026-03-20 20:51:39] INFO: ---VAR---
+[2026-03-20 20:51:39] INFO: ROC-AUC: 0.7274
+[2026-03-20 20:51:39] INFO: AP: 0.6040
+[2026-03-20 20:51:39] INFO: ---STD---
+[2026-03-20 20:51:39] INFO: ROC-AUC: 0.7274
+[2026-03-20 20:51:39] INFO: AP: 0.6040
+[2026-03-20 20:51:39] INFO: Experiment end
+[2026-03-20 20:51:39] INFO: Program end

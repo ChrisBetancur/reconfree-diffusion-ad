@@ -172,4 +172,14 @@ def compute_median_mad(scores: list[torch.Tensor], eps: float = 1e-12):
 
     return med, mad
 
+import json
 
+def get_prompt(prompt_config_filepath: str, class_name: str) -> tuple[str, str]:
+    with open(prompt_config_filepath, "r", encoding="utf-8") as f:
+        prompt_map = json.load(f)
+
+    if class_name not in prompt_map:
+        raise KeyError(f"Class '{class_name}' not found in prompt config: {prompt_config_filepath}")
+
+    prompts = prompt_map[class_name]
+    return prompts["cond"], prompts["uncond"]

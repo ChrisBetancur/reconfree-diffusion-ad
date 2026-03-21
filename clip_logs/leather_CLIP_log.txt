@@ -1,0 +1,359 @@
+[2026-03-20 18:28:23] INFO: Program start
+[2026-03-20 18:28:23] INFO: ===StableDiffusion AD Model Class===
+[2026-03-20 18:28:23] INFO: StableDiffusion AD Model Configurations:
+[2026-03-20 18:28:23] INFO: StableDiffusion AD Model Configurations {
+[2026-03-20 18:28:23] INFO: model:
+[2026-03-20 18:28:23] INFO:     model_id: None
+[2026-03-20 18:28:23] INFO:     revision: f03de327dd89b501a01da37fc5240cf4fdba85a1
+[2026-03-20 18:28:23] INFO:     torch_dtype: torch.float16
+[2026-03-20 18:28:23] INFO:     torch_device: cuda
+[2026-03-20 18:28:23] INFO:     seed: [123456789, 234567891, 345678912, 456789123, 567891234, 678912345, 789123456]
+[2026-03-20 18:28:23] INFO: model_tokenizer:
+[2026-03-20 18:28:23] INFO:     padding: max_length
+[2026-03-20 18:28:23] INFO:     max_length: pipe.tokenizer.model_max_length
+[2026-03-20 18:28:23] INFO:     truncation: True
+[2026-03-20 18:28:23] INFO:     return_tensors: pt
+[2026-03-20 18:28:23] INFO: }
+[2026-03-20 18:28:26] INFO: scheduler_prediction:
+[2026-03-20 18:28:26] INFO:     scheduler_class: DDPMScheduler
+[2026-03-20 18:28:26] INFO:     prediction_type: epsilon
+[2026-03-20 18:28:26] INFO:     num_train_timesteps: 1000
+[2026-03-20 18:28:26] INFO:     beta_schedule: scaled_linear
+[2026-03-20 18:28:26] INFO:     steps_offset: 1
+[2026-03-20 18:28:26] INFO: Experiment Configurations <leather, good>
+[2026-03-20 18:28:27] INFO: Experiment Configurations {
+[2026-03-20 18:28:27] INFO: baseline_configs:
+[2026-03-20 18:28:27] INFO:     text_prompt_set: class_specific
+[2026-03-20 18:28:27] INFO:     image_batch:
+[2026-03-20 18:28:27] INFO:         class_name: leather
+[2026-03-20 18:28:27] INFO:         defect_type: good
+[2026-03-20 18:28:27] INFO:     batch_size: 32
+[2026-03-20 18:28:27] INFO:     residual_definition_type: default
+[2026-03-20 18:28:27] INFO:     timestep_strategy: TimestepStrategy.DEFAULT
+[2026-03-20 18:28:27] INFO:     timestep_percent: 1.0
+[2026-03-20 18:28:27] INFO:     total_timesteps: 1000
+[2026-03-20 18:28:27] INFO:     sample_interval: 25
+[2026-03-20 18:28:27] INFO:     is_calibrated: False
+[2026-03-20 18:28:27] INFO: }
+[2026-03-20 18:28:27] INFO: Experiment Start
+[2026-03-20 18:28:34] INFO: pred_gap=0.00942738, pred_mag_uncond=0.40803951, pred_mag_cond=0.40883523, pred_gap_ratio=0.023059, guidance_scale=7.5
+[2026-03-20 18:29:57] INFO: pred_gap=0.00860894, pred_mag_uncond=0.40832761, pred_mag_cond=0.40932047, pred_gap_ratio=0.021032, guidance_scale=7.5
+[2026-03-20 18:31:22] INFO: pred_gap=0.00825839, pred_mag_uncond=0.41129398, pred_mag_cond=0.41215062, pred_gap_ratio=0.020037, guidance_scale=7.5
+[2026-03-20 18:32:46] INFO: pred_gap=0.00883646, pred_mag_uncond=0.40914500, pred_mag_cond=0.41003352, pred_gap_ratio=0.021551, guidance_scale=7.5
+[2026-03-20 18:34:11] INFO: pred_gap=0.00807949, pred_mag_uncond=0.40601188, pred_mag_cond=0.40712976, pred_gap_ratio=0.019845, guidance_scale=7.5
+[2026-03-20 18:35:35] INFO: pred_gap=0.00922846, pred_mag_uncond=0.40986460, pred_mag_cond=0.41089553, pred_gap_ratio=0.022459, guidance_scale=7.5
+[2026-03-20 18:37:00] INFO: pred_gap=0.00831312, pred_mag_uncond=0.40887374, pred_mag_cond=0.40984321, pred_gap_ratio=0.020284, guidance_scale=7.5
+[2026-03-20 18:38:24] INFO: pred_gap=0.00875116, pred_mag_uncond=0.41980928, pred_mag_cond=0.42068866, pred_gap_ratio=0.020802, guidance_scale=7.5
+[2026-03-20 18:39:48] INFO: pred_gap=0.00811236, pred_mag_uncond=0.41044959, pred_mag_cond=0.41124922, pred_gap_ratio=0.019726, guidance_scale=7.5
+[2026-03-20 18:41:13] INFO: pred_gap=0.00835697, pred_mag_uncond=0.41348726, pred_mag_cond=0.41439062, pred_gap_ratio=0.020167, guidance_scale=7.5
+[2026-03-20 18:42:38] INFO: pred_gap=0.00809380, pred_mag_uncond=0.41677642, pred_mag_cond=0.41740361, pred_gap_ratio=0.019391, guidance_scale=7.5
+[2026-03-20 18:44:02] INFO: pred_gap=0.00881001, pred_mag_uncond=0.41494459, pred_mag_cond=0.41583475, pred_gap_ratio=0.021186, guidance_scale=7.5
+[2026-03-20 18:45:27] INFO: pred_gap=0.00923756, pred_mag_uncond=0.42751372, pred_mag_cond=0.42853245, pred_gap_ratio=0.021556, guidance_scale=7.5
+[2026-03-20 18:46:51] INFO: pred_gap=0.00840254, pred_mag_uncond=0.42150918, pred_mag_cond=0.42284152, pred_gap_ratio=0.019872, guidance_scale=7.5
+[2026-03-20 18:48:16] INFO: pred_gap=0.00815477, pred_mag_uncond=0.42021126, pred_mag_cond=0.42116413, pred_gap_ratio=0.019362, guidance_scale=7.5
+[2026-03-20 18:49:41] INFO: pred_gap=0.00987099, pred_mag_uncond=0.43038511, pred_mag_cond=0.43165576, pred_gap_ratio=0.022868, guidance_scale=7.5
+[2026-03-20 18:51:03] INFO: Experiment end
+[2026-03-20 18:51:03] INFO: Experiment Configurations <leather, color>
+[2026-03-20 18:51:04] INFO: Experiment Configurations {
+[2026-03-20 18:51:04] INFO: baseline_configs:
+[2026-03-20 18:51:04] INFO:     text_prompt_set: class_specific
+[2026-03-20 18:51:04] INFO:     image_batch:
+[2026-03-20 18:51:04] INFO:         class_name: leather
+[2026-03-20 18:51:04] INFO:         defect_type: color
+[2026-03-20 18:51:04] INFO:     batch_size: 19
+[2026-03-20 18:51:04] INFO:     residual_definition_type: default
+[2026-03-20 18:51:04] INFO:     timestep_strategy: TimestepStrategy.DEFAULT
+[2026-03-20 18:51:04] INFO:     timestep_percent: 1.0
+[2026-03-20 18:51:04] INFO:     total_timesteps: 1000
+[2026-03-20 18:51:04] INFO:     sample_interval: 25
+[2026-03-20 18:51:04] INFO:     is_calibrated: False
+[2026-03-20 18:51:04] INFO: }
+[2026-03-20 18:51:04] INFO: Experiment Start - Run 1/7
+[2026-03-20 18:51:06] INFO: pred_gap=0.00955675, pred_mag_uncond=0.40611359, pred_mag_cond=0.40663403, pred_gap_ratio=0.023502, guidance_scale=7.5
+[2026-03-20 18:52:31] INFO: pred_gap=0.00850788, pred_mag_uncond=0.39930916, pred_mag_cond=0.40008068, pred_gap_ratio=0.021265, guidance_scale=7.5
+[2026-03-20 18:53:55] INFO: pred_gap=0.01043863, pred_mag_uncond=0.41620645, pred_mag_cond=0.41681266, pred_gap_ratio=0.025044, guidance_scale=7.5
+[2026-03-20 18:55:20] INFO: pred_gap=0.00887336, pred_mag_uncond=0.41189152, pred_mag_cond=0.41239989, pred_gap_ratio=0.021516, guidance_scale=7.5
+[2026-03-20 18:56:44] INFO: pred_gap=0.00917105, pred_mag_uncond=0.40772718, pred_mag_cond=0.40858641, pred_gap_ratio=0.022446, guidance_scale=7.5
+[2026-03-20 18:58:09] INFO: pred_gap=0.01048158, pred_mag_uncond=0.41332984, pred_mag_cond=0.41392323, pred_gap_ratio=0.025323, guidance_scale=7.5
+[2026-03-20 18:59:33] INFO: pred_gap=0.00859499, pred_mag_uncond=0.40640891, pred_mag_cond=0.40686616, pred_gap_ratio=0.021125, guidance_scale=7.5
+[2026-03-20 19:00:58] INFO: pred_gap=0.00886910, pred_mag_uncond=0.40601301, pred_mag_cond=0.40702075, pred_gap_ratio=0.021790, guidance_scale=7.5
+[2026-03-20 19:02:22] INFO: pred_gap=0.00985750, pred_mag_uncond=0.41140082, pred_mag_cond=0.41210365, pred_gap_ratio=0.023920, guidance_scale=7.5
+[2026-03-20 19:03:46] INFO: pred_gap=0.01053488, pred_mag_uncond=0.41405520, pred_mag_cond=0.41510546, pred_gap_ratio=0.025379, guidance_scale=7.5
+[2026-03-20 19:04:27] INFO: ---Anomaly Scores---
+[2026-03-20 19:04:27] INFO: ---MSE---
+[2026-03-20 19:04:27] INFO: ROC-AUC: 0.7549
+[2026-03-20 19:04:27] INFO: AP: 0.6166
+[2026-03-20 19:04:27] INFO: ---MAX---
+[2026-03-20 19:04:27] INFO: ROC-AUC: 0.6546
+[2026-03-20 19:04:27] INFO: AP: 0.5808
+[2026-03-20 19:04:27] INFO: ---TOPK---
+[2026-03-20 19:04:27] INFO: top5_mean {
+[2026-03-20 19:04:27] INFO: ROC-AUC: 0.7615
+[2026-03-20 19:04:27] INFO: AP: 0.6399
+[2026-03-20 19:04:27] INFO: }
+[2026-03-20 19:04:27] INFO: top2_mean {
+[2026-03-20 19:04:27] INFO: ROC-AUC: 0.7451
+[2026-03-20 19:04:27] INFO: AP: 0.6106
+[2026-03-20 19:04:27] INFO: }
+[2026-03-20 19:04:27] INFO: top1_mean {
+[2026-03-20 19:04:27] INFO: ROC-AUC: 0.6859
+[2026-03-20 19:04:27] INFO: AP: 0.5819
+[2026-03-20 19:04:27] INFO: }
+[2026-03-20 19:04:27] INFO: top0.5_mean {
+[2026-03-20 19:04:27] INFO: ROC-AUC: 0.6250
+[2026-03-20 19:04:27] INFO: AP: 0.5474
+[2026-03-20 19:04:27] INFO: }
+[2026-03-20 19:04:27] INFO: top0.1_mean {
+[2026-03-20 19:04:27] INFO: ROC-AUC: 0.5132
+[2026-03-20 19:04:27] INFO: AP: 0.4580
+[2026-03-20 19:04:27] INFO: }
+[2026-03-20 19:04:27] INFO: ---VAR---
+[2026-03-20 19:04:27] INFO: ROC-AUC: 0.7352
+[2026-03-20 19:04:27] INFO: AP: 0.6649
+[2026-03-20 19:04:27] INFO: ---STD---
+[2026-03-20 19:04:27] INFO: ROC-AUC: 0.7352
+[2026-03-20 19:04:27] INFO: AP: 0.6649
+[2026-03-20 19:04:27] INFO: Experiment end
+[2026-03-20 19:04:27] INFO: Experiment Configurations <leather, cut>
+[2026-03-20 19:04:27] INFO: Experiment Configurations {
+[2026-03-20 19:04:27] INFO: baseline_configs:
+[2026-03-20 19:04:27] INFO:     text_prompt_set: class_specific
+[2026-03-20 19:04:27] INFO:     image_batch:
+[2026-03-20 19:04:27] INFO:         class_name: leather
+[2026-03-20 19:04:27] INFO:         defect_type: cut
+[2026-03-20 19:04:27] INFO:     batch_size: 19
+[2026-03-20 19:04:27] INFO:     residual_definition_type: default
+[2026-03-20 19:04:27] INFO:     timestep_strategy: TimestepStrategy.DEFAULT
+[2026-03-20 19:04:27] INFO:     timestep_percent: 1.0
+[2026-03-20 19:04:27] INFO:     total_timesteps: 1000
+[2026-03-20 19:04:27] INFO:     sample_interval: 25
+[2026-03-20 19:04:27] INFO:     is_calibrated: False
+[2026-03-20 19:04:27] INFO: }
+[2026-03-20 19:04:27] INFO: Experiment Start - Run 1/7
+[2026-03-20 19:04:30] INFO: pred_gap=0.00828734, pred_mag_uncond=0.41370529, pred_mag_cond=0.41418529, pred_gap_ratio=0.020009, guidance_scale=7.5
+[2026-03-20 19:05:55] INFO: pred_gap=0.00850831, pred_mag_uncond=0.42078847, pred_mag_cond=0.42137921, pred_gap_ratio=0.020192, guidance_scale=7.5
+[2026-03-20 19:07:20] INFO: pred_gap=0.00939082, pred_mag_uncond=0.41666472, pred_mag_cond=0.41710415, pred_gap_ratio=0.022514, guidance_scale=7.5
+[2026-03-20 19:08:44] INFO: pred_gap=0.00909844, pred_mag_uncond=0.41720885, pred_mag_cond=0.41735291, pred_gap_ratio=0.021800, guidance_scale=7.5
+[2026-03-20 19:10:09] INFO: pred_gap=0.00935294, pred_mag_uncond=0.41647792, pred_mag_cond=0.41715139, pred_gap_ratio=0.022421, guidance_scale=7.5
+[2026-03-20 19:11:34] INFO: pred_gap=0.00886570, pred_mag_uncond=0.41649422, pred_mag_cond=0.41738269, pred_gap_ratio=0.021241, guidance_scale=7.5
+[2026-03-20 19:12:58] INFO: pred_gap=0.00957774, pred_mag_uncond=0.42547822, pred_mag_cond=0.42589056, pred_gap_ratio=0.022489, guidance_scale=7.5
+[2026-03-20 19:14:23] INFO: pred_gap=0.00923375, pred_mag_uncond=0.41862002, pred_mag_cond=0.41905120, pred_gap_ratio=0.022035, guidance_scale=7.5
+[2026-03-20 19:15:47] INFO: pred_gap=0.00939362, pred_mag_uncond=0.41218054, pred_mag_cond=0.41288081, pred_gap_ratio=0.022751, guidance_scale=7.5
+[2026-03-20 19:17:10] INFO: pred_gap=0.01004673, pred_mag_uncond=0.40802467, pred_mag_cond=0.40861464, pred_gap_ratio=0.024587, guidance_scale=7.5
+[2026-03-20 19:17:52] INFO: ---Anomaly Scores---
+[2026-03-20 19:17:52] INFO: ---MSE---
+[2026-03-20 19:17:52] INFO: ROC-AUC: 0.2829
+[2026-03-20 19:17:52] INFO: AP: 0.2948
+[2026-03-20 19:17:52] INFO: ---MAX---
+[2026-03-20 19:17:52] INFO: ROC-AUC: 0.7500
+[2026-03-20 19:17:52] INFO: AP: 0.6760
+[2026-03-20 19:17:52] INFO: ---TOPK---
+[2026-03-20 19:17:52] INFO: top5_mean {
+[2026-03-20 19:17:52] INFO: ROC-AUC: 0.3273
+[2026-03-20 19:17:52] INFO: AP: 0.3598
+[2026-03-20 19:17:52] INFO: }
+[2026-03-20 19:17:52] INFO: top2_mean {
+[2026-03-20 19:17:52] INFO: ROC-AUC: 0.4523
+[2026-03-20 19:17:52] INFO: AP: 0.4816
+[2026-03-20 19:17:52] INFO: }
+[2026-03-20 19:17:52] INFO: top1_mean {
+[2026-03-20 19:17:52] INFO: ROC-AUC: 0.5707
+[2026-03-20 19:17:52] INFO: AP: 0.5907
+[2026-03-20 19:17:52] INFO: }
+[2026-03-20 19:17:52] INFO: top0.5_mean {
+[2026-03-20 19:17:52] INFO: ROC-AUC: 0.6562
+[2026-03-20 19:17:52] INFO: AP: 0.6914
+[2026-03-20 19:17:52] INFO: }
+[2026-03-20 19:17:52] INFO: top0.1_mean {
+[2026-03-20 19:17:52] INFO: ROC-AUC: 0.7747
+[2026-03-20 19:17:52] INFO: AP: 0.8153
+[2026-03-20 19:17:52] INFO: }
+[2026-03-20 19:17:52] INFO: ---VAR---
+[2026-03-20 19:17:52] INFO: ROC-AUC: 0.5132
+[2026-03-20 19:17:52] INFO: AP: 0.3631
+[2026-03-20 19:17:52] INFO: ---STD---
+[2026-03-20 19:17:52] INFO: ROC-AUC: 0.5132
+[2026-03-20 19:17:52] INFO: AP: 0.3631
+[2026-03-20 19:17:52] INFO: Experiment end
+[2026-03-20 19:17:52] INFO: Experiment Configurations <leather, fold>
+[2026-03-20 19:17:52] INFO: Experiment Configurations {
+[2026-03-20 19:17:52] INFO: baseline_configs:
+[2026-03-20 19:17:52] INFO:     text_prompt_set: class_specific
+[2026-03-20 19:17:52] INFO:     image_batch:
+[2026-03-20 19:17:52] INFO:         class_name: leather
+[2026-03-20 19:17:52] INFO:         defect_type: fold
+[2026-03-20 19:17:52] INFO:     batch_size: 17
+[2026-03-20 19:17:52] INFO:     residual_definition_type: default
+[2026-03-20 19:17:52] INFO:     timestep_strategy: TimestepStrategy.DEFAULT
+[2026-03-20 19:17:52] INFO:     timestep_percent: 1.0
+[2026-03-20 19:17:52] INFO:     total_timesteps: 1000
+[2026-03-20 19:17:52] INFO:     sample_interval: 25
+[2026-03-20 19:17:52] INFO:     is_calibrated: False
+[2026-03-20 19:17:52] INFO: }
+[2026-03-20 19:17:52] INFO: Experiment Start - Run 1/7
+[2026-03-20 19:17:55] INFO: pred_gap=0.00882858, pred_mag_uncond=0.41066760, pred_mag_cond=0.41151190, pred_gap_ratio=0.021454, guidance_scale=7.5
+[2026-03-20 19:19:19] INFO: pred_gap=0.00841272, pred_mag_uncond=0.40401912, pred_mag_cond=0.40479743, pred_gap_ratio=0.020783, guidance_scale=7.5
+[2026-03-20 19:20:44] INFO: pred_gap=0.00854691, pred_mag_uncond=0.41164452, pred_mag_cond=0.41242230, pred_gap_ratio=0.020724, guidance_scale=7.5
+[2026-03-20 19:22:08] INFO: pred_gap=0.00797522, pred_mag_uncond=0.40851456, pred_mag_cond=0.40912876, pred_gap_ratio=0.019493, guidance_scale=7.5
+[2026-03-20 19:23:32] INFO: pred_gap=0.00924525, pred_mag_uncond=0.40506268, pred_mag_cond=0.40585265, pred_gap_ratio=0.022780, guidance_scale=7.5
+[2026-03-20 19:24:57] INFO: pred_gap=0.00916428, pred_mag_uncond=0.41260460, pred_mag_cond=0.41338429, pred_gap_ratio=0.022169, guidance_scale=7.5
+[2026-03-20 19:26:21] INFO: pred_gap=0.00857558, pred_mag_uncond=0.40730292, pred_mag_cond=0.40812045, pred_gap_ratio=0.021012, guidance_scale=7.5
+[2026-03-20 19:27:45] INFO: pred_gap=0.00896098, pred_mag_uncond=0.41425860, pred_mag_cond=0.41497064, pred_gap_ratio=0.021594, guidance_scale=7.5
+[2026-03-20 19:29:09] INFO: pred_gap=0.00909718, pred_mag_uncond=0.41651750, pred_mag_cond=0.41730055, pred_gap_ratio=0.021800, guidance_scale=7.5
+[2026-03-20 19:29:50] INFO: ---Anomaly Scores---
+[2026-03-20 19:29:50] INFO: ---MSE---
+[2026-03-20 19:29:50] INFO: ROC-AUC: 0.6801
+[2026-03-20 19:29:50] INFO: AP: 0.4334
+[2026-03-20 19:29:50] INFO: ---MAX---
+[2026-03-20 19:29:50] INFO: ROC-AUC: 0.4890
+[2026-03-20 19:29:50] INFO: AP: 0.4343
+[2026-03-20 19:29:50] INFO: ---TOPK---
+[2026-03-20 19:29:50] INFO: top5_mean {
+[2026-03-20 19:29:50] INFO: ROC-AUC: 0.7445
+[2026-03-20 19:29:50] INFO: AP: 0.5530
+[2026-03-20 19:29:50] INFO: }
+[2026-03-20 19:29:50] INFO: top2_mean {
+[2026-03-20 19:29:50] INFO: ROC-AUC: 0.7610
+[2026-03-20 19:29:50] INFO: AP: 0.6593
+[2026-03-20 19:29:50] INFO: }
+[2026-03-20 19:29:50] INFO: top1_mean {
+[2026-03-20 19:29:50] INFO: ROC-AUC: 0.7518
+[2026-03-20 19:29:50] INFO: AP: 0.6559
+[2026-03-20 19:29:50] INFO: }
+[2026-03-20 19:29:50] INFO: top0.5_mean {
+[2026-03-20 19:29:50] INFO: ROC-AUC: 0.7316
+[2026-03-20 19:29:50] INFO: AP: 0.6732
+[2026-03-20 19:29:50] INFO: }
+[2026-03-20 19:29:50] INFO: top0.1_mean {
+[2026-03-20 19:29:50] INFO: ROC-AUC: 0.6379
+[2026-03-20 19:29:50] INFO: AP: 0.6299
+[2026-03-20 19:29:50] INFO: }
+[2026-03-20 19:29:50] INFO: ---VAR---
+[2026-03-20 19:29:50] INFO: ROC-AUC: 0.6599
+[2026-03-20 19:29:50] INFO: AP: 0.4669
+[2026-03-20 19:29:50] INFO: ---STD---
+[2026-03-20 19:29:50] INFO: ROC-AUC: 0.6599
+[2026-03-20 19:29:50] INFO: AP: 0.4669
+[2026-03-20 19:29:50] INFO: Experiment end
+[2026-03-20 19:29:50] INFO: Experiment Configurations <leather, glue>
+[2026-03-20 19:29:51] INFO: Experiment Configurations {
+[2026-03-20 19:29:51] INFO: baseline_configs:
+[2026-03-20 19:29:51] INFO:     text_prompt_set: class_specific
+[2026-03-20 19:29:51] INFO:     image_batch:
+[2026-03-20 19:29:51] INFO:         class_name: leather
+[2026-03-20 19:29:51] INFO:         defect_type: glue
+[2026-03-20 19:29:51] INFO:     batch_size: 19
+[2026-03-20 19:29:51] INFO:     residual_definition_type: default
+[2026-03-20 19:29:51] INFO:     timestep_strategy: TimestepStrategy.DEFAULT
+[2026-03-20 19:29:51] INFO:     timestep_percent: 1.0
+[2026-03-20 19:29:51] INFO:     total_timesteps: 1000
+[2026-03-20 19:29:51] INFO:     sample_interval: 25
+[2026-03-20 19:29:51] INFO:     is_calibrated: False
+[2026-03-20 19:29:51] INFO: }
+[2026-03-20 19:29:51] INFO: Experiment Start - Run 1/7
+[2026-03-20 19:29:53] INFO: pred_gap=0.00824484, pred_mag_uncond=0.42097867, pred_mag_cond=0.42158836, pred_gap_ratio=0.019557, guidance_scale=7.5
+[2026-03-20 19:31:18] INFO: pred_gap=0.00852530, pred_mag_uncond=0.42093587, pred_mag_cond=0.42145544, pred_gap_ratio=0.020228, guidance_scale=7.5
+[2026-03-20 19:32:43] INFO: pred_gap=0.00830162, pred_mag_uncond=0.41467604, pred_mag_cond=0.41563299, pred_gap_ratio=0.019973, guidance_scale=7.5
+[2026-03-20 19:34:07] INFO: pred_gap=0.00883645, pred_mag_uncond=0.42674252, pred_mag_cond=0.42756173, pred_gap_ratio=0.020667, guidance_scale=7.5
+[2026-03-20 19:35:32] INFO: pred_gap=0.00865610, pred_mag_uncond=0.41994172, pred_mag_cond=0.42045057, pred_gap_ratio=0.020588, guidance_scale=7.5
+[2026-03-20 19:36:56] INFO: pred_gap=0.00837164, pred_mag_uncond=0.41848475, pred_mag_cond=0.41914511, pred_gap_ratio=0.019973, guidance_scale=7.5
+[2026-03-20 19:38:20] INFO: pred_gap=0.00823019, pred_mag_uncond=0.41235223, pred_mag_cond=0.41337347, pred_gap_ratio=0.019910, guidance_scale=7.5
+[2026-03-20 19:39:45] INFO: pred_gap=0.00866577, pred_mag_uncond=0.41027629, pred_mag_cond=0.41129786, pred_gap_ratio=0.021069, guidance_scale=7.5
+[2026-03-20 19:41:09] INFO: pred_gap=0.00975496, pred_mag_uncond=0.40675804, pred_mag_cond=0.40772367, pred_gap_ratio=0.023925, guidance_scale=7.5
+[2026-03-20 19:42:32] INFO: pred_gap=0.00970852, pred_mag_uncond=0.41226500, pred_mag_cond=0.41347080, pred_gap_ratio=0.023481, guidance_scale=7.5
+[2026-03-20 19:43:13] INFO: ---Anomaly Scores---
+[2026-03-20 19:43:13] INFO: ---MSE---
+[2026-03-20 19:43:13] INFO: ROC-AUC: 0.2697
+[2026-03-20 19:43:13] INFO: AP: 0.3234
+[2026-03-20 19:43:13] INFO: ---MAX---
+[2026-03-20 19:43:13] INFO: ROC-AUC: 0.6957
+[2026-03-20 19:43:13] INFO: AP: 0.6124
+[2026-03-20 19:43:13] INFO: ---TOPK---
+[2026-03-20 19:43:13] INFO: top5_mean {
+[2026-03-20 19:43:13] INFO: ROC-AUC: 0.3158
+[2026-03-20 19:43:13] INFO: AP: 0.3721
+[2026-03-20 19:43:13] INFO: }
+[2026-03-20 19:43:13] INFO: top2_mean {
+[2026-03-20 19:43:13] INFO: ROC-AUC: 0.3849
+[2026-03-20 19:43:13] INFO: AP: 0.4458
+[2026-03-20 19:43:13] INFO: }
+[2026-03-20 19:43:13] INFO: top1_mean {
+[2026-03-20 19:43:13] INFO: ROC-AUC: 0.4786
+[2026-03-20 19:43:13] INFO: AP: 0.5033
+[2026-03-20 19:43:13] INFO: }
+[2026-03-20 19:43:13] INFO: top0.5_mean {
+[2026-03-20 19:43:13] INFO: ROC-AUC: 0.5625
+[2026-03-20 19:43:13] INFO: AP: 0.5834
+[2026-03-20 19:43:13] INFO: }
+[2026-03-20 19:43:13] INFO: top0.1_mean {
+[2026-03-20 19:43:13] INFO: ROC-AUC: 0.6645
+[2026-03-20 19:43:13] INFO: AP: 0.6989
+[2026-03-20 19:43:13] INFO: }
+[2026-03-20 19:43:13] INFO: ---VAR---
+[2026-03-20 19:43:13] INFO: ROC-AUC: 0.4227
+[2026-03-20 19:43:13] INFO: AP: 0.3671
+[2026-03-20 19:43:13] INFO: ---STD---
+[2026-03-20 19:43:13] INFO: ROC-AUC: 0.4227
+[2026-03-20 19:43:13] INFO: AP: 0.3671
+[2026-03-20 19:43:13] INFO: Experiment end
+[2026-03-20 19:43:13] INFO: Experiment Configurations <leather, poke>
+[2026-03-20 19:43:14] INFO: Experiment Configurations {
+[2026-03-20 19:43:14] INFO: baseline_configs:
+[2026-03-20 19:43:14] INFO:     text_prompt_set: class_specific
+[2026-03-20 19:43:14] INFO:     image_batch:
+[2026-03-20 19:43:14] INFO:         class_name: leather
+[2026-03-20 19:43:14] INFO:         defect_type: poke
+[2026-03-20 19:43:14] INFO:     batch_size: 18
+[2026-03-20 19:43:14] INFO:     residual_definition_type: default
+[2026-03-20 19:43:14] INFO:     timestep_strategy: TimestepStrategy.DEFAULT
+[2026-03-20 19:43:14] INFO:     timestep_percent: 1.0
+[2026-03-20 19:43:14] INFO:     total_timesteps: 1000
+[2026-03-20 19:43:14] INFO:     sample_interval: 25
+[2026-03-20 19:43:14] INFO:     is_calibrated: False
+[2026-03-20 19:43:14] INFO: }
+[2026-03-20 19:43:14] INFO: Experiment Start - Run 1/7
+[2026-03-20 19:43:17] INFO: pred_gap=0.01025528, pred_mag_uncond=0.41480428, pred_mag_cond=0.41577351, pred_gap_ratio=0.024666, guidance_scale=7.5
+[2026-03-20 19:44:41] INFO: pred_gap=0.00948661, pred_mag_uncond=0.41569158, pred_mag_cond=0.41640466, pred_gap_ratio=0.022782, guidance_scale=7.5
+[2026-03-20 19:46:06] INFO: pred_gap=0.00953020, pred_mag_uncond=0.41123807, pred_mag_cond=0.41254041, pred_gap_ratio=0.023101, guidance_scale=7.5
+[2026-03-20 19:47:30] INFO: pred_gap=0.01079020, pred_mag_uncond=0.41091260, pred_mag_cond=0.41224253, pred_gap_ratio=0.026174, guidance_scale=7.5
+[2026-03-20 19:48:55] INFO: pred_gap=0.00965638, pred_mag_uncond=0.40771425, pred_mag_cond=0.40858665, pred_gap_ratio=0.023634, guidance_scale=7.5
+[2026-03-20 19:50:20] INFO: pred_gap=0.00933265, pred_mag_uncond=0.40618771, pred_mag_cond=0.40714258, pred_gap_ratio=0.022922, guidance_scale=7.5
+[2026-03-20 19:51:44] INFO: pred_gap=0.00844648, pred_mag_uncond=0.40714705, pred_mag_cond=0.40778673, pred_gap_ratio=0.020713, guidance_scale=7.5
+[2026-03-20 19:53:09] INFO: pred_gap=0.00989318, pred_mag_uncond=0.41644675, pred_mag_cond=0.41735435, pred_gap_ratio=0.023705, guidance_scale=7.5
+[2026-03-20 19:54:33] INFO: pred_gap=0.00896387, pred_mag_uncond=0.40888155, pred_mag_cond=0.40988892, pred_gap_ratio=0.021869, guidance_scale=7.5
+[2026-03-20 19:55:55] INFO: ---Anomaly Scores---
+[2026-03-20 19:55:55] INFO: ---MSE---
+[2026-03-20 19:55:55] INFO: ROC-AUC: 0.6823
+[2026-03-20 19:55:55] INFO: AP: 0.4640
+[2026-03-20 19:55:55] INFO: ---MAX---
+[2026-03-20 19:55:55] INFO: ROC-AUC: 0.7587
+[2026-03-20 19:55:55] INFO: AP: 0.6199
+[2026-03-20 19:55:55] INFO: ---TOPK---
+[2026-03-20 19:55:55] INFO: top5_mean {
+[2026-03-20 19:55:55] INFO: ROC-AUC: 0.7396
+[2026-03-20 19:55:55] INFO: AP: 0.6356
+[2026-03-20 19:55:55] INFO: }
+[2026-03-20 19:55:55] INFO: top2_mean {
+[2026-03-20 19:55:55] INFO: ROC-AUC: 0.7587
+[2026-03-20 19:55:55] INFO: AP: 0.6681
+[2026-03-20 19:55:55] INFO: }
+[2026-03-20 19:55:55] INFO: top1_mean {
+[2026-03-20 19:55:55] INFO: ROC-AUC: 0.7656
+[2026-03-20 19:55:55] INFO: AP: 0.6980
+[2026-03-20 19:55:55] INFO: }
+[2026-03-20 19:55:55] INFO: top0.5_mean {
+[2026-03-20 19:55:55] INFO: ROC-AUC: 0.7517
+[2026-03-20 19:55:55] INFO: AP: 0.7018
+[2026-03-20 19:55:55] INFO: }
+[2026-03-20 19:55:55] INFO: top0.1_mean {
+[2026-03-20 19:55:55] INFO: ROC-AUC: 0.7899
+[2026-03-20 19:55:55] INFO: AP: 0.7680
+[2026-03-20 19:55:55] INFO: }
+[2026-03-20 19:55:55] INFO: ---VAR---
+[2026-03-20 19:55:55] INFO: ROC-AUC: 0.7101
+[2026-03-20 19:55:55] INFO: AP: 0.5683
+[2026-03-20 19:55:55] INFO: ---STD---
+[2026-03-20 19:55:55] INFO: ROC-AUC: 0.7101
+[2026-03-20 19:55:55] INFO: AP: 0.5683
+[2026-03-20 19:55:55] INFO: Experiment end
+[2026-03-20 19:55:56] INFO: Program end
