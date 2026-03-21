@@ -1,8 +1,8 @@
 
 baseline_configs:
-  text_prompt_set: class_specific
+  text_prompt_set: empty
   guidance_scale: 7.5
-  use_cfg: true
+  use_cfg: false
 
   prompt_config: experiments/detailed_prompts.json
 
@@ -14,10 +14,10 @@ baseline_configs:
   limiter: -1
     
   residual_definition_type: default
-  timestep_strategy: default
+  timestep_strategy: exponential
 
   total_timesteps: 1000
   sample_interval: 25
-  timestep_percent: 1.0
+  timestep_percent: 0.6
 
   calibration: false

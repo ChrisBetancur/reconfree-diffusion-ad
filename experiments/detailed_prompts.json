@@ -1,62 +1,62 @@
 {
-  "leather": {
-    "cond": "a photo of a flawless piece of leather with a smooth, uniform surface, consistent grain texture, and even coloring throughout",
-    "uncond": "a photo of a damaged piece of leather with visible defects such as cuts, scratches, color stains, folds, or holes on the surface"
-  },
   "bottle": {
-    "cond": "a photo of a flawless glass bottle with a clean, intact surface, uniform transparency, no cracks, chips, or contamination on the body or neck",
-    "uncond": "a photo of a defective glass bottle with visible damage such as cracks, chips, broken glass, contamination, or structural deformations on its surface"
+    "cond": "a close-up photo of a flawless bottle for inspection",
+    "uncond": "a close-up photo of a damaged bottle for inspection"
   },
   "cable": {
-    "cond": "a photo of an intact electrical cable with clean insulation, evenly spaced wires, correct color coding, and no visible damage to the outer sheath or connectors",
-    "uncond": "a photo of a damaged electrical cable with defects such as bent or missing wires, cuts in the insulation, swapped wire colors, or pinholes in the outer sheath"
+    "cond": "a close-up photo of a flawless cable for inspection",
+    "uncond": "a close-up photo of a damaged cable for inspection"
   },
   "capsule": {
-    "cond": "a photo of a perfect pharmaceutical capsule with a smooth, uniform shell, consistent coloring, clean seam line, and no deformations or surface contamination",
-    "uncond": "a photo of a defective pharmaceutical capsule with visible anomalies such as cracks, scratches, discoloration, dents, faulty seams, or contamination on its surface"
+    "cond": "a close-up photo of a flawless capsule for inspection",
+    "uncond": "a close-up photo of a damaged capsule for inspection"
   },
   "carpet": {
-    "cond": "a photo of a flawless carpet with a uniform weave pattern, consistent fiber density, even coloring, and no visible damage or foreign material embedded in its surface",
-    "uncond": "a photo of a damaged carpet with visible defects such as cuts, holes, thread pulls, color stains, or areas of inconsistent weave or matted fibers"
+    "cond": "a close-up photo of flawless carpet texture for inspection",
+    "uncond": "a close-up photo of damaged carpet texture for inspection"
   },
   "grid": {
-    "cond": "a photo of a perfect metal grid with uniformly spaced, intact wires or bars, consistent thickness, clean surface, and no deformation, bending, or missing elements",
-    "uncond": "a photo of a defective metal grid with visible anomalies such as bent wires, broken bars, holes, threading defects, or areas of inconsistent spacing"
+    "cond": "a close-up photo of a flawless grid texture for inspection",
+    "uncond": "a close-up photo of a damaged grid texture for inspection"
   },
   "hazelnut": {
-    "cond": "a photo of a flawless hazelnut with a smooth, clean shell surface, uniform brown color, consistent shape, and no visible cracks, holes, or surface contamination",
-    "uncond": "a photo of a defective hazelnut with visible damage such as cracks, holes, cuts, discoloration, surface print marks, or irregular deformations on its shell"
+    "cond": "a close-up photo of a flawless hazelnut for inspection",
+    "uncond": "a close-up photo of a damaged hazelnut for inspection"
+  },
+  "leather": {
+    "cond": "a close-up photo of flawless leather texture for inspection",
+    "uncond": "a close-up photo of damaged leather texture for inspection"
   },
   "metal_nut": {
-    "cond": "a photo of a perfect metal nut with clean, sharp edges, uniform metallic surface, correctly formed threading, consistent shape, and no scratches, dents, or deformations",
-    "uncond": "a photo of a defective metal nut with visible anomalies such as scratches, bent shape, missing threading, surface gouges, color discoloration, or structural deformation"
+    "cond": "a close-up photo of a flawless metal nut for inspection",
+    "uncond": "a close-up photo of a damaged metal nut for inspection"
   },
   "pill": {
-    "cond": "a photo of a perfect pharmaceutical pill with a smooth, uniform coating, consistent coloring, clean edges, correct shape, and no cracks, chips, or surface contamination",
-    "uncond": "a photo of a defective pharmaceutical pill with visible damage such as cracks, chips, color stains, faulty coating, contamination, or surface scratches"
+    "cond": "a close-up photo of a flawless pill for inspection",
+    "uncond": "a close-up photo of a damaged pill for inspection"
   },
   "screw": {
-    "cond": "a photo of a flawless metal screw with sharp, uniformly formed threading along the full shaft, a clean undamaged head slot, consistent metallic finish, and no bending or surface defects",
-    "uncond": "a photo of a defective metal screw with visible anomalies such as manipulated or missing threading, damaged head slot, bent shaft, surface scratches, or incorrect thread pitch"
+    "cond": "a close-up photo of a flawless screw for inspection",
+    "uncond": "a close-up photo of a damaged screw for inspection"
   },
   "tile": {
-    "cond": "a photo of a perfect ceramic tile with a smooth, uniform surface texture, consistent coloring, clean edges, and no cracks, chips, scratches, or surface contamination",
-    "uncond": "a photo of a defective ceramic tile with visible damage such as cracks, chips, rough surface patches, color stains, oil contamination, or irregular surface deformations"
+    "cond": "a close-up photo of flawless tile texture for inspection",
+    "uncond": "a close-up photo of damaged tile texture for inspection"
   },
   "toothbrush": {
-    "cond": "a photo of a flawless toothbrush with uniformly arranged intact bristles, clean handle surface, consistent coloring, and no missing, bent, or misaligned bristles",
-    "uncond": "a photo of a defective toothbrush with visible anomalies such as missing bristles, bent or misaligned tufts, discolored bristle areas, or damage to the handle surface"
+    "cond": "a close-up photo of a flawless toothbrush for inspection",
+    "uncond": "a close-up photo of a damaged toothbrush for inspection"
   },
   "transistor": {
-    "cond": "a photo of a perfect transistor component with clean, straight leads, intact and undamaged casing, correct component placement, and no visible solder defects or surface damage",
-    "uncond": "a photo of a defective transistor with visible anomalies such as bent or missing leads, damaged casing, misplaced components, surface scratches, or incorrect orientation"
+    "cond": "a close-up photo of a flawless transistor for inspection",
+    "uncond": "a close-up photo of a damaged transistor for inspection"
   },
   "wood": {
-    "cond": "a photo of a flawless wood surface with a uniform natural grain pattern, consistent coloring, smooth texture, and no scratches, holes, liquid stains, or structural damage",
-    "uncond": "a photo of a damaged wood surface with visible defects such as scratches, holes, liquid stains, discoloration, knots out of pattern, or cracks running through the grain"
+    "cond": "a close-up photo of flawless wood texture for inspection",
+    "uncond": "a close-up photo of damaged wood texture for inspection"
   },
   "zipper": {
-    "cond": "a photo of a perfect zipper with uniformly aligned teeth, intact fabric tape, consistent metallic or plastic finish, clean slider, and no broken, missing, or misaligned teeth",
-    "uncond": "a photo of a defective zipper with visible damage such as broken or missing teeth, fabric splits, rough or squeezed teeth, slider damage, or misaligned sections of the zipper"
+    "cond": "a close-up photo of a flawless zipper for inspection",
+    "uncond": "a close-up photo of a damaged zipper for inspection"
   }
 }
