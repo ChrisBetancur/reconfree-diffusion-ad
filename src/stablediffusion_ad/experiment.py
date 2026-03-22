@@ -2,7 +2,7 @@ import torch
 from PIL import Image
 import torchvision.transforms as T
 from .util import CoreLog, get_anomaly_imgs, MvtecSample, compute_median_mad, get_prompt, get_membank_imgs
-from .model import StableDiffusion_AD, ResidualDefinitionType, TimestepStrategy, TextPromptSet
+from .model import StableDiffusion_AD, ResidualDefinitionType, TimestepStrategy, TextPromptSet, generate_timestep_batch
 import yaml
 from sklearn.metrics import roc_auc_score, average_precision_score, roc_curve, precision_recall_curve
 from tqdm.auto import tqdm
@@ -182,7 +182,111 @@ class Experiment:
                 self.membank.append(feat.squeeze(0))   # store (D,) vector
 
 
-            self.membank = torch.stack(self.membank)
+            self.calibration_params["name_good"] = self.class_name
+            self.calibration_params["samples_good"] = membank_samples
+            self.calibration_params["membank_good"] = torch.stack(self.membank)
+
+            self.model.setup_calibration_params({"membank_good": self.calibration_params["membank_good"]})
+
+            self.log.info("Calibrating model...")
+
+            '''text_prompt_batch = []
+            
+            if self.text_prompt_set == "empty":
+                text_prompt_batch = [""] * len(self.calibration_params["samples_good"])
+
+            anomaly_score_map = self._generate_anomaly_score_map(
+                samples = self.calibration_params["samples_good"],
+                text_prompt_batch = text_prompt_batch,
+                micro_batch_size = 2
+            )'''
+
+            calibration_cond_prompt_batch = [self.cond_prompt_batch[0]] * len(self.calibration_params["samples_good"])
+            calibration_uncond_prompt_batch = [self.uncond_prompt_batch[0]] * len(self.calibration_params["samples_good"])
+
+            anomaly_score_map = self._generate_anomaly_score_map(
+                samples = self.calibration_params["samples_good"],
+                cond_prompt_batch=calibration_cond_prompt_batch,
+                uncond_prompt_batch=calibration_uncond_prompt_batch,
+                micro_batch_size = 2
+            )
+
+            med, mad = compute_median_mad(anomaly_score_map["mse"])
+
+            self.calibration_params["mse_median_good"] = float(med.cpu().item())
+            self.calibration_params["mse_mad_good"] = float(mad.cpu().item())
+            self.calibration_params["mse_n_good"] = int(sum(x.numel() for x in anomaly_score_map["mse"]))
+
+
+            med, mad = compute_median_mad(anomaly_score_map["max"])
+
+            self.calibration_params["max_median_good"] = float(med.cpu().item())
+            self.calibration_params["max_mad_good"] = float(mad.cpu().item())
+            self.calibration_params["max_n_good"] = int(sum(x.numel() for x in anomaly_score_map["max"]))
+
+
+            self.calibration_params["topk"] = {}
+
+            for topk_name, topk_tensor in anomaly_score_map["topk"].items():
+                med, mad = compute_median_mad(topk_tensor)
+                self.calibration_params["topk"][topk_name] = {}
+                self.calibration_params["topk"][topk_name]["median_good"] = float(med.cpu().item())
+                self.calibration_params["topk"][topk_name]["mad_good"] = float(mad.cpu().item())
+                self.calibration_params["topk"][topk_name]["n_good"] = int(sum(x.numel() for x in anomaly_score_map["topk"][topk_name]))
+            
+
+            med, mad = compute_median_mad(anomaly_score_map["var"])
+
+            self.calibration_params["var_median_good"] = float(med.cpu().item())
+            self.calibration_params["var_mad_good"] = float(mad.cpu().item())
+            self.calibration_params["var_n_good"] = int(sum(x.numel() for x in anomaly_score_map["var"]))
+
+            med, mad = compute_median_mad(anomaly_score_map["std"])
+
+            self.calibration_params["std_median_good"] = float(med.cpu().item())
+            self.calibration_params["std_mad_good"] = float(mad.cpu().item())
+            self.calibration_params["std_n_good"] = int(sum(x.numel() for x in anomaly_score_map["std"]))
+
+
+            med, mad = compute_median_mad(anomaly_score_map["clip"])
+
+            self.calibration_params["clip_median_good"] = float(med.cpu().item())
+            self.calibration_params["clip_mad_good"] = float(mad.cpu().item())
+            self.calibration_params["clip_n_good"] = int(sum(x.numel() for x in anomaly_score_map["clip"]))
+
+
+
+
+            self.log.info("Calibration params:")
+            self.log.info(f"    mse_median_good: {self.calibration_params['mse_median_good']:.6e}")
+            self.log.info(f"    mse_mad_good: {self.calibration_params['mse_mad_good']:.6e}")
+            self.log.info(f"    mse_n_good: {self.calibration_params['mse_n_good']}")
+
+            self.log.info(f"    max_median_good: {self.calibration_params['max_median_good']:.6e}")
+            self.log.info(f"    max_mad_good: {self.calibration_params['max_mad_good']:.6e}")
+            self.log.info(f"    max_n_good: {self.calibration_params['max_n_good']}")
+
+            self.log.info(f"    var_median_good: {self.calibration_params['var_median_good']:.6e}")
+            self.log.info(f"    var_mad_good: {self.calibration_params['var_mad_good']:.6e}")
+            self.log.info(f"    var_n_good: {self.calibration_params['var_n_good']}")
+
+            self.log.info(f"    std_median_good: {self.calibration_params['std_median_good']:.6e}")
+            self.log.info(f"    std_mad_good: {self.calibration_params['std_mad_good']:.6e}")
+            self.log.info(f"    std_n_good: {self.calibration_params['std_n_good']}")
+
+            self.log.info(f"    clip_median_good: {self.calibration_params['clip_median_good']:.6e}")
+            self.log.info(f"    clip_mad_good: {self.calibration_params['clip_mad_good']:.6e}")
+            self.log.info(f"    clip_n_good: {self.calibration_params['clip_n_good']}")
+
+            if "topk" in self.calibration_params:
+                self.log.info("    topk:")
+                for topk_name, params in self.calibration_params["topk"].items():
+                    self.log.info(f"        {topk_name}:")
+                    self.log.info(f"            median_good: {params['median_good']:.6e}")
+                    self.log.info(f"            mad_good: {params['mad_good']:.6e}")
+                    self.log.info(f"            n_good: {params['n_good']}")
+
+            self.model.setup_calibration_params(self.calibration_params)
 
             self.calibration_done = True
             
@@ -360,12 +464,12 @@ class Experiment:
                 use_cfg = self.use_cfg,
                 clip_model=self.clip_model if self.is_calibrated else None,
                 clip_preprocess=self.clip_preprocess if self.is_calibrated else None,
-                membank = self.membank
             )
         else:
             anomaly_score_map = {
                 "mse": [], "max": [], "var": [], "std": [],
                 "topk": {},
+                "clip": [],
                 "mse_clip": [], "max_clip": [], "var_clip": [], "std_clip": [],
                 "topk_clip": {}
             }
@@ -413,7 +517,6 @@ class Experiment:
                         use_cfg = self.use_cfg,
                         clip_model=self.clip_model if self.is_calibrated else None,
                         clip_preprocess=self.clip_preprocess if self.is_calibrated else None,
-                        membank = self.membank,
                         show_progress=False,
                         progress_cb=cb
                     )
@@ -429,8 +532,9 @@ class Experiment:
 
                     anomaly_score_map["var"].extend([s.detach().cpu() for s in scores["var"]])
                     anomaly_score_map["std"].extend([s.detach().cpu() for s in scores["std"]])
-
+                    
                     if self.is_calibrated:
+                        anomaly_score_map["clip"].extend([s.detach().cpu() for s in scores["clip"]])
                         anomaly_score_map["mse_clip"].extend([s.detach().cpu() for s in scores["mse_clip"]])
                         anomaly_score_map["max_clip"].extend([s.detach().cpu() for s in scores["max_clip"]])
                         
@@ -439,7 +543,7 @@ class Experiment:
                                 anomaly_score_map["topk_clip"][topk_name] = []
                             anomaly_score_map["topk_clip"][topk_name].extend([s.detach().cpu() for s in topk_tensor])
 
-                        anomaly_score_map["var_clip"].extend([s.detach().cpu() for s in scores["var"]])
+                        anomaly_score_map["var_clip"].extend([s.detach().cpu() for s in scores["var_clip"]])
                         anomaly_score_map["std_clip"].extend([s.detach().cpu() for s in scores["std_clip"]])
 
 

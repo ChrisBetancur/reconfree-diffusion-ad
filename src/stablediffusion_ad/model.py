@@ -179,11 +179,6 @@ class StableDiffusion_AD:
 
 
 
-        msg = f"Unknown timestep_strategy: {timestep_strategy!r}"
-        self.log.error(msg)
-        raise ValueError(msg)
-
-
     def _extract_images(self, mvtec_samples: list):
         img_batch = []
         for sample in mvtec_samples:
@@ -207,7 +202,6 @@ class StableDiffusion_AD:
         sample_interval: int,
         guidance_scale: float = 1.0,
         use_cfg: bool = False,
-        membank: list = None,
         clip_model=None,
         clip_preprocess=None,
         progress_cb=None, 
@@ -366,13 +360,13 @@ class StableDiffusion_AD:
         gc.collect()
 
         # compute similarity
-        if len(membank) > 0:
+        if self.use_calibration_params and self.calibration_params.get("membank_good") is not None:
             with torch.no_grad():
                 clip_feats = clip_model.encode_image(
                     torch.stack([clip_preprocess(s.image) for s in mvtec_samples]).to(self.torch_device)
                 )
                 clip_feats = F.normalize(clip_feats.float(), dim=-1)          # (B, D)
-                bank = F.normalize(membank.float(), dim=-1).to(self.torch_device)  # (N, D)
+                bank = F.normalize(self.calibration_params["membank_good"].float(), dim=-1).to(self.torch_device)  # (N, D)
                 sims = clip_feats @ bank.T                                    # (B, N)
                 clip_scores = 1.0 - sims.max(dim=1).values                   # (B,)  low=normal, high=anomalous
 
@@ -512,18 +506,28 @@ class StableDiffusion_AD:
 
         anomaly_score_map["mse"] /= len(timesteps)
 
-        if "clip" in anomaly_score_map:
-            clip_norm = normalize(anomaly_score_map["clip"])
+        if "clip" in anomaly_score_map and "clip_median_good" in self.calibration_params:
+            def _robust_norm(tensor, key):
+                median = self.calibration_params[f"{key}_median_good"]
+                mad    = self.calibration_params[f"{key}_mad_good"]
+                z = (tensor - median) / (mad + 1e-8)
+                return torch.tanh(z / 3.0)
 
-            anomaly_score_map["mse_clip"]   = normalize(anomaly_score_map["mse"]) + clip_norm
-            anomaly_score_map["max_clip"]   = normalize(anomaly_score_map["max"]) + clip_norm
-            anomaly_score_map["var_clip"]   = normalize(anomaly_score_map["var"]) + clip_norm
-            anomaly_score_map["std_clip"]   = normalize(anomaly_score_map["std"]) + clip_norm
+            clip_norm = _robust_norm(anomaly_score_map["clip"], "clip")
+
+            anomaly_score_map["mse_clip"] = 0.5 * _robust_norm(anomaly_score_map["mse"], "mse") + 0.5 * clip_norm
+            anomaly_score_map["max_clip"] = 0.5 * _robust_norm(anomaly_score_map["max"], "max") + 0.5 * clip_norm
+            anomaly_score_map["var_clip"] = 0.5 * _robust_norm(anomaly_score_map["var"], "var") + 0.5 * clip_norm
+            anomaly_score_map["std_clip"] = 0.5 * _robust_norm(anomaly_score_map["std"], "std") + 0.5 * clip_norm
 
             anomaly_score_map["topk_clip"] = {
-                key: normalize(anomaly_score_map["topk"][key]) + clip_norm
+                key: 0.5 * torch.tanh(
+                    (anomaly_score_map["topk"][key] - self.calibration_params["topk"][key]["median_good"])
+                    / (self.calibration_params["topk"][key]["mad_good"] + 1e-8)
+                    / 3.0
+                ) + 0.5 * clip_norm
                 for key in topk_ratios
-    }
+            }
 
 
 
