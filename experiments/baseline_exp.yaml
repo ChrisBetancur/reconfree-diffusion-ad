@@ -14,16 +14,16 @@ baseline_configs:
   limiter: -1
 
   patching:
-    patching_enabled: true
-    patch_size: 64
-    patch_stride: 32
-    patch_aggregation: max
+    patching_enabled: false
+    patch_size: 16
+    patch_stride: 8
+    patch_aggregation: mean
     
   residual_definition_type: default
-  timestep_strategy: exponential
+  timestep_strategy: default
 
-  total_timesteps: 1000
+  total_timesteps: 2000
   sample_interval: 25
-  timestep_percent: 0.6
+  timestep_percent: 1.0
 
   calibration: false

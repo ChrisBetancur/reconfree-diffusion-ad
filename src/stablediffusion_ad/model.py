@@ -385,22 +385,40 @@ class StableDiffusion_AD:
         n_patches: int,
     ) -> torch.Tensor:
         if patch_scores.ndim == 1:
+            scores = patch_scores.view(B, n_patches)   # [B, N_patches]
+
             if self.patch_aggregation == "max":
-                return patch_scores.view(B, n_patches).max(dim=1).values
+                return scores.max(dim=1).values
+            elif self.patch_aggregation == "mean":
+                return scores.mean(dim=1)
             else:
-                self.log.error(f"Invalid patch_aggregation type for 1D patch_scores: {self.patch_aggregation}")
-                raise ValueError(f"Invalid patch_aggregation type for 1D patch_scores: {self.patch_aggregation}")
+                self.log.error(
+                    f"Invalid patch_aggregation type for 1D patch_scores: {self.patch_aggregation}"
+                )
+                raise ValueError(
+                    f"Invalid patch_aggregation type for 1D patch_scores: {self.patch_aggregation}"
+                )
 
         # 2-D case (e.g. top-k values)
-        scores = patch_scores.reshape(B, n_patches, -1)           # [B, N, K]
-        return scores.mean(dim=(1, 2)) if self.patch_aggregation == "mean" else scores.max(1).values.mean(1)
+        scores = patch_scores.reshape(B, n_patches, -1)   # [B, N, K]
+
+        if self.patch_aggregation == "mean":
+            return scores.mean(dim=(1, 2))
+        elif self.patch_aggregation == "max":
+            return scores.max(dim=1).values.mean(dim=1)
+        else:
+            self.log.error(
+                f"Invalid patch_aggregation type: {self.patch_aggregation}"
+            )
+            raise ValueError(
+                f"Invalid patch_aggregation type: {self.patch_aggregation}"
+            )
 
     def compute_anomaly_scores(
         self,
         mvtec_samples: MvtecSample,
         cond_prompt_batch: list,
         uncond_prompt_batch: list,
-        residualDefinitionType: ResidualDefinitionType,
         timestep_strategy: TimestepStrategy,
         timestep_percent: float,
         total_timesteps: int,
@@ -508,7 +526,7 @@ class StableDiffusion_AD:
             latents = self.pipe.scheduler.add_noise(original_latents, noise, t_batch)
             latent_model_input = self.pipe.scheduler.scale_model_input(latents, t_batch)
 
-            # predict the noise residual and ensures we dont do backward_propagationa nd optimization
+            # predict the noise residual and ensures we dont do backward_propagationa and optimization
             with torch.inference_mode():
                 if use_cfg:
                     latent_model_input_cfg = torch.cat([latent_model_input, latent_model_input], dim=0)

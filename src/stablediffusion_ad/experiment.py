@@ -34,12 +34,7 @@ def load_png_to_vae_input_tensor(
     return x  # ready to feed into pipe.vae.encode(x)
 
 
-def compute_seperation_perf(self, y_true, y_score):
-    auc = roc_auc_score(y_true, y_score)
-    auc_inv = roc_auc_score(y_true, -y_score)
-    best = max(auc, auc_inv)
 
-    return best
 
     
 
@@ -332,9 +327,51 @@ class Experiment:
 
         roc_auc = roc_auc_score(y_true, y_score)
         ap = average_precision_score(y_true, y_score)
-                
+
+        # Diagnostic only: check whether the ranking is inverted
+        roc_auc_flipped = roc_auc_score(y_true, -y_score)
+        ap_flipped = average_precision_score(y_true, -y_score)
+
         self.log.info(f"ROC-AUC: {roc_auc:.4f}")
         self.log.info(f"AP: {ap:.4f}")
+
+        suspicious_inversion = roc_auc < 0.5 and roc_auc_flipped > 0.8
+        catastrophic_failure = roc_auc < 0.2
+
+        if suspicious_inversion or catastrophic_failure:
+            good_scores = [t.detach().cpu().item() for t in anomaly_score.get("good", [])]
+
+            defect_scores = []
+            for k, v in anomaly_score.items():
+                if k != "good":
+                    defect_scores.extend([t.detach().cpu().item() for t in v])
+
+            self.log.info(f"[diagnostic] ROC-AUC (score sign flipped): {roc_auc_flipped:.4f}")
+            self.log.info(f"[diagnostic] AP (score sign flipped): {ap_flipped:.4f}")
+
+            if len(good_scores) > 0:
+                self.log.info(
+                    f"[diagnostic] good scores: n={len(good_scores)}, "
+                    f"mean={np.mean(good_scores):.4f}, median={np.median(good_scores):.4f}, "
+                    f"min={np.min(good_scores):.4f}, max={np.max(good_scores):.4f}"
+                )
+
+            if len(defect_scores) > 0:
+                self.log.info(
+                    f"[diagnostic] defect scores: n={len(defect_scores)}, "
+                    f"mean={np.mean(defect_scores):.4f}, median={np.median(defect_scores):.4f}, "
+                    f"min={np.min(defect_scores):.4f}, max={np.max(defect_scores):.4f}"
+                )
+
+            if suspicious_inversion:
+                self.log.warning(
+                    "Possible score inversion detected: raw ROC-AUC is low, "
+                    "but flipped-score ROC-AUC is high."
+                )
+            elif catastrophic_failure:
+                self.log.warning(
+                    "Catastrophic separation failure detected: ROC-AUC is very low."
+                )
 
         if defect_type not in self.roc_auc_score_hist:
             self.roc_auc_score_hist[defect_type] = {}
@@ -479,7 +516,6 @@ class Experiment:
                 mvtec_samples=samples,
                 cond_prompt_batch=cond_prompt_batch,
                 uncond_prompt_batch=uncond_prompt_batch,
-                residualDefinitionType=self.residual_definition_type,
                 timestep_strategy=self.timestep_strategy,
                 timestep_percent = self.timestep_percent,
                 total_timesteps = self.total_timesteps,
@@ -505,17 +541,23 @@ class Experiment:
             n = len(samples)
             num_chunks = math.ceil(n / micro_batch_size)
 
+            T = int(getattr(self.model.pipe.scheduler.config, "num_train_timesteps", self.total_timesteps))
+            safe_max = min(self.total_timesteps, T) - 1  # never exceed scheduler range
+
             timesteps = generate_timestep_batch(
                 timestep_strategy=self.timestep_strategy,
-                max_timesteps=self.total_timesteps - 1,
+                max_timesteps=safe_max,
                 sample_interval=self.sample_interval,
-                timestep_percent=self.timestep_percent
+                timestep_percent=self.timestep_percent,
             )
+
+            
             
             '''steps_per_chunk = len(range(self.sample_interval // 2, self.total_timesteps, self.sample_interval))
             total = num_chunks * steps_per_chunk'''
             steps_per_chunk = len(timesteps)
             total = num_chunks * steps_per_chunk
+
 
             with tqdm(total=total, desc="Experiment", unit="step") as pbar:
                 for i in range(0, len(samples), micro_batch_size):
@@ -530,10 +572,9 @@ class Experiment:
                         mvtec_samples=sample_chunk,
                         cond_prompt_batch=cond_prompt_chunk,
                         uncond_prompt_batch=uncond_prompt_chunk,
-                        residualDefinitionType=self.residual_definition_type,
                         timestep_strategy=self.timestep_strategy,
                         timestep_percent = self.timestep_percent,
-                        total_timesteps=self.total_timesteps,
+                        total_timesteps=safe_max + 1,
                         sample_interval=self.sample_interval,
                         guidance_scale = self.guidance_scale,
                         use_cfg = self.use_cfg,

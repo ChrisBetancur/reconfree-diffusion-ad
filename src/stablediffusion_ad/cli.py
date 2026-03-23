@@ -8,248 +8,93 @@ import gc
 PROJECT_ROOT = Path(__file__).resolve().parents[2]   # .../project/
 CONFIG_PATH = PROJECT_ROOT / "config.yaml"
 
+MVTec_DEFECTS = {
+    "bottle": ["good", "broken_large", "broken_small", "contamination"],
+    "cable": ["good", "bent_wire", "cable_swap", "combined", "cut_inner_insulation", "cut_outer_insulation", "missing_cable", "missing_wire", "poke_insulation"],
+    "capsule": ["good", "crack", "faulty_imprint", "poke", "scratch", "squeeze"],
+    "carpet": ["good", "color", "cut", "hole", "metal_contamination", "thread"],
+    "grid": ["good", "bent", "broken", "glue", "metal_contamination", "thread"],
+    "hazelnut": ["good", "crack", "cut", "hole", "print"],
+    "leather": ["good", "color", "cut", "fold", "glue", "poke"],
+    "metal_nut": ["good", "bent", "color", "flip", "scratch"],
+    "pill": ["good", "color", "combined", "contamination", "crack", "faulty_imprint", "pill_type", "scratch"],
+    "screw": ["good", "manipulated_front", "scratch_head", "scratch_neck", "thread_side", "thread_top"],
+    "tile": ["good", "crack", "glue_strip", "gray_stroke", "oil", "rough"],
+    "toothbrush": ["good", "defective"],
+    "transistor": ["good", "bent_lead", "cut_lead", "damaged_case", "misplaced"],
+    "wood": ["good", "color", "combined", "hole", "liquid", "scratch"],
+    "zipper": ["good", "broken_teeth", "combined", "fabric_border", "fabric_interior", "rough", "split_teeth", "squeezed_teeth"],
+}
+
+def run_mvtec_class(
+    log,
+    config_path: str,
+    exp_yaml_path: str,
+    class_name: str,
+    batch_size: int = 1,
+    runs_per_defect: int = 1,
+    defect_types: list[str] | None = None,
+    write_history: bool = True,
+    measure_performance: bool = True,
+) -> None:
+    if class_name not in MVTec_DEFECTS:
+        raise ValueError(
+            f"Unknown class '{class_name}'. Valid classes: {sorted(MVTec_DEFECTS.keys())}"
+        )
+
+    selected_defects = defect_types if defect_types is not None else MVTec_DEFECTS[class_name]
+
+    invalid = [d for d in selected_defects if d not in MVTec_DEFECTS[class_name]]
+    if invalid:
+        raise ValueError(
+            f"Invalid defect types for class '{class_name}': {invalid}. "
+            f"Valid defect types: {MVTec_DEFECTS[class_name]}"
+        )
+
+    exp = Experiment(log, config_path, class_name)
+
+    try:
+        for defect in selected_defects:
+            log.info(
+                f"Running class='{class_name}', defect='{defect}', runs={runs_per_defect}"
+            )
+            exp.configure_exp(exp_yaml_path, defect)
+            for i in range(runs_per_defect):
+                exp.run_experiment(batch_size)
+
+        if write_history:
+            exp.write_roc_auc_score_history()
+
+        if measure_performance:
+            exp.measure_performance()
+
+    finally:
+        del exp
+        gc.collect()
+        torch.cuda.empty_cache()
+        torch.cuda.ipc_collect()
+
 
 def main() -> int:
     log = CoreLog("log.txt", flush=True, mode="w")
     try:
         log.info("Program start")
-        
-        '''model = StableDiffusion_AD(log)
-        model.configure_ad("config.yaml")
 
-        image_test_batch = get_imgs("bottle", "broken_large", 3)  # one None in the batch
-        # print(image_test_batch)
-
-
-        text_prompt_batch = ["", 
-        "", 
-        ""]
-
-        # Pick whatever size you want here
-        image_W, image_H = 512, 512
-
-        anomaly_score_map = model.compute_anomaly_scores(
-            image_test_batch=image_test_batch,
-            image_W=image_W,
-            image_H=image_H,
-            text_prompt_batch=text_prompt_batch,
-            guidance_scale=7.5,
-            residualDefinitionType=ResidualDefinitionType.DEFAULT,
-            timestep_strategy=TimestepStrategy.DEFAULT,
-            num_inference_steps=10
-        )
-
-        print("Anomalic: ", anomaly_score_map)
-
-        image_test_batch = get_imgs("bottle", "good", 3)  # one None in the batch
-        # print(image_test_batch)
-
-
-        text_prompt_batch = ["", 
-        "", 
-        ""]
-
-
-        # Pick whatever size you want here
-        image_W, image_H = 512, 512
-
-        anomaly_score_map = model.compute_anomaly_scores(
-            image_test_batch=image_test_batch,
-            image_W=image_W,
-            image_H=image_H,
-            text_prompt_batch=text_prompt_batch,
-            guidance_scale=7.5,
-            residualDefinitionType=ResidualDefinitionType.DEFAULT,
-            timestep_strategy=TimestepStrategy.DEFAULT,
-            num_inference_steps=10
-        )
-
-        print("Good: ", anomaly_score_map)'''
-
-        '''model.test_func(
-            image_test_batch=image_test_batch,
-            image_W=image_W,
-            image_H=image_H,
-            text_prompt_batch=text_prompt_batch,
-            guidance_scale=7.5,
-            residualDefinitionType=ResidualDefinitionType.DEFAULT,
-            timestep_strategy=TimestepStrategy.DEFAULT,
-            num_inference_steps=25
-        )'''
-
-        # bottle
-        '''exp = Experiment(log, "config.yaml", "bottle")
-        exp.configure_exp("experiments/baseline_exp.yaml", "good");          exp.run_experiment()
-        exp.configure_exp("experiments/baseline_exp.yaml", "broken_large");  exp.run_experiment()
-        exp.configure_exp("experiments/baseline_exp.yaml", "broken_small");  exp.run_experiment()
-        exp.configure_exp("experiments/baseline_exp.yaml", "contamination"); exp.run_experiment()
-        exp.measure_performance()'''
-
-        # cable
-        '''exp = Experiment(log, "config.yaml", "cable")
-        exp.configure_exp("experiments/baseline_exp.yaml", "good");                 exp.run_experiment(2)
-        exp.configure_exp("experiments/baseline_exp.yaml", "bent_wire");            exp.run_experiment(2)
-        exp.configure_exp("experiments/baseline_exp.yaml", "cable_swap");           exp.run_experiment(2)
-        exp.configure_exp("experiments/baseline_exp.yaml", "combined");             exp.run_experiment(2)
-        exp.configure_exp("experiments/baseline_exp.yaml", "cut_inner_insulation"); exp.run_experiment(2)
-        exp.configure_exp("experiments/baseline_exp.yaml", "cut_outer_insulation"); exp.run_experiment(2)
-        exp.configure_exp("experiments/baseline_exp.yaml", "missing_cable");        exp.run_experiment(2)
-        exp.configure_exp("experiments/baseline_exp.yaml", "missing_wire");         exp.run_experiment(2)
-        exp.configure_exp("experiments/baseline_exp.yaml", "poke_insulation");      exp.run_experiment(2)
-        exp.measure_performance()'''
-
-        # capsule
-        '''exp = Experiment(log, "config.yaml", "capsule")
-        exp.configure_exp("experiments/baseline_exp.yaml", "good");           exp.run_experiment()
-        exp.configure_exp("experiments/baseline_exp.yaml", "crack");          exp.run_experiment()
-        exp.configure_exp("experiments/baseline_exp.yaml", "faulty_imprint"); exp.run_experiment()
-        exp.configure_exp("experiments/baseline_exp.yaml", "poke");           exp.run_experiment()
-        exp.configure_exp("experiments/baseline_exp.yaml", "scratch");        exp.run_experiment()
-        exp.configure_exp("experiments/baseline_exp.yaml", "squeeze");        exp.run_experiment()
-        exp.measure_performance()'''
-
-        # carpet
-        '''exp = Experiment(log, "config.yaml", "carpet")
-        exp.configure_exp("experiments/baseline_exp.yaml", "good");                exp.run_experiment()
-        exp.configure_exp("experiments/baseline_exp.yaml", "color");               exp.run_experiment()
-        exp.configure_exp("experiments/baseline_exp.yaml", "cut");                 exp.run_experiment()
-        exp.configure_exp("experiments/baseline_exp.yaml", "hole");                exp.run_experiment()
-        exp.configure_exp("experiments/baseline_exp.yaml", "metal_contamination"); exp.run_experiment()
-        exp.configure_exp("experiments/baseline_exp.yaml", "thread");              exp.run_experiment()
-        exp.measure_performance()'''
-
-        # grid
-        '''exp = Experiment(log, "config.yaml", "grid")
-        exp.configure_exp("experiments/baseline_exp.yaml", "good");                exp.run_experiment()
-        exp.configure_exp("experiments/baseline_exp.yaml", "bent");                exp.run_experiment()
-        exp.configure_exp("experiments/baseline_exp.yaml", "broken");              exp.run_experiment()
-        exp.configure_exp("experiments/baseline_exp.yaml", "glue");                exp.run_experiment()
-        exp.configure_exp("experiments/baseline_exp.yaml", "metal_contamination"); exp.run_experiment()
-        exp.configure_exp("experiments/baseline_exp.yaml", "thread");              exp.run_experiment()
-        exp.measure_performance()'''
-
-        # hazelnut
-        '''exp = Experiment(log, "config.yaml", "hazelnut")
-        exp.configure_exp("experiments/baseline_exp.yaml", "good");  exp.run_experiment(2)
-        exp.configure_exp("experiments/baseline_exp.yaml", "crack"); exp.run_experiment(2)
-        exp.configure_exp("experiments/baseline_exp.yaml", "cut");   exp.run_experiment(2)
-        exp.configure_exp("experiments/baseline_exp.yaml", "hole");  exp.run_experiment(2)
-        exp.configure_exp("experiments/baseline_exp.yaml", "print"); exp.run_experiment(2)
-        exp.measure_performance()'''
-
-        # leather
-        '''exp = Experiment(log, "config.yaml", "leather")
-        exp.configure_exp("experiments/baseline_exp.yaml", "good"); exp.run_experiment(2)
-        exp.configure_exp("experiments/baseline_exp.yaml", "color"); exp.run_experiment(2)
-        exp.configure_exp("experiments/baseline_exp.yaml", "cut");   exp.run_experiment(2)
-        exp.configure_exp("experiments/baseline_exp.yaml", "fold");  exp.run_experiment(2)
-        exp.configure_exp("experiments/baseline_exp.yaml", "glue");  exp.run_experiment(2)
-        exp.configure_exp("experiments/baseline_exp.yaml", "poke");  exp.run_experiment(2)
-
-        exp.write_roc_auc_score_history()'''
-        #exp.measure_performance()
-
-        # metal_nut
-        exp = Experiment(log, "config.yaml", "metal_nut")
-        exp.configure_exp("experiments/baseline_exp.yaml", "good");    exp.run_experiment(2)
-        exp.configure_exp("experiments/baseline_exp.yaml", "bent");    exp.run_experiment(2)
-        '''exp.run_experiment(2)
-        exp.run_experiment(2)
-        exp.run_experiment(2)
-        exp.run_experiment(2)
-        exp.configure_exp("experiments/baseline_exp.yaml", "color");   exp.run_experiment(2)
-        exp.run_experiment(2)
-        exp.run_experiment(2)
-        exp.run_experiment(2)
-        exp.run_experiment(2)
-        exp.configure_exp("experiments/baseline_exp.yaml", "flip");    exp.run_experiment(2)
-        exp.run_experiment(2)
-        exp.run_experiment(2)
-        exp.run_experiment(2)
-        exp.run_experiment(2)
-        exp.configure_exp("experiments/baseline_exp.yaml", "scratch"); exp.run_experiment(2)
-        exp.run_experiment(2)
-        exp.run_experiment(2)
-        exp.run_experiment(2)
-        exp.run_experiment(2)'''
-
-        exp.write_roc_auc_score_history()
-
-        exp.measure_performance()
-
-        # pill
-        '''exp = Experiment(log, "config.yaml", "pill")
-        exp.configure_exp("experiments/baseline_exp.yaml", "good");           exp.run_experiment(2)
-        exp.configure_exp("experiments/baseline_exp.yaml", "color");          exp.run_experiment(2)
-        exp.configure_exp("experiments/baseline_exp.yaml", "combined");       exp.run_experiment(2)
-        exp.configure_exp("experiments/baseline_exp.yaml", "contamination");  exp.run_experiment(2)
-        exp.configure_exp("experiments/baseline_exp.yaml", "crack");          exp.run_experiment(2)
-        exp.configure_exp("experiments/baseline_exp.yaml", "faulty_imprint"); exp.run_experiment(2)
-        exp.configure_exp("experiments/baseline_exp.yaml", "pill_type");      exp.run_experiment(2)
-        exp.configure_exp("experiments/baseline_exp.yaml", "scratch");        exp.run_experiment(2)
-        exp.measure_performance()'''
-
-        # screw
-        '''exp = Experiment(log, "config.yaml", "screw")
-        exp.configure_exp("experiments/baseline_exp.yaml", "good");              exp.run_experiment(2)
-        exp.configure_exp("experiments/baseline_exp.yaml", "manipulated_front"); exp.run_experiment(2)
-        exp.configure_exp("experiments/baseline_exp.yaml", "scratch_head");      exp.run_experiment(2)
-        exp.configure_exp("experiments/baseline_exp.yaml", "scratch_neck");      exp.run_experiment(2)
-        exp.configure_exp("experiments/baseline_exp.yaml", "thread_side");       exp.run_experiment(2)
-        exp.configure_exp("experiments/baseline_exp.yaml", "thread_top");        exp.run_experiment(2)
-        exp.measure_performance()'''
-
-        # tile
-        '''exp = Experiment(log, "config.yaml", "tile")
-        exp.configure_exp("experiments/baseline_exp.yaml", "good");       exp.run_experiment(2)
-        exp.configure_exp("experiments/baseline_exp.yaml", "crack");      exp.run_experiment(2)
-        exp.configure_exp("experiments/baseline_exp.yaml", "glue_strip"); exp.run_experiment(2)
-        exp.configure_exp("experiments/baseline_exp.yaml", "gray_stroke");exp.run_experiment(2)
-        exp.configure_exp("experiments/baseline_exp.yaml", "oil");        exp.run_experiment(2)
-        exp.configure_exp("experiments/baseline_exp.yaml", "rough");      exp.run_experiment(2)
-        exp.measure_performance()'''
-
-        # toothbrush
-        '''exp = Experiment(log, "config.yaml", "toothbrush")
-        exp.configure_exp("experiments/baseline_exp.yaml", "good");      exp.run_experiment(2)
-        exp.configure_exp("experiments/baseline_exp.yaml", "defective"); exp.run_experiment(2)
-        exp.measure_performance()'''
-
-        # transistor
-        '''exp = Experiment(log, "config.yaml", "transistor")
-        exp.configure_exp("experiments/baseline_exp.yaml", "good");         exp.run_experiment(2)
-        exp.configure_exp("experiments/baseline_exp.yaml", "bent_lead");    exp.run_experiment(2)
-        exp.configure_exp("experiments/baseline_exp.yaml", "cut_lead");     exp.run_experiment(2)
-        exp.configure_exp("experiments/baseline_exp.yaml", "damaged_case"); exp.run_experiment(2)
-        exp.configure_exp("experiments/baseline_exp.yaml", "misplaced");    exp.run_experiment(2)
-        exp.measure_performance()'''
-
-        # wood
-        '''exp = Experiment(log, "config.yaml", "wood")
-        exp.configure_exp("experiments/baseline_exp.yaml", "good");     exp.run_experiment()
-        exp.configure_exp("experiments/baseline_exp.yaml", "color");    exp.run_experiment()
-        exp.configure_exp("experiments/baseline_exp.yaml", "combined"); exp.run_experiment()
-        exp.configure_exp("experiments/baseline_exp.yaml", "hole");     exp.run_experiment()
-        exp.configure_exp("experiments/baseline_exp.yaml", "liquid");   exp.run_experiment()
-        exp.configure_exp("experiments/baseline_exp.yaml", "scratch");  exp.run_experiment()
-        exp.measure_performance()'''
-        
-        # zipper
-        '''exp = Experiment(log, "config.yaml", "zipper")
-        exp.configure_exp("experiments/baseline_exp.yaml", "good");          exp.run_experiment(2)
-        exp.configure_exp("experiments/baseline_exp.yaml", "broken_teeth");  exp.run_experiment(2)
-        exp.configure_exp("experiments/baseline_exp.yaml", "combined");      exp.run_experiment(2)
-        exp.configure_exp("experiments/baseline_exp.yaml", "fabric_border"); exp.run_experiment(2)
-        exp.configure_exp("experiments/baseline_exp.yaml", "fabric_interior"); exp.run_experiment(2)
-        exp.configure_exp("experiments/baseline_exp.yaml", "rough");         exp.run_experiment(2)
-        exp.configure_exp("experiments/baseline_exp.yaml", "split_teeth");   exp.run_experiment(2)
-        exp.configure_exp("experiments/baseline_exp.yaml", "squeezed_teeth");exp.run_experiment(2)
-        exp.measure_performance()'''
-
-        del exp
-        gc.collect()
-        torch.cuda.empty_cache()
-        torch.cuda.ipc_collect() 
+        #run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/baseline_exp.yaml", class_name="bottle", batch_size=2, runs_per_defect=7, write_history=True, measure_performance=True)
+        run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/baseline_exp.yaml", class_name="cable", batch_size=2, runs_per_defect=7, write_history=True, measure_performance=True)
+        '''run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/baseline_exp.yaml", class_name="capsule", batch_size=2, runs_per_defect=7, write_history=True, measure_performance=True)
+        run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/baseline_exp.yaml", class_name="carpet", batch_size=2, runs_per_defect=7, write_history=True, measure_performance=True)
+        run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/baseline_exp.yaml", class_name="grid", batch_size=2, runs_per_defect=7, write_history=True, measure_performance=True)
+        run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/baseline_exp.yaml", class_name="hazelnut", batch_size=2, runs_per_defect=7, write_history=True, measure_performance=True)
+        run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/baseline_exp.yaml", class_name="leather", batch_size=2, runs_per_defect=7, write_history=True, measure_performance=True)
+        run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/baseline_exp.yaml", class_name="metal_nut", batch_size=2, runs_per_defect=7, write_history=True, measure_performance=True)
+        run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/baseline_exp.yaml", class_name="pill", batch_size=2, runs_per_defect=7, write_history=True, measure_performance=True)
+        run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/baseline_exp.yaml", class_name="screw", batch_size=2, runs_per_defect=7, write_history=True, measure_performance=True)
+        run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/baseline_exp.yaml", class_name="tile", batch_size=2, runs_per_defect=7, write_history=True, measure_performance=True)
+        run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/baseline_exp.yaml", class_name="toothbrush", batch_size=2, runs_per_defect=7, write_history=True, measure_performance=True)
+        run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/baseline_exp.yaml", class_name="transistor", batch_size=2, runs_per_defect=7, write_history=True, measure_performance=True)
+        run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/baseline_exp.yaml", class_name="wood", batch_size=2, runs_per_defect=7, write_history=True, measure_performance=True)
+        run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/baseline_exp.yaml", class_name="zipper", batch_size=2, runs_per_defect=7, write_history=True, measure_performance=True)'''
 
 
 
