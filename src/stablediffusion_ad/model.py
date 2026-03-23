@@ -186,50 +186,56 @@ class StableDiffusion_AD:
 
         return img_batch
 
-   
-        
-    def compute_anomaly_scores(
+    def set_patching(
         self,
-        mvtec_samples: MvtecSample, 
-        image_W: int, 
-        image_H: int,
+        enabled: bool,
+        patch_size: int | None = None,
+        patch_stride: int | None = None,
+        aggregation: str = "mean",
+    ) -> None:
+        self.patching_enabled = enabled
+
+        if not enabled:
+            self.patch_size = None
+            self.patch_stride = None
+            self.patch_aggregation = "mean"
+            return
+
+        if patch_size is None or patch_stride is None:
+            raise ValueError("patch_size and patch_stride must be provided when patching is enabled")
+
+        if patch_size <= 0 or patch_stride <= 0:
+            raise ValueError("patch_size and patch_stride must be > 0")
+
+        if aggregation not in {"mean", "max"}:
+            raise ValueError("aggregation must be one of {'mean', 'max'}")
+
+        self.patch_size = patch_size
+        self.patch_stride = patch_stride
+        self.patch_aggregation = aggregation
+
+    def _setup_generator(self) -> None:
+        if self.seed != "-1":
+            if isinstance(self.seed, list):
+                if self.k_run >= len(self.seed):
+                    raise RuntimeError(
+                        f"Exceeded number of seeds defined in config file "
+                        f"(Max number of runs defined {len(self.seed)})"
+                    )
+                curr_seed = self.seed[self.k_run]
+                self.generator = torch.Generator(device=self.torch_device).manual_seed(curr_seed)
+            else:
+                self.generator = torch.Generator(device=self.torch_device).manual_seed(self.seed)
+        else:
+            self.generator = torch.Generator(device=self.torch_device)
+
+    def _encode_text_prompts(
+        self,
         cond_prompt_batch: list,
         uncond_prompt_batch: list,
-        residualDefinitionType: ResidualDefinitionType,
-        timestep_strategy: TimestepStrategy,
-        timestep_percent: float,
-        total_timesteps: int,
-        sample_interval: int,
-        guidance_scale: float = 1.0,
-        use_cfg: bool = False,
-        clip_model=None,
-        clip_preprocess=None,
-        progress_cb=None, 
-        show_progress=True
-    )->torch.Tensor:
-        '''self.log.info(f"image_W: {image_W}")
-        self.log.info(f"image_H: {image_H}")
-        self.log.info(f"residualDefinitionType: {residualDefinitionType}")'''
-
-        if len(mvtec_samples) != len(cond_prompt_batch):
-            self.log.error(
-                f"Batch Shape Mismatch, mvtec_samples.size={len(mvtec_samples)} "
-                f"does not match cond_prompt_batch.size={len(cond_prompt_batch)}"
-            )
-            raise RuntimeError(f"Batch Shape Mismatch, mvtec_samples.size={len(mvtec_samples)} does not match cond_prompt_batch.size={len(cond_prompt_batch)}")
-        
-        if use_cfg and len(mvtec_samples) != len(uncond_prompt_batch):
-            self.log.error(
-                f"Batch Shape Mismatch, mvtec_samples.size={len(mvtec_samples)} "
-                f"does not match uncond_prompt_batch.size={len(uncond_prompt_batch)}"
-            )
-            raise RuntimeError(f"Batch Shape Mismatch for uncond_prompt_batch")
-        
-
-
+        use_cfg: bool,
+    ) -> tuple[torch.Tensor, torch.Tensor | None]:
         self.pipe.text_encoder.to(self.torch_device)
-        self.pipe.vae.to(self.torch_device)
-
 
         text_input = self.pipe.tokenizer(
             cond_prompt_batch,
@@ -261,39 +267,180 @@ class StableDiffusion_AD:
                 )[0]
 
             uncond_embeddings = uncond_embeddings.to(dtype=self.pipe.unet.dtype)
+            del uncond_input
         else:
             uncond_embeddings = None
 
-        '''latents = torch.randn(
-            (cond_prompt_batch_size, self.pipe.unet.config.in_channels, image_H // 8, image_W // 8),
-            generator=self.generator,
-            device=self.torch_device,
-        )
-        latents = latents * self.pipe.scheduler.init_noise_sigma'''
+        del text_input
+        return cond_embeddings, uncond_embeddings
+
+    def _encode_images_to_latents(self, mvtec_samples: list) -> torch.Tensor:
+        self.pipe.vae.to(self.torch_device)
 
         image_test_batch = self._extract_images(mvtec_samples)
-                
         image_tensor = self.pipe.image_processor.preprocess(image_test_batch).to(
-            device=self.torch_device, dtype=self.pipe.vae.dtype
-        )  # should become (B, 3, H, W)
-
-
+            device=self.torch_device,
+            dtype=self.pipe.vae.dtype,
+        )
 
         with torch.no_grad():
             latent_dist = self.pipe.vae.encode(image_tensor).latent_dist
-            # Using latent_dist.sample() injects extra randomness into the “original” latent, so the noise-residual score varies even for the same image and blurs normal vs anomaly separation.
-            # Using latent_dist.mean gives a deterministic latent anchor, so residual errors reflect the image content/model fit instead of VAE sampling noise, improving stability and detection.
-            latents = latent_dist.mean * self.pipe.vae.config.scaling_factor  # (B, 4, h, w)
+            latents = latent_dist.mean * self.pipe.vae.config.scaling_factor
 
-        if self.seed != "-1":
-            if isinstance(self.seed, list) or len(self.seed) > 1:
-                if self.k_run >= len(self.seed):
-                    self.log.error(f"Exceeded number of seeds defined in config file (Max number of runs defined {len(self.seed)})")
-                self.generator = torch.Generator(device=self.torch_device).manual_seed(self.seed[self.k_run])
+        del image_tensor, latent_dist
+        return latents
+
+    def _move_text_encoder_and_vae_off_device(self) -> None:
+        self.pipe.text_encoder.to("cpu")
+        self.pipe.vae.to("cpu")
+        gc.collect()
+
+    def _compute_clip_scores(
+        self,
+        mvtec_samples: list,
+        clip_model=None,
+        clip_preprocess=None,
+    ) -> torch.Tensor | None:
+        if not self.use_calibration_params:
+            return None
+
+        if self.calibration_params.get("membank_good") is None:
+            return None
+
+        if clip_model is None or clip_preprocess is None:
+            return None
+
+        with torch.no_grad():
+            clip_feats = clip_model.encode_image(
+                torch.stack([clip_preprocess(s.image) for s in mvtec_samples]).to(self.torch_device)
+            )
+            clip_feats = F.normalize(clip_feats.float(), dim=-1)
+            bank = F.normalize(
+                self.calibration_params["membank_good"].float(),
+                dim=-1,
+            ).to(self.torch_device)
+            sims = clip_feats @ bank.T
+            clip_scores = 1.0 - sims.max(dim=1).values
+
+        return clip_scores
+
+    def _initialize_score_map(self, batch_size: int) -> tuple[dict, dict]:
+        topk_ratios = {
+            "top5_mean": 0.05,
+            "top2_mean": 0.02,
+            "top1_mean": 0.01,
+            "top0.5_mean": 0.005,
+            "top0.1_mean": 0.001,
+        }
+
+        anomaly_score_map = {
+            "mse": torch.zeros(batch_size, device=self.torch_device, dtype=torch.float32),
+            "mse_clip": torch.zeros(batch_size, device=self.torch_device, dtype=torch.float32),
+            "max": torch.zeros(batch_size, device=self.torch_device, dtype=torch.float32),
+            "max_clip": torch.zeros(batch_size, device=self.torch_device, dtype=torch.float32),
+            "var": torch.zeros(batch_size, device=self.torch_device, dtype=torch.float32),
+            "var_clip": torch.zeros(batch_size, device=self.torch_device, dtype=torch.float32),
+            "std": torch.zeros(batch_size, device=self.torch_device, dtype=torch.float32),
+            "std_clip": torch.zeros(batch_size, device=self.torch_device, dtype=torch.float32),
+            "topk": {
+                key: torch.zeros(batch_size, device=self.torch_device, dtype=torch.float32)
+                for key in topk_ratios
+            },
+            "topk_clip": {
+                key: torch.zeros(batch_size, device=self.torch_device, dtype=torch.float32)
+                for key in topk_ratios
+            },
+        }
+        return anomaly_score_map, topk_ratios
+
+    def _extract_patches(
+        self, latents: torch.Tensor
+    ) -> tuple[torch.Tensor, tuple[int, int, int]]:
+        B, C, H, W = latents.shape
+        ps, st = self.patch_size, self.patch_stride
+
+        # Validate that the patch / stride combo produces at least one patch
+        n_h = (H - ps) // st + 1
+        n_w = (W - ps) // st + 1
+        if n_h <= 0 or n_w <= 0:
+            raise ValueError(
+                f"patch_size={ps} is larger than latent spatial dims ({H}×{W}). "
+                "Reduce patch_size or disable patching."
+            )
+
+        # unfold spatial dims → [B, C, n_h, n_w, ps, ps]
+        patches = latents.unfold(2, ps, st).unfold(3, ps, st)
+
+        # reorder to [B, n_h, n_w, C, ps, ps] then flatten patches into batch dim
+        patches = patches.permute(0, 2, 3, 1, 4, 5).contiguous()
+        patches = patches.reshape(B * n_h * n_w, C, ps, ps)
+
+        return patches, (B, n_h, n_w)
+
+
+    def _aggregate_patch_scores(
+        self,
+        patch_scores: torch.Tensor,   # [B * N_patches]  or  [B * N_patches, ...]
+        B: int,
+        n_patches: int,
+    ) -> torch.Tensor:
+        if patch_scores.ndim == 1:
+            if self.patch_aggregation == "max":
+                return patch_scores.view(B, n_patches).max(dim=1).values
             else:
-                self.generator = torch.Generator(device=self.torch_device).manual_seed(self.seed)  # Seed generator to create the initial latent noise
-        else:
-            self.generator = torch.Generator(device=self.torch_device)
+                self.log.error(f"Invalid patch_aggregation type for 1D patch_scores: {self.patch_aggregation}")
+                raise ValueError(f"Invalid patch_aggregation type for 1D patch_scores: {self.patch_aggregation}")
+
+        # 2-D case (e.g. top-k values)
+        scores = patch_scores.reshape(B, n_patches, -1)           # [B, N, K]
+        return scores.mean(dim=(1, 2)) if self.patch_aggregation == "mean" else scores.max(1).values.mean(1)
+
+    def compute_anomaly_scores(
+        self,
+        mvtec_samples: MvtecSample,
+        cond_prompt_batch: list,
+        uncond_prompt_batch: list,
+        residualDefinitionType: ResidualDefinitionType,
+        timestep_strategy: TimestepStrategy,
+        timestep_percent: float,
+        total_timesteps: int,
+        sample_interval: int,
+        guidance_scale: float = 1.0,
+        use_cfg: bool = False,
+        clip_model=None,
+        clip_preprocess=None,
+        progress_cb=None, 
+        show_progress=True
+    )->torch.Tensor:
+
+        if len(mvtec_samples) != len(cond_prompt_batch):
+            self.log.error(
+                f"Batch Shape Mismatch, mvtec_samples.size={len(mvtec_samples)} "
+                f"does not match cond_prompt_batch.size={len(cond_prompt_batch)}"
+            )
+            raise RuntimeError(f"Batch Shape Mismatch, mvtec_samples.size={len(mvtec_samples)} does not match cond_prompt_batch.size={len(cond_prompt_batch)}")
+        
+        if use_cfg and len(mvtec_samples) != len(uncond_prompt_batch):
+            self.log.error(
+                f"Batch Shape Mismatch, mvtec_samples.size={len(mvtec_samples)} "
+                f"does not match uncond_prompt_batch.size={len(uncond_prompt_batch)}"
+            )
+            raise RuntimeError(f"Batch Shape Mismatch for uncond_prompt_batch")
+        
+
+
+        self.pipe.text_encoder.to(self.torch_device)
+        self.pipe.vae.to(self.torch_device)
+
+
+        cond_embeddings, uncond_embeddings = self._encode_text_prompts(
+            cond_prompt_batch,
+            uncond_prompt_batch,
+            use_cfg=use_cfg,
+        )
+        # image_test_batch = self._extract_images(mvtec_samples)
+
+        self._setup_generator()
 
         plot_timesteps = []
         plot_values = []
@@ -301,49 +448,16 @@ class StableDiffusion_AD:
         save_dir = "plots"
         os.makedirs(save_dir, exist_ok=True)
 
-       
-        
-
-        '''self.log.info(f"init_noise_sigma={self.pipe.scheduler.init_noise_sigma}")'''
-
-        # CURRENTLY WE WILL USE THE DEFAULT TIMESTEPS, LETS NOT TOUCH IT UNTIL BASELINE WORKS
-        # self.pipe.scheduler.set_timesteps(num_inference_steps)
-        # max_timesteps = int(getattr(self.pipe.scheduler.config, "num_train_timesteps", 1000)) - 1
-        
-        anomaly_score_map = {}
-
         # CURRENTLY ONE K=1 NOISE DRAWS
+        latents = self._encode_images_to_latents(mvtec_samples)
         B, C, h, w = latents.shape
-        topk_ratios = {
-                "top5_mean": 0.05,
-                "top2_mean": 0.02,
-                "top1_mean": 0.01,
-                "top0.5_mean": 0.005,
-                "top0.1_mean": 0.001,
-            }
 
-        anomaly_score_map["mse"] = torch.zeros(B, device=self.torch_device, dtype=torch.float32)
-        anomaly_score_map["mse_clip"] = torch.zeros(B, device=self.torch_device, dtype=torch.float32)
-        anomaly_score_map["max"] = torch.zeros(B, device=self.torch_device, dtype=torch.float32)
-        anomaly_score_map["max_clip"] = torch.zeros(B, device=self.torch_device, dtype=torch.float32)
+        anomaly_score_map, topk_ratios = self._initialize_score_map(B)
+
 
         mean = torch.zeros(B, device=self.torch_device, dtype=torch.float32)
         m2 = torch.zeros(B, device=self.torch_device, dtype=torch.float32)
         curr_count = torch.zeros(B, device=self.torch_device, dtype=torch.float32)
-
-        anomaly_score_map["var"] = torch.zeros(B, device=self.torch_device, dtype=torch.float32)
-        anomaly_score_map["var_clip"] = torch.zeros(B, device=self.torch_device, dtype=torch.float32)
-        anomaly_score_map["std"] = torch.zeros(B, device=self.torch_device, dtype=torch.float32)
-        anomaly_score_map["std_clip"] = torch.zeros(B, device=self.torch_device, dtype=torch.float32)
-
-        anomaly_score_map["topk"] = {
-            key: torch.zeros(B, device=self.torch_device, dtype=torch.float32)
-            for key in topk_ratios
-        }
-        anomaly_score_map["topk_clip"] = {
-            key: torch.zeros(B, device=self.torch_device, dtype=torch.float32)
-            for key in topk_ratios
-        }
 
         original_latents = latents.float() # original latents 
 
@@ -353,34 +467,12 @@ class StableDiffusion_AD:
         self.pipe.text_encoder.to("cpu")
         self.pipe.vae.to("cpu")
         
-        if use_cfg:
-            del uncond_input
-        del text_input
-        del image_tensor, latent_dist
-        gc.collect()
 
-        # compute similarity
-        if self.use_calibration_params and self.calibration_params.get("membank_good") is not None:
-            with torch.no_grad():
-                clip_feats = clip_model.encode_image(
-                    torch.stack([clip_preprocess(s.image) for s in mvtec_samples]).to(self.torch_device)
-                )
-                clip_feats = F.normalize(clip_feats.float(), dim=-1)          # (B, D)
-                bank = F.normalize(self.calibration_params["membank_good"].float(), dim=-1).to(self.torch_device)  # (N, D)
-                sims = clip_feats @ bank.T                                    # (B, N)
-                clip_scores = 1.0 - sims.max(dim=1).values                   # (B,)  low=normal, high=anomalous
-
-            anomaly_score_map["clip"] = clip_scores
+        anomaly_score_map["clip"] = self._compute_clip_scores(mvtec_samples, clip_model, clip_preprocess)
 
         plot_timesteps = []
         per_image_scores = [[] for _ in range(B)]
 
-        # timesteps = self.pipe.scheduler.timesteps
-        # iterator = timesteps if not show_progress else tqdm(timesteps)
-
-        '''T = int(getattr(self.pipe.scheduler.config, "num_train_timesteps", total_timesteps))
-        
-        timesteps = list(range(sample_interval // 2, T, sample_interval))'''
 
         T = int(getattr(self.pipe.scheduler.config, "num_train_timesteps", total_timesteps))
 
@@ -393,19 +485,12 @@ class StableDiffusion_AD:
 
         iterator = tqdm(timesteps, total=len(timesteps), desc="timesteps") if show_progress else timesteps
 
+        self._move_text_encoder_and_vae_off_device()
+
         for i, t in enumerate(iterator):
             # NOTE: scheduler.timesteps often yields a CPU scalar (sometimes float32, shape=[]) even when latents are on MPS/GPU.
             # Many scheduler/UNet calls expect timesteps as a 1D tensor on the SAME device (and often int64 indices),
             # so we reshape/move/cast it to avoid CPU↔MPS device mismatches and dtype/shape edge cases that can cause errors/NaNs.
-            '''if torch.is_tensor(t):
-                t_tensor = t.reshape(1).to(device=original_latents.device, dtype=torch.float32)
-            else:
-                t_tensor = torch.tensor([t], device=original_latents.device, dtype=torch.float32)
-
-            latents = self.pipe.scheduler.add_noise(original_latents, noise, t_tensor)
-
-            latent_model_input = self.pipe.scheduler.scale_model_input(latents, timestep=t_tensor)'''
-
             if torch.is_tensor(t):
                 t = t.to(device=self.torch_device, dtype=torch.long)
                 if t.ndim == 0:
@@ -466,8 +551,23 @@ class StableDiffusion_AD:
             # producing one scalar score per image in the batch.
             residual_sq = residuals.pow(2).flatten(1)      # [B, C*H*W]
 
-            mse_t = residual_sq.mean(dim=1)                # [B]
-            curr_residual_max = residual_sq.max(dim=1).values  # [B]
+            residual_sq_map = residuals.pow(2)   # [B, C, H, W]
+
+            if self.patching_enabled:
+                patch_maps, (B0, n_h, n_w) = self._extract_patches(residual_sq_map)  # [B*N, C, ps, ps]
+                n_patches = n_h * n_w
+
+                patch_scores = patch_maps.flatten(1).mean(dim=1)   # [B*N]
+                mse_t = self._aggregate_patch_scores(patch_scores, B0, n_patches)    # [B]
+
+                patch_peak = patch_maps.flatten(1).max(dim=1).values
+                curr_residual_max = self._aggregate_patch_scores(patch_peak, B0, n_patches)
+
+
+            else:
+                residual_sq = residual_sq_map.flatten(1)
+                mse_t = residual_sq.mean(dim=1)
+                curr_residual_max = residual_sq.max(dim=1).values
 
             anomaly_score_map["mse"] += mse_t
             anomaly_score_map["max"] = torch.maximum(anomaly_score_map["max"], curr_residual_max)
@@ -486,8 +586,15 @@ class StableDiffusion_AD:
             N = residual_sq.shape[1]
 
             for key, ratio in topk_ratios.items():
-                k = max(1, int(N * ratio))
-                topk_vals = torch.topk(residual_sq, k=k, dim=1, largest=True).values   # [B, k]
+                if self.patching_enabled:
+                    k = max(1, min(n_patches, int(n_patches * ratio)))
+                    patch_scores = patch_maps.flatten(1).mean(dim=1)
+                    patch_scores = patch_scores.view(B0, n_patches)
+                    topk_vals = torch.topk(patch_scores, k=k, dim=1, largest=True).values
+                else:
+                    k = max(1, int(N * ratio))
+                    topk_vals = torch.topk(residual_sq, k=k, dim=1, largest=True).values
+
                 topk_mean = topk_vals.mean(dim=1)                                       # [B]
                 anomaly_score_map["topk"][key] += topk_mean
 
@@ -506,7 +613,7 @@ class StableDiffusion_AD:
 
         anomaly_score_map["mse"] /= len(timesteps)
 
-        if "clip" in anomaly_score_map and "clip_median_good" in self.calibration_params:
+        if anomaly_score_map["clip"] is not None and "clip_median_good" in self.calibration_params:
             def _robust_norm(tensor, key):
                 median = self.calibration_params[f"{key}_median_good"]
                 mad    = self.calibration_params[f"{key}_mad_good"]
@@ -532,4 +639,5 @@ class StableDiffusion_AD:
 
 
         return anomaly_score_map
+
 

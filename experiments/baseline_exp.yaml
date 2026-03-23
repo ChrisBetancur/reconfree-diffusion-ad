@@ -1,8 +1,8 @@
 
 baseline_configs:
-  text_prompt_set: class_specific
-  guidance_scale: 7.5
-  use_cfg: true
+  text_prompt_set: empty
+  guidance_scale: 1.0
+  use_cfg: false
 
   prompt_config: experiments/detailed_prompts.json
 
@@ -12,6 +12,12 @@ baseline_configs:
     image_H: 512
   
   limiter: -1
+
+  patching:
+    patching_enabled: true
+    patch_size: 64
+    patch_stride: 32
+    patch_aggregation: max
     
   residual_definition_type: default
   timestep_strategy: exponential
@@ -20,4 +26,4 @@ baseline_configs:
   sample_interval: 25
   timestep_percent: 0.6
 
-  calibration: true
+  calibration: false

@@ -70,7 +70,10 @@ class Experiment:
 
         self.roc_auc_score_hist = {}
 
-
+        self.patching_enabled = False
+        self.patch_size = None
+        self.patch_stride = None
+        self.patch_aggregation = "mean"
 
         self.class_name = class_name
         self.calibration_params = {}
@@ -124,6 +127,23 @@ class Experiment:
             self.log.error("Temporary implementation, invalid text_prompt_set type")
             raise TypeError("Temporary implementation, invalid text_prompt_set type")
 
+        self.patching_enabled = cfg["baseline_configs"]["patching"]["patching_enabled"]
+        self.patch_size = cfg["baseline_configs"]["patching"]["patch_size"]
+        self.patch_stride = cfg["baseline_configs"]["patching"]["patch_stride"]
+        self.patch_aggregation = cfg["baseline_configs"]["patching"]["patch_aggregation"]
+
+        if self.patch_aggregation not in ["mean", "max"]:
+            raise ValueError("Invalid patch_aggregation type. Must be 'mean' or 'max'.")
+
+        '''if self.patching_enabled:
+            self.model.set_patching(self.patching_enabled, self.patch_size, self.patch_stride, self.patch_aggregation)'''
+        self.model.set_patching(
+            self.patching_enabled,
+            self.patch_size if self.patching_enabled else None,
+            self.patch_stride if self.patching_enabled else None,
+            self.patch_aggregation,
+        )
+
         self.residual_definition_type = cfg["baseline_configs"]["residual_definition_type"]
         self.timestep_strategy = cfg["baseline_configs"]["timestep_strategy"]
 
@@ -156,6 +176,12 @@ class Experiment:
         self.log.info(f"        defect_type: {self.defect_type}")
         self.log.info(f"        image_W: {self.image_W}")
         self.log.info(f"        image_H: {self.image_H}")
+
+        self.log.info("    patching:")
+        self.log.info(f"        patching_enabled: {self.patching_enabled}")
+        self.log.info(f"        patch_size: {self.patch_size}")
+        self.log.info(f"        patch_stride: {self.patch_stride}")
+        self.log.info(f"        patch_aggregation: {self.patch_aggregation}")
 
         self.log.info(f"    batch_size: {self.batch_size}")
         self.log.info(f"    residual_definition_type: {self.residual_definition_type}")
@@ -451,8 +477,6 @@ class Experiment:
         if micro_batch_size == -1:      
             anomaly_score_map = self.model.compute_anomaly_scores(
                 mvtec_samples=samples,
-                image_W=self.image_W,
-                image_H=self.image_H,
                 cond_prompt_batch=cond_prompt_batch,
                 uncond_prompt_batch=uncond_prompt_batch,
                 residualDefinitionType=self.residual_definition_type,
@@ -504,8 +528,6 @@ class Experiment:
 
                     scores = self.model.compute_anomaly_scores(
                         mvtec_samples=sample_chunk,
-                        image_W=self.image_W,
-                        image_H=self.image_H,
                         cond_prompt_batch=cond_prompt_chunk,
                         uncond_prompt_batch=uncond_prompt_chunk,
                         residualDefinitionType=self.residual_definition_type,
@@ -622,11 +644,12 @@ class Experiment:
             self.anomaly_score_var[self.defect_type].append(raw_anomaly_score_map["var"])
             self.anomaly_score_std[self.defect_type].append(raw_anomaly_score_map["std"])
 
-            self.anomaly_score_mse_clip[self.defect_type].append(raw_anomaly_score_map["mse_clip"])
-            self.anomaly_score_max_clip[self.defect_type].append(raw_anomaly_score_map["max_clip"])
-            self.anomaly_score_var_clip[self.defect_type].append(raw_anomaly_score_map["var_clip"])
-            self.anomaly_score_std_clip[self.defect_type].append(raw_anomaly_score_map["std_clip"])
-            self.anomaly_score_topk_clip[self.defect_type].append(raw_anomaly_score_map["topk_clip"])
+            if self.is_calibrated:
+                self.anomaly_score_mse_clip[self.defect_type].append(raw_anomaly_score_map["mse_clip"])
+                self.anomaly_score_max_clip[self.defect_type].append(raw_anomaly_score_map["max_clip"])
+                self.anomaly_score_var_clip[self.defect_type].append(raw_anomaly_score_map["var_clip"])
+                self.anomaly_score_std_clip[self.defect_type].append(raw_anomaly_score_map["std_clip"])
+                self.anomaly_score_topk_clip[self.defect_type].append(raw_anomaly_score_map["topk_clip"])
         else:
             self.anomaly_score_mse[self.defect_type] = raw_anomaly_score_map["mse"]
             self.anomaly_score_max[self.defect_type] = raw_anomaly_score_map["max"]

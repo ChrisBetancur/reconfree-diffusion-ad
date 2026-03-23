@@ -152,12 +152,8 @@ def main() -> int:
         # metal_nut
         exp = Experiment(log, "config.yaml", "metal_nut")
         exp.configure_exp("experiments/baseline_exp.yaml", "good");    exp.run_experiment(2)
-        exp.run_experiment(2)
-        exp.run_experiment(2)
-        exp.run_experiment(2)
-        exp.run_experiment(2)
         exp.configure_exp("experiments/baseline_exp.yaml", "bent");    exp.run_experiment(2)
-        exp.run_experiment(2)
+        '''exp.run_experiment(2)
         exp.run_experiment(2)
         exp.run_experiment(2)
         exp.run_experiment(2)
@@ -175,7 +171,7 @@ def main() -> int:
         exp.run_experiment(2)
         exp.run_experiment(2)
         exp.run_experiment(2)
-        exp.run_experiment(2)
+        exp.run_experiment(2)'''
 
         exp.write_roc_auc_score_history()
 
