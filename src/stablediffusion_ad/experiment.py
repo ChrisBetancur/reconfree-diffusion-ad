@@ -325,6 +325,9 @@ class Experiment:
                 y_true.append(label)
                 y_score.append(t.detach().cpu().item())
 
+        y_true  = np.array(y_true)
+        y_score = np.array(y_score)
+
         roc_auc = roc_auc_score(y_true, y_score)
         ap = average_precision_score(y_true, y_score)
 
