@@ -626,8 +626,9 @@ class Experiment:
         elif is_multi_seed and self.defect_type != "good":
             if "good" not in self.anomaly_score_mse:
                 raise ValueError("Multi-seed defect run requires 'good' scores to be generated first.")
-        else:
             self.log.info(f"Experiment Start - Run {self.model.k_run + 1}/{is_multi_seed}")
+
+
 
 
         raw_anomaly_score_map = self._generate_anomaly_score_map(
