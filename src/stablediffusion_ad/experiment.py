@@ -109,7 +109,7 @@ class Experiment:
             self.uncond_prompt_batch = [""] * self.batch_size
 
             if self.use_cfg:
-                self.log.warning(
+                self.log.warn(
                     "use_cfg=True with text_prompt_set='empty': "
                     "cond and uncond are both empty strings — CFG will have no effect."
                 )
@@ -367,12 +367,12 @@ class Experiment:
                 )
 
             if suspicious_inversion:
-                self.log.warning(
+                self.log.warn(
                     "Possible score inversion detected: raw ROC-AUC is low, "
                     "but flipped-score ROC-AUC is high."
                 )
             elif catastrophic_failure:
-                self.log.warning(
+                self.log.warn(
                     "Catastrophic separation failure detected: ROC-AUC is very low."
                 )
 
@@ -619,10 +619,15 @@ class Experiment:
 
 
     def run_experiment(self, micro_batch_size = -1):
-        if len(self.model.seed) <= 1 or self.defect_type == "good":
+        is_multi_seed = isinstance(self.model.seed, list) and len(self.model.seed) > 1
+        
+        if not is_multi_seed or self.defect_type == "good":
             self.log.info("Experiment Start")
+        elif is_multi_seed and self.defect_type != "good":
+            if "good" not in self.anomaly_score_mse:
+                raise ValueError("Multi-seed defect run requires 'good' scores to be generated first.")
         else:
-            self.log.info(f"Experiment Start - Run {self.model.k_run + 1}/{len(self.model.seed)}")
+            self.log.info(f"Experiment Start - Run {self.model.k_run + 1}/{is_multi_seed}")
 
 
         raw_anomaly_score_map = self._generate_anomaly_score_map(
@@ -667,7 +672,7 @@ class Experiment:
         if self.defect_type != "good":
             self.log.info("---Anomaly Scores---")
 
-        if len(self.model.seed) > 1 and self.defect_type == "good":
+        if is_multi_seed and self.defect_type == "good":
             if self.model.k_run == 0:
                 self.anomaly_score_mse[self.defect_type] = []
                 self.anomaly_score_max[self.defect_type] = []
@@ -711,14 +716,15 @@ class Experiment:
         '''self.log.info(self.anomaly_score_mse[self.defect_type])
         self.log.info(self.anomaly_score_max[self.defect_type])
         self.log.info(self.anomaly_score_topk[self.defect_type])'''
+        
 
-        if self.defect_type != "good" and len(self.model.seed) > 1:
+        if self.defect_type != "good" and is_multi_seed:
             if isinstance(self.anomaly_score_mse["good"], list) == False:
-                self.log.error(f"Need to run good for {len(self.model.seed)}")
+                self.log.error(f"Need to run good for {is_multi_seed}")
                 exit(1)
 
         if "good" in self.anomaly_score_mse and len(self.anomaly_score_mse) >= 2:
-            if len(self.model.seed) > 1:
+            if is_multi_seed:
                 local_map = {
                     "good": self.anomaly_score_mse["good"][self.model.k_run],
                     self.defect_type: self.anomaly_score_mse[self.defect_type],
@@ -733,7 +739,7 @@ class Experiment:
             self.report_ROC(self.defect_type, "mse", local_map)
 
         if "good" in self.anomaly_score_max and len(self.anomaly_score_max) >= 2:
-            if len(self.model.seed) > 1:
+            if is_multi_seed:
                 local_map = {
                     "good": self.anomaly_score_max["good"][self.model.k_run],
                     self.defect_type: self.anomaly_score_max[self.defect_type],
@@ -750,13 +756,13 @@ class Experiment:
         if "good" in self.anomaly_score_topk and len(self.anomaly_score_topk) >= 2:
             self.log.info("---TOPK---")
             topk_metrics = None
-            if len(self.model.seed) > 1:
+            if is_multi_seed:
                 topk_metrics = self.anomaly_score_topk["good"][self.model.k_run]
             else:
                 topk_metrics = self.anomaly_score_topk["good"]
 
             for topk_name in topk_metrics:
-                if len(self.model.seed) > 1:
+                if is_multi_seed:
                     local_map = {
                         "good": self.anomaly_score_topk["good"][self.model.k_run][topk_name],
                         self.defect_type: self.anomaly_score_topk[self.defect_type][topk_name],
@@ -771,7 +777,7 @@ class Experiment:
                 self.log.info("}")
 
         if "good" in self.anomaly_score_var and len(self.anomaly_score_var) >= 2:
-            if len(self.model.seed) > 1:
+            if is_multi_seed:
                 local_map = {
                     "good": self.anomaly_score_var["good"][self.model.k_run],
                     self.defect_type: self.anomaly_score_var[self.defect_type],
@@ -785,7 +791,7 @@ class Experiment:
             self.report_ROC(self.defect_type, "var", local_map)
 
         if "good" in self.anomaly_score_std and len(self.anomaly_score_std) >= 2:
-            if len(self.model.seed) > 1:
+            if is_multi_seed:
                 local_map = {
                     "good": self.anomaly_score_std["good"][self.model.k_run],
                     self.defect_type: self.anomaly_score_std[self.defect_type],
@@ -804,7 +810,7 @@ class Experiment:
 
         # CLIP
         if "good" in self.anomaly_score_mse_clip and len(self.anomaly_score_mse_clip) >= 2:
-            if len(self.model.seed) > 1:
+            if is_multi_seed:
                 local_map = {
                     "good": self.anomaly_score_mse_clip["good"][self.model.k_run],
                     self.defect_type: self.anomaly_score_mse_clip[self.defect_type],
@@ -818,7 +824,7 @@ class Experiment:
             self.report_ROC(self.defect_type, "mse_clip", local_map)
 
         if "good" in self.anomaly_score_max_clip and len(self.anomaly_score_max_clip) >= 2:
-            if len(self.model.seed) > 1:
+            if is_multi_seed:
                 local_map = {
                     "good": self.anomaly_score_max_clip["good"][self.model.k_run],
                     self.defect_type: self.anomaly_score_max_clip[self.defect_type],
@@ -833,7 +839,7 @@ class Experiment:
             self.report_ROC(self.defect_type, "max_clip", local_map)
 
         if "good" in self.anomaly_score_var_clip and len(self.anomaly_score_var_clip) >= 2:
-            if len(self.model.seed) > 1:
+            if is_multi_seed:
                 local_map = {
                     "good": self.anomaly_score_var_clip["good"][self.model.k_run],
                     self.defect_type: self.anomaly_score_var_clip[self.defect_type],
@@ -848,7 +854,7 @@ class Experiment:
             self.report_ROC(self.defect_type, "var_clip", local_map)
 
         if "good" in self.anomaly_score_std_clip and len(self.anomaly_score_std_clip) >= 2:
-            if len(self.model.seed) > 1:
+            if is_multi_seed:
                 local_map = {
                     "good": self.anomaly_score_std_clip["good"][self.model.k_run],
                     self.defect_type: self.anomaly_score_std_clip[self.defect_type],
@@ -865,13 +871,13 @@ class Experiment:
         if "good" in self.anomaly_score_topk_clip and len(self.anomaly_score_topk_clip) >= 2:
             self.log.info("---TOPK+CLIP---")
             topk_metrics = None
-            if len(self.model.seed) > 1:
+            if is_multi_seed:
                 topk_metrics = self.anomaly_score_topk_clip["good"][self.model.k_run]
             else:
                 topk_metrics = self.anomaly_score_topk_clip["good"]
 
             for topk_name in topk_metrics:
-                if len(self.model.seed) > 1:
+                if is_multi_seed:
                     local_map = {
                         "good": self.anomaly_score_topk_clip["good"][self.model.k_run][topk_name],
                         self.defect_type: self.anomaly_score_topk_clip[self.defect_type][topk_name],
@@ -888,7 +894,7 @@ class Experiment:
 
         self.log.info("Experiment end")
         
-        if len(self.model.seed) > 1:
+        if is_multi_seed:
             self.model.k_run += 1
 
 

@@ -365,7 +365,6 @@ class StableDiffusion_AD:
         if n_h <= 0 or n_w <= 0:
             raise ValueError(
                 f"patch_size={ps} is larger than latent spatial dims ({H}×{W}). "
-                "Reduce patch_size or disable patching."
             )
 
         # unfold spatial dims → [B, C, n_h, n_w, ps, ps]
