@@ -331,6 +331,9 @@ class Experiment:
         roc_auc = roc_auc_score(y_true, y_score)
         ap = average_precision_score(y_true, y_score)
 
+        self.log.info(f"ROC-AUC: {roc_auc:.4f}")
+        self.log.info(f"AP: {ap:.4f}")
+
         # Diagnostic only: check whether the ranking is inverted
         roc_auc_flipped = 1.0 - roc_auc          # exact, no need to recompute
         ap_flipped = average_precision_score(y_true, -y_score)  # NOT redundant, keep this
