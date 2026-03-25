@@ -332,33 +332,33 @@ class Experiment:
         ap = average_precision_score(y_true, y_score)
 
         # Diagnostic only: check whether the ranking is inverted
-        roc_auc_flipped = roc_auc_score(y_true, -y_score)
-        ap_flipped = average_precision_score(y_true, -y_score)
+        roc_auc_flipped = 1.0 - roc_auc          # exact, no need to recompute
+        ap_flipped = average_precision_score(y_true, -y_score)  # NOT redundant, keep this
 
-        self.log.info(f"ROC-AUC: {roc_auc:.4f}")
-        self.log.info(f"AP: {ap:.4f}")
+        ap_also_inverted = ap_flipped > ap
 
-        suspicious_inversion = roc_auc < 0.5 and roc_auc_flipped > 0.8
-        catastrophic_failure = roc_auc < 0.2
+        strong_inversion     = roc_auc < 0.30 and ap_also_inverted
+        suspicious_inversion = 0.30 <= roc_auc < 0.45 and ap_also_inverted
+        catastrophic_failure = 0.45 <= roc_auc <= 0.55  # no ap check, signal is just absent
 
-        if suspicious_inversion or catastrophic_failure:
+        should_diagnose = strong_inversion or suspicious_inversion or catastrophic_failure
+
+        if should_diagnose:
             good_scores = [t.detach().cpu().item() for t in anomaly_score.get("good", [])]
-
             defect_scores = []
             for k, v in anomaly_score.items():
                 if k != "good":
                     defect_scores.extend([t.detach().cpu().item() for t in v])
 
-            self.log.info(f"[diagnostic] ROC-AUC (score sign flipped): {roc_auc_flipped:.4f}")
-            self.log.info(f"[diagnostic] AP (score sign flipped): {ap_flipped:.4f}")
-
+            self.log.info(f"[diagnostic] ROC-AUC (flipped): {roc_auc_flipped:.4f}")
+            self.log.info(f"[diagnostic] AP (flipped): {ap_flipped:.4f}")
+            
             if len(good_scores) > 0:
                 self.log.info(
                     f"[diagnostic] good scores: n={len(good_scores)}, "
                     f"mean={np.mean(good_scores):.4f}, median={np.median(good_scores):.4f}, "
                     f"min={np.min(good_scores):.4f}, max={np.max(good_scores):.4f}"
                 )
-
             if len(defect_scores) > 0:
                 self.log.info(
                     f"[diagnostic] defect scores: n={len(defect_scores)}, "
@@ -366,14 +366,19 @@ class Experiment:
                     f"min={np.min(defect_scores):.4f}, max={np.max(defect_scores):.4f}"
                 )
 
-            if suspicious_inversion:
+            if strong_inversion:
                 self.log.warn(
-                    "Possible score inversion detected: raw ROC-AUC is low, "
-                    "but flipped-score ROC-AUC is high."
+                    f"Strong score inversion: ROC-AUC={roc_auc:.4f}, "
+                    f"flipped={roc_auc_flipped:.4f}, AP flipped={ap_flipped:.4f} > raw={ap:.4f}"
+                )
+            elif suspicious_inversion:
+                self.log.warn(
+                    f"Suspicious score inversion: ROC-AUC={roc_auc:.4f}, "
+                    f"AP corroborates (flipped={ap_flipped:.4f} > raw={ap:.4f})"
                 )
             elif catastrophic_failure:
                 self.log.warn(
-                    "Catastrophic separation failure detected: ROC-AUC is very low."
+                    f"Catastrophic failure: ROC-AUC={roc_auc:.4f}, near-chance, no discriminative signal"
                 )
 
         if defect_type not in self.roc_auc_score_hist:
@@ -626,7 +631,7 @@ class Experiment:
         elif is_multi_seed and self.defect_type != "good":
             if "good" not in self.anomaly_score_mse:
                 raise ValueError("Multi-seed defect run requires 'good' scores to be generated first.")
-            self.log.info(f"Experiment Start - Run {self.model.k_run + 1}/{is_multi_seed}")
+            self.log.info(f"Experiment Start - Run {self.model.k_run + 1}/{len(self.model.seed)}")
 
 
 
