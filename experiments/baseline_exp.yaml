@@ -22,7 +22,7 @@ baseline_configs:
   residual_definition_type: default
   timestep_strategy: default
 
-  total_timesteps: 2000
+  total_timesteps: 1000
   sample_interval: 25
   timestep_percent: 1.0
 

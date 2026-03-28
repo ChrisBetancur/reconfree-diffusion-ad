@@ -571,34 +571,42 @@ class StableDiffusion_AD:
             residual_sq_map = residuals.pow(2)   # [B, C, H, W]
 
             if self.patching_enabled:
-                patch_maps, (B0, n_h, n_w) = self._extract_patches(residual_sq_map)  # [B*N, C, ps, ps]
+                patch_maps, (B0, n_h, n_w) = self._extract_patches(residual_sq_map)
                 n_patches = n_h * n_w
 
-                patch_scores = patch_maps.flatten(1).mean(dim=1)   # [B*N]
-                mse_t = self._aggregate_patch_scores(patch_scores, B0, n_patches)    # [B]
+                patch_scores = patch_maps.flatten(1).mean(dim=1).view(B0, n_patches)
+                mse_t = self._aggregate_patch_scores(patch_scores.reshape(-1), B0, n_patches)
 
                 patch_peak = patch_maps.flatten(1).max(dim=1).values
                 curr_residual_max = self._aggregate_patch_scores(patch_peak, B0, n_patches)
+
+                var_t = patch_scores.var(dim=1, unbiased=False)
+                std_t = torch.sqrt(var_t + 1e-12)
 
 
             else:
                 residual_sq = residual_sq_map.flatten(1)
                 mse_t = residual_sq.mean(dim=1)
                 curr_residual_max = residual_sq.max(dim=1).values
+                curr_count += 1
+
+                delta = mse_t - mean
+                mean += delta / curr_count
+                delta2 = mse_t - mean
+                m2 += delta * delta2
+
+                anomaly_score_map["var"] = m2 / curr_count
+                anomaly_score_map["std"] = torch.sqrt(anomaly_score_map["var"])
 
             anomaly_score_map["mse"] += mse_t
             anomaly_score_map["max"] = torch.maximum(anomaly_score_map["max"], curr_residual_max)
 
 
-            curr_count += 1
 
-            delta = mse_t - mean
-            mean += delta / curr_count
-            delta2 = mse_t - mean
-            m2 += delta * delta2
 
-            anomaly_score_map["var"] = m2 / curr_count
-            anomaly_score_map["std"] = torch.sqrt(anomaly_score_map["var"])
+            if self.patching_enabled:
+                anomaly_score_map["var"] += var_t
+                anomaly_score_map["std"] += std_t
 
             N = residual_sq.shape[1]
 
@@ -629,6 +637,9 @@ class StableDiffusion_AD:
 
 
         anomaly_score_map["mse"] /= len(timesteps)
+        if self.patching_enabled:
+            anomaly_score_map["var"] /= len(timesteps)
+            anomaly_score_map["std"] /= len(timesteps)
 
         if anomaly_score_map["clip"] is not None and "clip_median_good" in self.calibration_params:
             def _robust_norm(tensor, key):

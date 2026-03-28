@@ -81,21 +81,21 @@ def main() -> int:
         log.info("Program start")
 
         # --baseline_exp.yaml--
-        # run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/baseline_exp.yaml", class_name="bottle", batch_size=2, runs_per_defect=5, write_history=True, measure_performance=True)
-        # run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/baseline_exp.yaml", class_name="cable", batch_size=2, runs_per_defect=5, write_history=True, measure_performance=True)
-        # run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/baseline_exp.yaml", class_name="capsule", batch_size=2, runs_per_defect=5, write_history=True, measure_performance=True)
-        # run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/baseline_exp.yaml", class_name="carpet", batch_size=2, runs_per_defect=5, write_history=True, measure_performance=True)
-        # run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/baseline_exp.yaml", class_name="grid", batch_size=2, runs_per_defect=5, write_history=True, measure_performance=True)
-        # run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/baseline_exp.yaml", class_name="hazelnut", batch_size=2, runs_per_defect=5, write_history=True, measure_performance=True)
-        # run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/baseline_exp.yaml", class_name="leather", batch_size=2, runs_per_defect=5, write_history=True, measure_performance=True)
-        # run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/baseline_exp.yaml", class_name="metal_nut", batch_size=2, runs_per_defect=5, write_history=True, measure_performance=True)
-        # run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/baseline_exp.yaml", class_name="pill", batch_size=2, runs_per_defect=5, write_history=True, measure_performance=True)
-        '''run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/baseline_exp.yaml", class_name="screw", batch_size=2, runs_per_defect=5, write_history=True, measure_performance=True)
-        run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/baseline_exp.yaml", class_name="tile", batch_size=2, runs_per_defect=5, write_history=True, measure_performance=True)
-        run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/baseline_exp.yaml", class_name="toothbrush", batch_size=2, runs_per_defect=5, write_history=True, measure_performance=True)
-        run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/baseline_exp.yaml", class_name="transistor", batch_size=2, runs_per_defect=5, write_history=True, measure_performance=True)
-        run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/baseline_exp.yaml", class_name="wood", batch_size=2, runs_per_defect=5, write_history=True, measure_performance=True)
-        run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/baseline_exp.yaml", class_name="zipper", batch_size=2, runs_per_defect=5, write_history=True, measure_performance=True)'''
+        run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/baseline_exp.yaml", class_name="bottle", batch_size=2, runs_per_defect=1, write_history=True, measure_performance=True)
+        run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/baseline_exp.yaml", class_name="cable", batch_size=2, runs_per_defect=1, write_history=True, measure_performance=True)
+        run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/baseline_exp.yaml", class_name="capsule", batch_size=2, runs_per_defect=1, write_history=True, measure_performance=True)
+        run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/baseline_exp.yaml", class_name="carpet", batch_size=2, runs_per_defect=1, write_history=True, measure_performance=True)
+        run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/baseline_exp.yaml", class_name="grid", batch_size=2, runs_per_defect=1, write_history=True, measure_performance=True)
+        run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/baseline_exp.yaml", class_name="hazelnut", batch_size=2, runs_per_defect=1, write_history=True, measure_performance=True)
+        run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/baseline_exp.yaml", class_name="leather", batch_size=2, runs_per_defect=1, write_history=True, measure_performance=True)
+        run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/baseline_exp.yaml", class_name="metal_nut", batch_size=2, runs_per_defect=1, write_history=True, measure_performance=True)
+        run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/baseline_exp.yaml", class_name="pill", batch_size=2, runs_per_defect=1, write_history=True, measure_performance=True)
+        run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/baseline_exp.yaml", class_name="screw", batch_size=2, runs_per_defect=1, write_history=True, measure_performance=True)
+        run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/baseline_exp.yaml", class_name="tile", batch_size=2, runs_per_defect=1, write_history=True, measure_performance=True)
+        run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/baseline_exp.yaml", class_name="toothbrush", batch_size=2, runs_per_defect=1, write_history=True, measure_performance=True)
+        run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/baseline_exp.yaml", class_name="transistor", batch_size=2, runs_per_defect=1, write_history=True, measure_performance=True)
+        run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/baseline_exp.yaml", class_name="wood", batch_size=2, runs_per_defect=1, write_history=True, measure_performance=True)
+        run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/baseline_exp.yaml", class_name="zipper", batch_size=2, runs_per_defect=1, write_history=True, measure_performance=True)
 
         # --phase_1a1_exp.yaml--
         # run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/phase_1a1_exp.yaml", class_name="capsule", batch_size=2, runs_per_defect=2, write_history=True, measure_performance=True)
@@ -128,16 +128,54 @@ def main() -> int:
         run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/phase_1a6_exp.yaml", class_name="metal_nut", batch_size=2, runs_per_defect=2, write_history=True, measure_performance=True)'''
 
         # --phase_1b1_exp.yaml--        
-        # run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/phase_1b1_exp.yaml", class_name="capsule", batch_size=2, runs_per_defect=2, write_history=True, measure_performance=True)
-        # run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/phase_1b1_exp.yaml", class_name="carpet", batch_size=2, runs_per_defect=2, write_history=True, measure_performance=True)
-        # run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/phase_1b1_exp.yaml", class_name="hazelnut", batch_size=2, runs_per_defect=2, write_history=True, measure_performance=True)
-        # run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/phase_1b1_exp.yaml", class_name="metal_nut", batch_size=2, runs_per_defect=2, write_history=True, measure_performance=True)
+        '''run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/baseline_exp.yaml", class_name="bottle", batch_size=2, runs_per_defect=1, write_history=True, measure_performance=True)
+        run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/phase_1b1_exp.yaml", class_name="cable", batch_size=2, runs_per_defect=1, write_history=True, measure_performance=True)
+        run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/phase_1b1_exp.yaml", class_name="capsule", batch_size=2, runs_per_defect=1, write_history=True, measure_performance=True)
+        run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/phase_1b1_exp.yaml", class_name="carpet", batch_size=2, runs_per_defect=1, write_history=True, measure_performance=True)
+        run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/phase_1b1_exp.yaml", class_name="grid", batch_size=2, runs_per_defect=1, write_history=True, measure_performance=True)
+        run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/phase_1b1_exp.yaml", class_name="hazelnut", batch_size=2, runs_per_defect=1, write_history=True, measure_performance=True)
+        run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/phase_1b1_exp.yaml", class_name="leather", batch_size=2, runs_per_defect=1, write_history=True, measure_performance=True)
+        run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/phase_1b1_exp.yaml", class_name="metal_nut", batch_size=2, runs_per_defect=1, write_history=True, measure_performance=True)
+        run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/phase_1b1_exp.yaml", class_name="pill", batch_size=2, runs_per_defect=1, write_history=True, measure_performance=True)
+        run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/phase_1b1_exp.yaml", class_name="screw", batch_size=2, runs_per_defect=1, write_history=True, measure_performance=True)
+        run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/phase_1b1_exp.yaml", class_name="tile", batch_size=2, runs_per_defect=1, write_history=True, measure_performance=True)
+        run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/phase_1b1_exp.yaml", class_name="toothbrush", batch_size=2, runs_per_defect=1, write_history=True, measure_performance=True)
+        run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/phase_1b1_exp.yaml", class_name="transistor", batch_size=2, runs_per_defect=1, write_history=True, measure_performance=True)
+        run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/phase_1b1_exp.yaml", class_name="wood", batch_size=2, runs_per_defect=1, write_history=True, measure_performance=True)
+        run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/phase_1b1_exp.yaml", class_name="zipper", batch_size=2, runs_per_defect=1, write_history=True, measure_performance=True)
+        '''
 
         # --phase_1b2_exp.yaml--
-        run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/phase_1b2_exp.yaml", class_name="capsule", batch_size=2, runs_per_defect=2, write_history=True, measure_performance=True)
-        '''run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/phase_1b2_exp.yaml", class_name="carpet", batch_size=2, runs_per_defect=2, write_history=True, measure_performance=True)
-        run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/phase_1b2_exp.yaml", class_name="hazelnut", batch_size=2, runs_per_defect=2, write_history=True, measure_performance=True)
-        run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/phase_1b2_exp.yaml", class_name="metal_nut", batch_size=2, runs_per_defect=2, write_history=True, measure_performance=True)'''
+        # run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/phase_1b2_exp.yaml", class_name="capsule", batch_size=2, runs_per_defect=2, write_history=True, measure_performance=True)
+        # run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/phase_1b2_exp.yaml", class_name="carpet", batch_size=2, runs_per_defect=1, write_history=True, measure_performance=True)
+        # run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/phase_1b2_exp.yaml", class_name="hazelnut", batch_size=2, runs_per_defect=1, write_history=True, measure_performance=True)
+        # run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/phase_1b2_exp.yaml", class_name="metal_nut", batch_size=2, runs_per_defect=1, write_history=True, measure_performance=True)
+
+        # --phase_1b3_exp.yaml--
+        '''run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/phase_1b3_exp.yaml", class_name="capsule", batch_size=2, runs_per_defect=1, write_history=True, measure_performance=True)
+        run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/phase_1b3_exp.yaml", class_name="carpet", batch_size=2, runs_per_defect=1, write_history=True, measure_performance=True)
+        run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/phase_1b3_exp.yaml", class_name="hazelnut", batch_size=2, runs_per_defect=1, write_history=True, measure_performance=True)
+        run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/phase_1b3_exp.yaml", class_name="metal_nut", batch_size=2, runs_per_defect=1, write_history=True, measure_performance=True)'''
+
+        #log = CoreLog("patching_log.txt", flush=True, mode="w")
+        # --phase_1b1_patching_exp.yaml--
+        '''run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/phase_1b1_patching_exp.yaml", class_name="bottle", batch_size=2, runs_per_defect=1, write_history=True, measure_performance=True)
+        run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/phase_1b1_patching_exp.yaml", class_name="cable", batch_size=2, runs_per_defect=1, write_history=True, measure_performance=True)
+        run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/phase_1b1_patching_exp.yaml", class_name="capsule", batch_size=2, runs_per_defect=1, write_history=True, measure_performance=True)
+        run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/phase_1b1_patching_exp.yaml", class_name="carpet", batch_size=2, runs_per_defect=1, write_history=True, measure_performance=True)
+        run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/phase_1b1_patching_exp.yaml", class_name="grid", batch_size=2, runs_per_defect=1, write_history=True, measure_performance=True)
+        run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/phase_1b1_patching_exp.yaml", class_name="hazelnut", batch_size=2, runs_per_defect=1, write_history=True, measure_performance=True)
+        run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/phase_1b1_patching_exp.yaml", class_name="leather", batch_size=2, runs_per_defect=1, write_history=True, measure_performance=True)
+        run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/phase_1b1_patching_exp.yaml", class_name="metal_nut", batch_size=2, runs_per_defect=1, write_history=True, measure_performance=True)
+        run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/phase_1b1_patching_exp.yaml", class_name="pill", batch_size=2, runs_per_defect=1, write_history=True, measure_performance=True)
+        run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/phase_1b1_patching_exp.yaml", class_name="screw", batch_size=2, runs_per_defect=1, write_history=True, measure_performance=True)
+        run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/phase_1b1_patching_exp.yaml", class_name="tile", batch_size=2, runs_per_defect=1, write_history=True, measure_performance=True)
+        run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/phase_1b1_patching_exp.yaml", class_name="toothbrush", batch_size=2, runs_per_defect=1, write_history=True, measure_performance=True)
+        run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/phase_1b1_patching_exp.yaml", class_name="transistor", batch_size=2, runs_per_defect=1, write_history=True, measure_performance=True)
+        run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/phase_1b1_patching_exp.yaml", class_name="wood", batch_size=2, runs_per_defect=1, write_history=True, measure_performance=True)
+        run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/phase_1b1_patching_exp.yaml", class_name="zipper", batch_size=2, runs_per_defect=1, write_history=True, measure_performance=True)
+        '''
+
 
         log.info("Program end")
     except Exception as e:
