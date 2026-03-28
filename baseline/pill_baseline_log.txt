@@ -1,0 +1,1888 @@
+[2026-03-26 17:21:32] INFO: Program start
+[2026-03-26 17:21:32] INFO: ===StableDiffusion AD Model Class===
+[2026-03-26 17:21:32] INFO: StableDiffusion AD Model Configurations:
+[2026-03-26 17:21:32] INFO: StableDiffusion AD Model Configurations {
+[2026-03-26 17:21:32] INFO: model:
+[2026-03-26 17:21:32] INFO:     model_id: None
+[2026-03-26 17:21:32] INFO:     revision: f03de327dd89b501a01da37fc5240cf4fdba85a1
+[2026-03-26 17:21:32] INFO:     torch_dtype: torch.float16
+[2026-03-26 17:21:32] INFO:     torch_device: cuda
+[2026-03-26 17:21:32] INFO:     seed: [123456789, 234567891, 345678912, 456789123, 567891234, 678912345, 789123456]
+[2026-03-26 17:21:32] INFO: model_tokenizer:
+[2026-03-26 17:21:32] INFO:     padding: max_length
+[2026-03-26 17:21:32] INFO:     max_length: pipe.tokenizer.model_max_length
+[2026-03-26 17:21:32] INFO:     truncation: True
+[2026-03-26 17:21:32] INFO:     return_tensors: pt
+[2026-03-26 17:21:32] INFO: }
+[2026-03-26 17:21:34] INFO: scheduler_prediction:
+[2026-03-26 17:21:34] INFO:     scheduler_class: DDPMScheduler
+[2026-03-26 17:21:34] INFO:     prediction_type: epsilon
+[2026-03-26 17:21:34] INFO:     num_train_timesteps: 1000
+[2026-03-26 17:21:34] INFO:     beta_schedule: scaled_linear
+[2026-03-26 17:21:34] INFO:     steps_offset: 1
+[2026-03-26 17:21:34] INFO: Running class='pill', defect='good', runs=5
+[2026-03-26 17:21:34] INFO: Experiment Configurations <pill, good>
+[2026-03-26 17:21:34] INFO: Experiment Configurations {
+[2026-03-26 17:21:34] INFO: baseline_configs:
+[2026-03-26 17:21:34] INFO:     text_prompt_set: empty
+[2026-03-26 17:21:34] INFO:     use_cfg: False
+[2026-03-26 17:21:34] INFO:     guidance_scale: 1.0
+[2026-03-26 17:21:34] INFO:     image_batch:
+[2026-03-26 17:21:34] INFO:         class_name: pill
+[2026-03-26 17:21:34] INFO:         defect_type: good
+[2026-03-26 17:21:34] INFO:         image_W: 512
+[2026-03-26 17:21:34] INFO:         image_H: 512
+[2026-03-26 17:21:34] INFO:     patching:
+[2026-03-26 17:21:34] INFO:         patching_enabled: False
+[2026-03-26 17:21:34] INFO:         patch_size: 16
+[2026-03-26 17:21:34] INFO:         patch_stride: 8
+[2026-03-26 17:21:34] INFO:         patch_aggregation: mean
+[2026-03-26 17:21:34] INFO:     batch_size: 26
+[2026-03-26 17:21:34] INFO:     residual_definition_type: default
+[2026-03-26 17:21:34] INFO:     timestep_strategy: TimestepStrategy.DEFAULT
+[2026-03-26 17:21:34] INFO:     timestep_percent: 1.0
+[2026-03-26 17:21:34] INFO:     total_timesteps: 2000
+[2026-03-26 17:21:34] INFO:     sample_interval: 25
+[2026-03-26 17:21:34] INFO:     is_calibrated: False
+[2026-03-26 17:21:34] INFO: }
+[2026-03-26 17:21:34] INFO: Experiment Start
+[2026-03-26 17:25:31] INFO: Experiment end
+[2026-03-26 17:25:31] INFO: Experiment Start
+[2026-03-26 17:29:27] INFO: Experiment end
+[2026-03-26 17:29:27] INFO: Experiment Start
+[2026-03-26 17:33:24] INFO: Experiment end
+[2026-03-26 17:33:24] INFO: Experiment Start
+[2026-03-26 17:37:22] INFO: Experiment end
+[2026-03-26 17:37:22] INFO: Experiment Start
+[2026-03-26 17:41:19] INFO: Experiment end
+[2026-03-26 17:41:19] INFO: Running class='pill', defect='color', runs=5
+[2026-03-26 17:41:19] INFO: Experiment Configurations <pill, color>
+[2026-03-26 17:41:19] INFO: Experiment Configurations {
+[2026-03-26 17:41:19] INFO: baseline_configs:
+[2026-03-26 17:41:19] INFO:     text_prompt_set: empty
+[2026-03-26 17:41:19] INFO:     use_cfg: False
+[2026-03-26 17:41:19] INFO:     guidance_scale: 1.0
+[2026-03-26 17:41:19] INFO:     image_batch:
+[2026-03-26 17:41:19] INFO:         class_name: pill
+[2026-03-26 17:41:19] INFO:         defect_type: color
+[2026-03-26 17:41:19] INFO:         image_W: 512
+[2026-03-26 17:41:19] INFO:         image_H: 512
+[2026-03-26 17:41:19] INFO:     patching:
+[2026-03-26 17:41:19] INFO:         patching_enabled: False
+[2026-03-26 17:41:19] INFO:         patch_size: 16
+[2026-03-26 17:41:19] INFO:         patch_stride: 8
+[2026-03-26 17:41:19] INFO:         patch_aggregation: mean
+[2026-03-26 17:41:19] INFO:     batch_size: 25
+[2026-03-26 17:41:19] INFO:     residual_definition_type: default
+[2026-03-26 17:41:19] INFO:     timestep_strategy: TimestepStrategy.DEFAULT
+[2026-03-26 17:41:19] INFO:     timestep_percent: 1.0
+[2026-03-26 17:41:19] INFO:     total_timesteps: 2000
+[2026-03-26 17:41:19] INFO:     sample_interval: 25
+[2026-03-26 17:41:19] INFO:     is_calibrated: False
+[2026-03-26 17:41:19] INFO: }
+[2026-03-26 17:41:19] INFO: Experiment Start - Run 1/7
+[2026-03-26 17:45:08] INFO: ---Anomaly Scores---
+[2026-03-26 17:45:08] INFO: ---MSE---
+[2026-03-26 17:45:08] INFO: ROC-AUC: 0.7000
+[2026-03-26 17:45:08] INFO: AP: 0.6025
+[2026-03-26 17:45:08] INFO: ---MAX---
+[2026-03-26 17:45:08] INFO: ROC-AUC: 0.6662
+[2026-03-26 17:45:08] INFO: AP: 0.7133
+[2026-03-26 17:45:08] INFO: ---TOPK---
+[2026-03-26 17:45:08] INFO: top5_mean {
+[2026-03-26 17:45:08] INFO: ROC-AUC: 0.7077
+[2026-03-26 17:45:08] INFO: AP: 0.5995
+[2026-03-26 17:45:08] INFO: }
+[2026-03-26 17:45:08] INFO: top2_mean {
+[2026-03-26 17:45:08] INFO: ROC-AUC: 0.7092
+[2026-03-26 17:45:08] INFO: AP: 0.6066
+[2026-03-26 17:45:08] INFO: }
+[2026-03-26 17:45:08] INFO: top1_mean {
+[2026-03-26 17:45:08] INFO: ROC-AUC: 0.7108
+[2026-03-26 17:45:08] INFO: AP: 0.6144
+[2026-03-26 17:45:08] INFO: }
+[2026-03-26 17:45:08] INFO: top0.5_mean {
+[2026-03-26 17:45:08] INFO: ROC-AUC: 0.7092
+[2026-03-26 17:45:08] INFO: AP: 0.6153
+[2026-03-26 17:45:08] INFO: }
+[2026-03-26 17:45:08] INFO: top0.1_mean {
+[2026-03-26 17:45:08] INFO: ROC-AUC: 0.6477
+[2026-03-26 17:45:08] INFO: AP: 0.5974
+[2026-03-26 17:45:08] INFO: }
+[2026-03-26 17:45:08] INFO: ---VAR---
+[2026-03-26 17:45:08] INFO: ROC-AUC: 0.6708
+[2026-03-26 17:45:08] INFO: AP: 0.6207
+[2026-03-26 17:45:08] INFO: ---STD---
+[2026-03-26 17:45:08] INFO: ROC-AUC: 0.6708
+[2026-03-26 17:45:08] INFO: AP: 0.6207
+[2026-03-26 17:45:08] INFO: Experiment end
+[2026-03-26 17:45:08] INFO: Experiment Start - Run 2/7
+[2026-03-26 17:48:56] INFO: ---Anomaly Scores---
+[2026-03-26 17:48:56] INFO: ---MSE---
+[2026-03-26 17:48:56] INFO: ROC-AUC: 0.6923
+[2026-03-26 17:48:56] INFO: AP: 0.6216
+[2026-03-26 17:48:56] INFO: ---MAX---
+[2026-03-26 17:48:56] INFO: ROC-AUC: 0.3123
+[2026-03-26 17:48:56] INFO: AP: 0.3891
+[2026-03-26 17:48:56] INFO: [diagnostic] ROC-AUC (flipped): 0.6877
+[2026-03-26 17:48:56] INFO: [diagnostic] AP (flipped): 0.6741
+[2026-03-26 17:48:56] INFO: [diagnostic] good scores: n=26, mean=16.8925, median=15.9840, min=12.6319, max=21.3341
+[2026-03-26 17:48:56] INFO: [diagnostic] defect scores: n=25, mean=15.4942, median=15.2870, min=12.4700, max=19.6488
+[2026-03-26 17:48:56] WARN: Suspicious score inversion: ROC-AUC=0.3123, AP corroborates (flipped=0.6741 > raw=0.3891)
+[2026-03-26 17:48:56] INFO: ---TOPK---
+[2026-03-26 17:48:56] INFO: top5_mean {
+[2026-03-26 17:48:56] INFO: ROC-AUC: 0.6754
+[2026-03-26 17:48:56] INFO: AP: 0.5847
+[2026-03-26 17:48:56] INFO: }
+[2026-03-26 17:48:56] INFO: top2_mean {
+[2026-03-26 17:48:56] INFO: ROC-AUC: 0.6523
+[2026-03-26 17:48:56] INFO: AP: 0.5664
+[2026-03-26 17:48:56] INFO: }
+[2026-03-26 17:48:56] INFO: top1_mean {
+[2026-03-26 17:48:56] INFO: ROC-AUC: 0.6538
+[2026-03-26 17:48:56] INFO: AP: 0.5740
+[2026-03-26 17:48:56] INFO: }
+[2026-03-26 17:48:56] INFO: top0.5_mean {
+[2026-03-26 17:48:56] INFO: ROC-AUC: 0.6462
+[2026-03-26 17:48:56] INFO: AP: 0.5746
+[2026-03-26 17:48:56] INFO: }
+[2026-03-26 17:48:56] INFO: top0.1_mean {
+[2026-03-26 17:48:56] INFO: ROC-AUC: 0.5631
+[2026-03-26 17:48:56] INFO: AP: 0.5417
+[2026-03-26 17:48:56] INFO: }
+[2026-03-26 17:48:56] INFO: ---VAR---
+[2026-03-26 17:48:56] INFO: ROC-AUC: 0.6092
+[2026-03-26 17:48:56] INFO: AP: 0.5980
+[2026-03-26 17:48:56] INFO: ---STD---
+[2026-03-26 17:48:56] INFO: ROC-AUC: 0.6092
+[2026-03-26 17:48:56] INFO: AP: 0.5980
+[2026-03-26 17:48:56] INFO: Experiment end
+[2026-03-26 17:48:56] INFO: Experiment Start - Run 3/7
+[2026-03-26 17:52:45] INFO: ---Anomaly Scores---
+[2026-03-26 17:52:45] INFO: ---MSE---
+[2026-03-26 17:52:45] INFO: ROC-AUC: 0.6985
+[2026-03-26 17:52:45] INFO: AP: 0.6163
+[2026-03-26 17:52:45] INFO: ---MAX---
+[2026-03-26 17:52:45] INFO: ROC-AUC: 0.3692
+[2026-03-26 17:52:45] INFO: AP: 0.4319
+[2026-03-26 17:52:45] INFO: [diagnostic] ROC-AUC (flipped): 0.6308
+[2026-03-26 17:52:45] INFO: [diagnostic] AP (flipped): 0.6139
+[2026-03-26 17:52:45] INFO: [diagnostic] good scores: n=26, mean=15.6885, median=15.1283, min=12.1221, max=21.0875
+[2026-03-26 17:52:45] INFO: [diagnostic] defect scores: n=25, mean=14.9351, median=14.4911, min=12.4160, max=19.5865
+[2026-03-26 17:52:45] WARN: Suspicious score inversion: ROC-AUC=0.3692, AP corroborates (flipped=0.6139 > raw=0.4319)
+[2026-03-26 17:52:45] INFO: ---TOPK---
+[2026-03-26 17:52:45] INFO: top5_mean {
+[2026-03-26 17:52:45] INFO: ROC-AUC: 0.7015
+[2026-03-26 17:52:45] INFO: AP: 0.6142
+[2026-03-26 17:52:45] INFO: }
+[2026-03-26 17:52:45] INFO: top2_mean {
+[2026-03-26 17:52:45] INFO: ROC-AUC: 0.6985
+[2026-03-26 17:52:45] INFO: AP: 0.6047
+[2026-03-26 17:52:45] INFO: }
+[2026-03-26 17:52:45] INFO: top1_mean {
+[2026-03-26 17:52:45] INFO: ROC-AUC: 0.6954
+[2026-03-26 17:52:45] INFO: AP: 0.5981
+[2026-03-26 17:52:45] INFO: }
+[2026-03-26 17:52:45] INFO: top0.5_mean {
+[2026-03-26 17:52:45] INFO: ROC-AUC: 0.6969
+[2026-03-26 17:52:45] INFO: AP: 0.5992
+[2026-03-26 17:52:45] INFO: }
+[2026-03-26 17:52:45] INFO: top0.1_mean {
+[2026-03-26 17:52:45] INFO: ROC-AUC: 0.6169
+[2026-03-26 17:52:45] INFO: AP: 0.5679
+[2026-03-26 17:52:45] INFO: }
+[2026-03-26 17:52:45] INFO: ---VAR---
+[2026-03-26 17:52:45] INFO: ROC-AUC: 0.6600
+[2026-03-26 17:52:45] INFO: AP: 0.6192
+[2026-03-26 17:52:45] INFO: ---STD---
+[2026-03-26 17:52:45] INFO: ROC-AUC: 0.6600
+[2026-03-26 17:52:45] INFO: AP: 0.6192
+[2026-03-26 17:52:45] INFO: Experiment end
+[2026-03-26 17:52:45] INFO: Experiment Start - Run 4/7
+[2026-03-26 17:56:34] INFO: ---Anomaly Scores---
+[2026-03-26 17:56:34] INFO: ---MSE---
+[2026-03-26 17:56:34] INFO: ROC-AUC: 0.6923
+[2026-03-26 17:56:34] INFO: AP: 0.6177
+[2026-03-26 17:56:34] INFO: ---MAX---
+[2026-03-26 17:56:34] INFO: ROC-AUC: 0.4077
+[2026-03-26 17:56:34] INFO: AP: 0.4172
+[2026-03-26 17:56:34] INFO: [diagnostic] ROC-AUC (flipped): 0.5923
+[2026-03-26 17:56:34] INFO: [diagnostic] AP (flipped): 0.5379
+[2026-03-26 17:56:34] INFO: [diagnostic] good scores: n=26, mean=16.3554, median=16.1918, min=12.4714, max=23.1617
+[2026-03-26 17:56:34] INFO: [diagnostic] defect scores: n=25, mean=15.3534, median=15.3080, min=12.2266, max=20.0902
+[2026-03-26 17:56:34] WARN: Suspicious score inversion: ROC-AUC=0.4077, AP corroborates (flipped=0.5379 > raw=0.4172)
+[2026-03-26 17:56:34] INFO: ---TOPK---
+[2026-03-26 17:56:34] INFO: top5_mean {
+[2026-03-26 17:56:34] INFO: ROC-AUC: 0.6938
+[2026-03-26 17:56:34] INFO: AP: 0.6071
+[2026-03-26 17:56:34] INFO: }
+[2026-03-26 17:56:34] INFO: top2_mean {
+[2026-03-26 17:56:34] INFO: ROC-AUC: 0.7015
+[2026-03-26 17:56:34] INFO: AP: 0.6138
+[2026-03-26 17:56:34] INFO: }
+[2026-03-26 17:56:34] INFO: top1_mean {
+[2026-03-26 17:56:34] INFO: ROC-AUC: 0.6969
+[2026-03-26 17:56:34] INFO: AP: 0.5988
+[2026-03-26 17:56:34] INFO: }
+[2026-03-26 17:56:34] INFO: top0.5_mean {
+[2026-03-26 17:56:34] INFO: ROC-AUC: 0.7000
+[2026-03-26 17:56:34] INFO: AP: 0.5934
+[2026-03-26 17:56:34] INFO: }
+[2026-03-26 17:56:34] INFO: top0.1_mean {
+[2026-03-26 17:56:34] INFO: ROC-AUC: 0.6200
+[2026-03-26 17:56:34] INFO: AP: 0.5557
+[2026-03-26 17:56:34] INFO: }
+[2026-03-26 17:56:34] INFO: ---VAR---
+[2026-03-26 17:56:34] INFO: ROC-AUC: 0.6308
+[2026-03-26 17:56:34] INFO: AP: 0.6341
+[2026-03-26 17:56:34] INFO: ---STD---
+[2026-03-26 17:56:34] INFO: ROC-AUC: 0.6308
+[2026-03-26 17:56:34] INFO: AP: 0.6341
+[2026-03-26 17:56:34] INFO: Experiment end
+[2026-03-26 17:56:34] INFO: Experiment Start - Run 5/7
+[2026-03-26 18:00:23] INFO: ---Anomaly Scores---
+[2026-03-26 18:00:23] INFO: ---MSE---
+[2026-03-26 18:00:23] INFO: ROC-AUC: 0.7092
+[2026-03-26 18:00:23] INFO: AP: 0.6228
+[2026-03-26 18:00:23] INFO: ---MAX---
+[2026-03-26 18:00:23] INFO: ROC-AUC: 0.4262
+[2026-03-26 18:00:23] INFO: AP: 0.4516
+[2026-03-26 18:00:23] INFO: [diagnostic] ROC-AUC (flipped): 0.5738
+[2026-03-26 18:00:23] INFO: [diagnostic] AP (flipped): 0.5564
+[2026-03-26 18:00:23] INFO: [diagnostic] good scores: n=26, mean=15.1794, median=14.6105, min=12.1750, max=19.8360
+[2026-03-26 18:00:23] INFO: [diagnostic] defect scores: n=25, mean=14.7101, median=14.4584, min=12.5494, max=19.3554
+[2026-03-26 18:00:23] WARN: Suspicious score inversion: ROC-AUC=0.4262, AP corroborates (flipped=0.5564 > raw=0.4516)
+[2026-03-26 18:00:23] INFO: ---TOPK---
+[2026-03-26 18:00:23] INFO: top5_mean {
+[2026-03-26 18:00:23] INFO: ROC-AUC: 0.7046
+[2026-03-26 18:00:23] INFO: AP: 0.6091
+[2026-03-26 18:00:23] INFO: }
+[2026-03-26 18:00:23] INFO: top2_mean {
+[2026-03-26 18:00:23] INFO: ROC-AUC: 0.7169
+[2026-03-26 18:00:23] INFO: AP: 0.6140
+[2026-03-26 18:00:23] INFO: }
+[2026-03-26 18:00:23] INFO: top1_mean {
+[2026-03-26 18:00:23] INFO: ROC-AUC: 0.7108
+[2026-03-26 18:00:23] INFO: AP: 0.6132
+[2026-03-26 18:00:23] INFO: }
+[2026-03-26 18:00:23] INFO: top0.5_mean {
+[2026-03-26 18:00:23] INFO: ROC-AUC: 0.7077
+[2026-03-26 18:00:23] INFO: AP: 0.6095
+[2026-03-26 18:00:23] INFO: }
+[2026-03-26 18:00:23] INFO: top0.1_mean {
+[2026-03-26 18:00:23] INFO: ROC-AUC: 0.6462
+[2026-03-26 18:00:23] INFO: AP: 0.5779
+[2026-03-26 18:00:23] INFO: }
+[2026-03-26 18:00:23] INFO: ---VAR---
+[2026-03-26 18:00:23] INFO: ROC-AUC: 0.6538
+[2026-03-26 18:00:23] INFO: AP: 0.6255
+[2026-03-26 18:00:23] INFO: ---STD---
+[2026-03-26 18:00:23] INFO: ROC-AUC: 0.6538
+[2026-03-26 18:00:23] INFO: AP: 0.6255
+[2026-03-26 18:00:23] INFO: Experiment end
+[2026-03-26 18:00:23] INFO: Running class='pill', defect='combined', runs=5
+[2026-03-26 18:00:23] INFO: Experiment Configurations <pill, combined>
+[2026-03-26 18:00:23] INFO: Experiment Configurations {
+[2026-03-26 18:00:23] INFO: baseline_configs:
+[2026-03-26 18:00:23] INFO:     text_prompt_set: empty
+[2026-03-26 18:00:23] INFO:     use_cfg: False
+[2026-03-26 18:00:23] INFO:     guidance_scale: 1.0
+[2026-03-26 18:00:23] INFO:     image_batch:
+[2026-03-26 18:00:23] INFO:         class_name: pill
+[2026-03-26 18:00:23] INFO:         defect_type: combined
+[2026-03-26 18:00:23] INFO:         image_W: 512
+[2026-03-26 18:00:23] INFO:         image_H: 512
+[2026-03-26 18:00:23] INFO:     patching:
+[2026-03-26 18:00:23] INFO:         patching_enabled: False
+[2026-03-26 18:00:23] INFO:         patch_size: 16
+[2026-03-26 18:00:23] INFO:         patch_stride: 8
+[2026-03-26 18:00:23] INFO:         patch_aggregation: mean
+[2026-03-26 18:00:23] INFO:     batch_size: 17
+[2026-03-26 18:00:23] INFO:     residual_definition_type: default
+[2026-03-26 18:00:23] INFO:     timestep_strategy: TimestepStrategy.DEFAULT
+[2026-03-26 18:00:23] INFO:     timestep_percent: 1.0
+[2026-03-26 18:00:23] INFO:     total_timesteps: 2000
+[2026-03-26 18:00:23] INFO:     sample_interval: 25
+[2026-03-26 18:00:23] INFO:     is_calibrated: False
+[2026-03-26 18:00:23] INFO: }
+[2026-03-26 18:00:23] INFO: Experiment Start - Run 1/7
+[2026-03-26 18:03:00] INFO: ---Anomaly Scores---
+[2026-03-26 18:03:00] INFO: ---MSE---
+[2026-03-26 18:03:00] INFO: ROC-AUC: 0.8462
+[2026-03-26 18:03:00] INFO: AP: 0.6900
+[2026-03-26 18:03:00] INFO: ---MAX---
+[2026-03-26 18:03:00] INFO: ROC-AUC: 0.5090
+[2026-03-26 18:03:00] INFO: AP: 0.5305
+[2026-03-26 18:03:00] INFO: [diagnostic] ROC-AUC (flipped): 0.4910
+[2026-03-26 18:03:00] INFO: [diagnostic] AP (flipped): 0.4549
+[2026-03-26 18:03:00] INFO: [diagnostic] good scores: n=26, mean=15.3289, median=15.1832, min=12.2332, max=18.6897
+[2026-03-26 18:03:00] INFO: [diagnostic] defect scores: n=17, mean=15.9248, median=14.8431, min=12.2079, max=22.6969
+[2026-03-26 18:03:00] WARN: Catastrophic failure: ROC-AUC=0.5090, near-chance, no discriminative signal
+[2026-03-26 18:03:00] INFO: ---TOPK---
+[2026-03-26 18:03:00] INFO: top5_mean {
+[2026-03-26 18:03:00] INFO: ROC-AUC: 0.9389
+[2026-03-26 18:03:00] INFO: AP: 0.8803
+[2026-03-26 18:03:00] INFO: }
+[2026-03-26 18:03:00] INFO: top2_mean {
+[2026-03-26 18:03:00] INFO: ROC-AUC: 0.9593
+[2026-03-26 18:03:00] INFO: AP: 0.9303
+[2026-03-26 18:03:00] INFO: }
+[2026-03-26 18:03:00] INFO: top1_mean {
+[2026-03-26 18:03:00] INFO: ROC-AUC: 0.9457
+[2026-03-26 18:03:00] INFO: AP: 0.9106
+[2026-03-26 18:03:00] INFO: }
+[2026-03-26 18:03:00] INFO: top0.5_mean {
+[2026-03-26 18:03:00] INFO: ROC-AUC: 0.9344
+[2026-03-26 18:03:00] INFO: AP: 0.8946
+[2026-03-26 18:03:00] INFO: }
+[2026-03-26 18:03:00] INFO: top0.1_mean {
+[2026-03-26 18:03:00] INFO: ROC-AUC: 0.8824
+[2026-03-26 18:03:00] INFO: AP: 0.7811
+[2026-03-26 18:03:00] INFO: }
+[2026-03-26 18:03:00] INFO: ---VAR---
+[2026-03-26 18:03:00] INFO: ROC-AUC: 0.6719
+[2026-03-26 18:03:00] INFO: AP: 0.5238
+[2026-03-26 18:03:00] INFO: ---STD---
+[2026-03-26 18:03:00] INFO: ROC-AUC: 0.6719
+[2026-03-26 18:03:00] INFO: AP: 0.5238
+[2026-03-26 18:03:00] INFO: Experiment end
+[2026-03-26 18:03:00] INFO: Experiment Start - Run 2/7
+[2026-03-26 18:05:36] INFO: ---Anomaly Scores---
+[2026-03-26 18:05:36] INFO: ---MSE---
+[2026-03-26 18:05:36] INFO: ROC-AUC: 0.8507
+[2026-03-26 18:05:36] INFO: AP: 0.7018
+[2026-03-26 18:05:36] INFO: ---MAX---
+[2026-03-26 18:05:36] INFO: ROC-AUC: 0.3167
+[2026-03-26 18:05:36] INFO: AP: 0.3130
+[2026-03-26 18:05:36] INFO: [diagnostic] ROC-AUC (flipped): 0.6833
+[2026-03-26 18:05:36] INFO: [diagnostic] AP (flipped): 0.6185
+[2026-03-26 18:05:36] INFO: [diagnostic] good scores: n=26, mean=16.8925, median=15.9840, min=12.6319, max=21.3341
+[2026-03-26 18:05:36] INFO: [diagnostic] defect scores: n=17, mean=15.3176, median=15.0945, min=11.8506, max=18.7397
+[2026-03-26 18:05:36] WARN: Suspicious score inversion: ROC-AUC=0.3167, AP corroborates (flipped=0.6185 > raw=0.3130)
+[2026-03-26 18:05:36] INFO: ---TOPK---
+[2026-03-26 18:05:36] INFO: top5_mean {
+[2026-03-26 18:05:36] INFO: ROC-AUC: 0.9412
+[2026-03-26 18:05:36] INFO: AP: 0.8828
+[2026-03-26 18:05:36] INFO: }
+[2026-03-26 18:05:36] INFO: top2_mean {
+[2026-03-26 18:05:36] INFO: ROC-AUC: 0.9661
+[2026-03-26 18:05:36] INFO: AP: 0.9493
+[2026-03-26 18:05:36] INFO: }
+[2026-03-26 18:05:36] INFO: top1_mean {
+[2026-03-26 18:05:36] INFO: ROC-AUC: 0.9593
+[2026-03-26 18:05:36] INFO: AP: 0.9379
+[2026-03-26 18:05:36] INFO: }
+[2026-03-26 18:05:36] INFO: top0.5_mean {
+[2026-03-26 18:05:36] INFO: ROC-AUC: 0.9321
+[2026-03-26 18:05:36] INFO: AP: 0.8568
+[2026-03-26 18:05:36] INFO: }
+[2026-03-26 18:05:36] INFO: top0.1_mean {
+[2026-03-26 18:05:36] INFO: ROC-AUC: 0.8462
+[2026-03-26 18:05:36] INFO: AP: 0.6571
+[2026-03-26 18:05:36] INFO: }
+[2026-03-26 18:05:36] INFO: ---VAR---
+[2026-03-26 18:05:36] INFO: ROC-AUC: 0.7081
+[2026-03-26 18:05:36] INFO: AP: 0.5434
+[2026-03-26 18:05:36] INFO: ---STD---
+[2026-03-26 18:05:36] INFO: ROC-AUC: 0.7081
+[2026-03-26 18:05:36] INFO: AP: 0.5434
+[2026-03-26 18:05:36] INFO: Experiment end
+[2026-03-26 18:05:36] INFO: Experiment Start - Run 3/7
+[2026-03-26 18:08:11] INFO: ---Anomaly Scores---
+[2026-03-26 18:08:11] INFO: ---MSE---
+[2026-03-26 18:08:11] INFO: ROC-AUC: 0.8665
+[2026-03-26 18:08:11] INFO: AP: 0.7186
+[2026-03-26 18:08:11] INFO: ---MAX---
+[2026-03-26 18:08:11] INFO: ROC-AUC: 0.4163
+[2026-03-26 18:08:11] INFO: AP: 0.4263
+[2026-03-26 18:08:11] INFO: [diagnostic] ROC-AUC (flipped): 0.5837
+[2026-03-26 18:08:11] INFO: [diagnostic] AP (flipped): 0.5142
+[2026-03-26 18:08:11] INFO: [diagnostic] good scores: n=26, mean=15.6885, median=15.1283, min=12.1221, max=21.0875
+[2026-03-26 18:08:11] INFO: [diagnostic] defect scores: n=17, mean=15.4872, median=14.6494, min=12.4948, max=20.7211
+[2026-03-26 18:08:11] WARN: Suspicious score inversion: ROC-AUC=0.4163, AP corroborates (flipped=0.5142 > raw=0.4263)
+[2026-03-26 18:08:11] INFO: ---TOPK---
+[2026-03-26 18:08:11] INFO: top5_mean {
+[2026-03-26 18:08:11] INFO: ROC-AUC: 0.9502
+[2026-03-26 18:08:11] INFO: AP: 0.8809
+[2026-03-26 18:08:11] INFO: }
+[2026-03-26 18:08:11] INFO: top2_mean {
+[2026-03-26 18:08:11] INFO: ROC-AUC: 0.9615
+[2026-03-26 18:08:11] INFO: AP: 0.9160
+[2026-03-26 18:08:11] INFO: }
+[2026-03-26 18:08:11] INFO: top1_mean {
+[2026-03-26 18:08:11] INFO: ROC-AUC: 0.9434
+[2026-03-26 18:08:11] INFO: AP: 0.8963
+[2026-03-26 18:08:11] INFO: }
+[2026-03-26 18:08:11] INFO: top0.5_mean {
+[2026-03-26 18:08:11] INFO: ROC-AUC: 0.9321
+[2026-03-26 18:08:11] INFO: AP: 0.8855
+[2026-03-26 18:08:11] INFO: }
+[2026-03-26 18:08:11] INFO: top0.1_mean {
+[2026-03-26 18:08:11] INFO: ROC-AUC: 0.8462
+[2026-03-26 18:08:11] INFO: AP: 0.6813
+[2026-03-26 18:08:11] INFO: }
+[2026-03-26 18:08:11] INFO: ---VAR---
+[2026-03-26 18:08:11] INFO: ROC-AUC: 0.7014
+[2026-03-26 18:08:11] INFO: AP: 0.5442
+[2026-03-26 18:08:11] INFO: ---STD---
+[2026-03-26 18:08:11] INFO: ROC-AUC: 0.7014
+[2026-03-26 18:08:11] INFO: AP: 0.5442
+[2026-03-26 18:08:11] INFO: Experiment end
+[2026-03-26 18:08:11] INFO: Experiment Start - Run 4/7
+[2026-03-26 18:10:47] INFO: ---Anomaly Scores---
+[2026-03-26 18:10:47] INFO: ---MSE---
+[2026-03-26 18:10:47] INFO: ROC-AUC: 0.8529
+[2026-03-26 18:10:47] INFO: AP: 0.7044
+[2026-03-26 18:10:47] INFO: ---MAX---
+[2026-03-26 18:10:47] INFO: ROC-AUC: 0.4910
+[2026-03-26 18:10:47] INFO: AP: 0.3913
+[2026-03-26 18:10:47] INFO: [diagnostic] ROC-AUC (flipped): 0.5090
+[2026-03-26 18:10:47] INFO: [diagnostic] AP (flipped): 0.3873
+[2026-03-26 18:10:47] INFO: [diagnostic] good scores: n=26, mean=16.3554, median=16.1918, min=12.4714, max=23.1617
+[2026-03-26 18:10:47] INFO: [diagnostic] defect scores: n=17, mean=16.1424, median=15.5833, min=13.3982, max=21.1293
+[2026-03-26 18:10:47] WARN: Catastrophic failure: ROC-AUC=0.4910, near-chance, no discriminative signal
+[2026-03-26 18:10:47] INFO: ---TOPK---
+[2026-03-26 18:10:47] INFO: top5_mean {
+[2026-03-26 18:10:47] INFO: ROC-AUC: 0.9502
+[2026-03-26 18:10:47] INFO: AP: 0.8824
+[2026-03-26 18:10:47] INFO: }
+[2026-03-26 18:10:47] INFO: top2_mean {
+[2026-03-26 18:10:47] INFO: ROC-AUC: 0.9661
+[2026-03-26 18:10:47] INFO: AP: 0.9450
+[2026-03-26 18:10:47] INFO: }
+[2026-03-26 18:10:47] INFO: top1_mean {
+[2026-03-26 18:10:47] INFO: ROC-AUC: 0.9570
+[2026-03-26 18:10:47] INFO: AP: 0.9282
+[2026-03-26 18:10:47] INFO: }
+[2026-03-26 18:10:47] INFO: top0.5_mean {
+[2026-03-26 18:10:47] INFO: ROC-AUC: 0.9412
+[2026-03-26 18:10:47] INFO: AP: 0.8979
+[2026-03-26 18:10:47] INFO: }
+[2026-03-26 18:10:47] INFO: top0.1_mean {
+[2026-03-26 18:10:47] INFO: ROC-AUC: 0.8529
+[2026-03-26 18:10:47] INFO: AP: 0.7082
+[2026-03-26 18:10:47] INFO: }
+[2026-03-26 18:10:47] INFO: ---VAR---
+[2026-03-26 18:10:47] INFO: ROC-AUC: 0.6810
+[2026-03-26 18:10:47] INFO: AP: 0.5189
+[2026-03-26 18:10:47] INFO: ---STD---
+[2026-03-26 18:10:47] INFO: ROC-AUC: 0.6810
+[2026-03-26 18:10:47] INFO: AP: 0.5189
+[2026-03-26 18:10:47] INFO: Experiment end
+[2026-03-26 18:10:47] INFO: Experiment Start - Run 5/7
+[2026-03-26 18:13:23] INFO: ---Anomaly Scores---
+[2026-03-26 18:13:23] INFO: ---MSE---
+[2026-03-26 18:13:23] INFO: ROC-AUC: 0.8620
+[2026-03-26 18:13:23] INFO: AP: 0.7110
+[2026-03-26 18:13:23] INFO: ---MAX---
+[2026-03-26 18:13:23] INFO: ROC-AUC: 0.4050
+[2026-03-26 18:13:23] INFO: AP: 0.3556
+[2026-03-26 18:13:23] INFO: [diagnostic] ROC-AUC (flipped): 0.5950
+[2026-03-26 18:13:23] INFO: [diagnostic] AP (flipped): 0.4798
+[2026-03-26 18:13:23] INFO: [diagnostic] good scores: n=26, mean=15.1794, median=14.6105, min=12.1750, max=19.8360
+[2026-03-26 18:13:23] INFO: [diagnostic] defect scores: n=17, mean=14.5633, median=14.1526, min=12.2188, max=19.4457
+[2026-03-26 18:13:23] WARN: Suspicious score inversion: ROC-AUC=0.4050, AP corroborates (flipped=0.4798 > raw=0.3556)
+[2026-03-26 18:13:23] INFO: ---TOPK---
+[2026-03-26 18:13:23] INFO: top5_mean {
+[2026-03-26 18:13:23] INFO: ROC-AUC: 0.9457
+[2026-03-26 18:13:23] INFO: AP: 0.8738
+[2026-03-26 18:13:23] INFO: }
+[2026-03-26 18:13:23] INFO: top2_mean {
+[2026-03-26 18:13:23] INFO: ROC-AUC: 0.9502
+[2026-03-26 18:13:23] INFO: AP: 0.9113
+[2026-03-26 18:13:23] INFO: }
+[2026-03-26 18:13:23] INFO: top1_mean {
+[2026-03-26 18:13:23] INFO: ROC-AUC: 0.9412
+[2026-03-26 18:13:23] INFO: AP: 0.8816
+[2026-03-26 18:13:23] INFO: }
+[2026-03-26 18:13:23] INFO: top0.5_mean {
+[2026-03-26 18:13:23] INFO: ROC-AUC: 0.9276
+[2026-03-26 18:13:23] INFO: AP: 0.8269
+[2026-03-26 18:13:23] INFO: }
+[2026-03-26 18:13:23] INFO: top0.1_mean {
+[2026-03-26 18:13:23] INFO: ROC-AUC: 0.8643
+[2026-03-26 18:13:23] INFO: AP: 0.6828
+[2026-03-26 18:13:23] INFO: }
+[2026-03-26 18:13:23] INFO: ---VAR---
+[2026-03-26 18:13:23] INFO: ROC-AUC: 0.6674
+[2026-03-26 18:13:23] INFO: AP: 0.5319
+[2026-03-26 18:13:23] INFO: ---STD---
+[2026-03-26 18:13:23] INFO: ROC-AUC: 0.6674
+[2026-03-26 18:13:23] INFO: AP: 0.5319
+[2026-03-26 18:13:23] INFO: Experiment end
+[2026-03-26 18:13:23] INFO: Running class='pill', defect='contamination', runs=5
+[2026-03-26 18:13:23] INFO: Experiment Configurations <pill, contamination>
+[2026-03-26 18:13:24] INFO: Experiment Configurations {
+[2026-03-26 18:13:24] INFO: baseline_configs:
+[2026-03-26 18:13:24] INFO:     text_prompt_set: empty
+[2026-03-26 18:13:24] INFO:     use_cfg: False
+[2026-03-26 18:13:24] INFO:     guidance_scale: 1.0
+[2026-03-26 18:13:24] INFO:     image_batch:
+[2026-03-26 18:13:24] INFO:         class_name: pill
+[2026-03-26 18:13:24] INFO:         defect_type: contamination
+[2026-03-26 18:13:24] INFO:         image_W: 512
+[2026-03-26 18:13:24] INFO:         image_H: 512
+[2026-03-26 18:13:24] INFO:     patching:
+[2026-03-26 18:13:24] INFO:         patching_enabled: False
+[2026-03-26 18:13:24] INFO:         patch_size: 16
+[2026-03-26 18:13:24] INFO:         patch_stride: 8
+[2026-03-26 18:13:24] INFO:         patch_aggregation: mean
+[2026-03-26 18:13:24] INFO:     batch_size: 21
+[2026-03-26 18:13:24] INFO:     residual_definition_type: default
+[2026-03-26 18:13:24] INFO:     timestep_strategy: TimestepStrategy.DEFAULT
+[2026-03-26 18:13:24] INFO:     timestep_percent: 1.0
+[2026-03-26 18:13:24] INFO:     total_timesteps: 2000
+[2026-03-26 18:13:24] INFO:     sample_interval: 25
+[2026-03-26 18:13:24] INFO:     is_calibrated: False
+[2026-03-26 18:13:24] INFO: }
+[2026-03-26 18:13:24] INFO: Experiment Start - Run 1/7
+[2026-03-26 18:16:35] INFO: ---Anomaly Scores---
+[2026-03-26 18:16:35] INFO: ---MSE---
+[2026-03-26 18:16:36] INFO: ROC-AUC: 0.6593
+[2026-03-26 18:16:36] INFO: AP: 0.5232
+[2026-03-26 18:16:36] INFO: ---MAX---
+[2026-03-26 18:16:36] INFO: ROC-AUC: 0.5348
+[2026-03-26 18:16:36] INFO: AP: 0.5402
+[2026-03-26 18:16:36] INFO: [diagnostic] ROC-AUC (flipped): 0.4652
+[2026-03-26 18:16:36] INFO: [diagnostic] AP (flipped): 0.4712
+[2026-03-26 18:16:36] INFO: [diagnostic] good scores: n=26, mean=15.3289, median=15.1832, min=12.2332, max=18.6897
+[2026-03-26 18:16:36] INFO: [diagnostic] defect scores: n=21, mean=15.7504, median=15.1903, min=12.1470, max=22.7820
+[2026-03-26 18:16:36] WARN: Catastrophic failure: ROC-AUC=0.5348, near-chance, no discriminative signal
+[2026-03-26 18:16:36] INFO: ---TOPK---
+[2026-03-26 18:16:36] INFO: top5_mean {
+[2026-03-26 18:16:36] INFO: ROC-AUC: 0.6465
+[2026-03-26 18:16:36] INFO: AP: 0.5205
+[2026-03-26 18:16:36] INFO: }
+[2026-03-26 18:16:36] INFO: top2_mean {
+[2026-03-26 18:16:36] INFO: ROC-AUC: 0.5897
+[2026-03-26 18:16:36] INFO: AP: 0.4976
+[2026-03-26 18:16:36] INFO: }
+[2026-03-26 18:16:36] INFO: top1_mean {
+[2026-03-26 18:16:36] INFO: ROC-AUC: 0.5440
+[2026-03-26 18:16:36] INFO: AP: 0.4839
+[2026-03-26 18:16:36] INFO: [diagnostic] ROC-AUC (flipped): 0.4560
+[2026-03-26 18:16:36] INFO: [diagnostic] AP (flipped): 0.4208
+[2026-03-26 18:16:36] INFO: [diagnostic] good scores: n=26, mean=49.8064, median=49.6522, min=47.0540, max=52.4964
+[2026-03-26 18:16:36] INFO: [diagnostic] defect scores: n=21, mean=50.0701, median=49.9670, min=48.6690, max=52.1649
+[2026-03-26 18:16:36] WARN: Catastrophic failure: ROC-AUC=0.5440, near-chance, no discriminative signal
+[2026-03-26 18:16:36] INFO: }
+[2026-03-26 18:16:36] INFO: top0.5_mean {
+[2026-03-26 18:16:36] INFO: ROC-AUC: 0.5110
+[2026-03-26 18:16:36] INFO: AP: 0.4660
+[2026-03-26 18:16:36] INFO: [diagnostic] ROC-AUC (flipped): 0.4890
+[2026-03-26 18:16:36] INFO: [diagnostic] AP (flipped): 0.4501
+[2026-03-26 18:16:36] INFO: [diagnostic] good scores: n=26, mean=60.0261, median=59.9652, min=56.4040, max=63.5215
+[2026-03-26 18:16:36] INFO: [diagnostic] defect scores: n=21, mean=60.1620, median=59.8909, min=58.1243, max=63.0160
+[2026-03-26 18:16:36] WARN: Catastrophic failure: ROC-AUC=0.5110, near-chance, no discriminative signal
+[2026-03-26 18:16:36] INFO: }
+[2026-03-26 18:16:36] INFO: top0.1_mean {
+[2026-03-26 18:16:36] INFO: ROC-AUC: 0.3956
+[2026-03-26 18:16:36] INFO: AP: 0.4151
+[2026-03-26 18:16:36] INFO: [diagnostic] ROC-AUC (flipped): 0.6044
+[2026-03-26 18:16:36] INFO: [diagnostic] AP (flipped): 0.5323
+[2026-03-26 18:16:36] INFO: [diagnostic] good scores: n=26, mean=87.6825, median=87.7546, min=82.4303, max=94.4009
+[2026-03-26 18:16:36] INFO: [diagnostic] defect scores: n=21, mean=87.0912, median=86.6218, min=83.1902, max=92.7318
+[2026-03-26 18:16:36] WARN: Suspicious score inversion: ROC-AUC=0.3956, AP corroborates (flipped=0.5323 > raw=0.4151)
+[2026-03-26 18:16:36] INFO: }
+[2026-03-26 18:16:36] INFO: ---VAR---
+[2026-03-26 18:16:36] INFO: ROC-AUC: 0.6392
+[2026-03-26 18:16:36] INFO: AP: 0.5279
+[2026-03-26 18:16:36] INFO: ---STD---
+[2026-03-26 18:16:36] INFO: ROC-AUC: 0.6392
+[2026-03-26 18:16:36] INFO: AP: 0.5279
+[2026-03-26 18:16:36] INFO: Experiment end
+[2026-03-26 18:16:36] INFO: Experiment Start - Run 2/7
+[2026-03-26 18:19:48] INFO: ---Anomaly Scores---
+[2026-03-26 18:19:48] INFO: ---MSE---
+[2026-03-26 18:19:48] INFO: ROC-AUC: 0.6484
+[2026-03-26 18:19:48] INFO: AP: 0.5132
+[2026-03-26 18:19:48] INFO: ---MAX---
+[2026-03-26 18:19:48] INFO: ROC-AUC: 0.3443
+[2026-03-26 18:19:48] INFO: AP: 0.3618
+[2026-03-26 18:19:48] INFO: [diagnostic] ROC-AUC (flipped): 0.6557
+[2026-03-26 18:19:48] INFO: [diagnostic] AP (flipped): 0.5805
+[2026-03-26 18:19:48] INFO: [diagnostic] good scores: n=26, mean=16.8925, median=15.9840, min=12.6319, max=21.3341
+[2026-03-26 18:19:48] INFO: [diagnostic] defect scores: n=21, mean=15.5717, median=15.2689, min=12.7779, max=18.6991
+[2026-03-26 18:19:48] WARN: Suspicious score inversion: ROC-AUC=0.3443, AP corroborates (flipped=0.5805 > raw=0.3618)
+[2026-03-26 18:19:48] INFO: ---TOPK---
+[2026-03-26 18:19:48] INFO: top5_mean {
+[2026-03-26 18:19:48] INFO: ROC-AUC: 0.6282
+[2026-03-26 18:19:48] INFO: AP: 0.5078
+[2026-03-26 18:19:48] INFO: }
+[2026-03-26 18:19:48] INFO: top2_mean {
+[2026-03-26 18:19:48] INFO: ROC-AUC: 0.5751
+[2026-03-26 18:19:48] INFO: AP: 0.4834
+[2026-03-26 18:19:48] INFO: }
+[2026-03-26 18:19:48] INFO: top1_mean {
+[2026-03-26 18:19:48] INFO: ROC-AUC: 0.5147
+[2026-03-26 18:19:48] INFO: AP: 0.4560
+[2026-03-26 18:19:48] INFO: [diagnostic] ROC-AUC (flipped): 0.4853
+[2026-03-26 18:19:48] INFO: [diagnostic] AP (flipped): 0.4328
+[2026-03-26 18:19:48] INFO: [diagnostic] good scores: n=26, mean=49.8906, median=49.9200, min=47.3683, max=52.7351
+[2026-03-26 18:19:48] INFO: [diagnostic] defect scores: n=21, mean=50.0765, median=50.0737, min=48.5420, max=52.2472
+[2026-03-26 18:19:48] WARN: Catastrophic failure: ROC-AUC=0.5147, near-chance, no discriminative signal
+[2026-03-26 18:19:48] INFO: }
+[2026-03-26 18:19:48] INFO: top0.5_mean {
+[2026-03-26 18:19:48] INFO: ROC-AUC: 0.4707
+[2026-03-26 18:19:48] INFO: AP: 0.4357
+[2026-03-26 18:19:48] INFO: [diagnostic] ROC-AUC (flipped): 0.5293
+[2026-03-26 18:19:48] INFO: [diagnostic] AP (flipped): 0.4654
+[2026-03-26 18:19:48] INFO: [diagnostic] good scores: n=26, mean=60.1559, median=60.2691, min=56.6715, max=64.3316
+[2026-03-26 18:19:48] INFO: [diagnostic] defect scores: n=21, mean=60.2004, median=59.9738, min=58.3443, max=63.1022
+[2026-03-26 18:19:48] WARN: Catastrophic failure: ROC-AUC=0.4707, near-chance, no discriminative signal
+[2026-03-26 18:19:48] INFO: }
+[2026-03-26 18:19:48] INFO: top0.1_mean {
+[2026-03-26 18:19:48] INFO: ROC-AUC: 0.3883
+[2026-03-26 18:19:48] INFO: AP: 0.4017
+[2026-03-26 18:19:48] INFO: [diagnostic] ROC-AUC (flipped): 0.6117
+[2026-03-26 18:19:48] INFO: [diagnostic] AP (flipped): 0.5374
+[2026-03-26 18:19:48] INFO: [diagnostic] good scores: n=26, mean=87.9774, median=87.6261, min=80.4722, max=96.8608
+[2026-03-26 18:19:48] INFO: [diagnostic] defect scores: n=21, mean=87.0325, median=85.9980, min=82.9278, max=92.3512
+[2026-03-26 18:19:48] WARN: Suspicious score inversion: ROC-AUC=0.3883, AP corroborates (flipped=0.5374 > raw=0.4017)
+[2026-03-26 18:19:48] INFO: }
+[2026-03-26 18:19:48] INFO: ---VAR---
+[2026-03-26 18:19:48] INFO: ROC-AUC: 0.5952
+[2026-03-26 18:19:48] INFO: AP: 0.4953
+[2026-03-26 18:19:48] INFO: ---STD---
+[2026-03-26 18:19:48] INFO: ROC-AUC: 0.5952
+[2026-03-26 18:19:48] INFO: AP: 0.4953
+[2026-03-26 18:19:48] INFO: Experiment end
+[2026-03-26 18:19:48] INFO: Experiment Start - Run 3/7
+[2026-03-26 18:23:01] INFO: ---Anomaly Scores---
+[2026-03-26 18:23:01] INFO: ---MSE---
+[2026-03-26 18:23:01] INFO: ROC-AUC: 0.6557
+[2026-03-26 18:23:01] INFO: AP: 0.5207
+[2026-03-26 18:23:01] INFO: ---MAX---
+[2026-03-26 18:23:01] INFO: ROC-AUC: 0.4267
+[2026-03-26 18:23:01] INFO: AP: 0.4433
+[2026-03-26 18:23:01] INFO: [diagnostic] ROC-AUC (flipped): 0.5733
+[2026-03-26 18:23:01] INFO: [diagnostic] AP (flipped): 0.5597
+[2026-03-26 18:23:01] INFO: [diagnostic] good scores: n=26, mean=15.6885, median=15.1283, min=12.1221, max=21.0875
+[2026-03-26 18:23:01] INFO: [diagnostic] defect scores: n=21, mean=15.1679, median=15.1437, min=11.6600, max=21.2026
+[2026-03-26 18:23:01] WARN: Suspicious score inversion: ROC-AUC=0.4267, AP corroborates (flipped=0.5597 > raw=0.4433)
+[2026-03-26 18:23:01] INFO: ---TOPK---
+[2026-03-26 18:23:01] INFO: top5_mean {
+[2026-03-26 18:23:01] INFO: ROC-AUC: 0.6355
+[2026-03-26 18:23:01] INFO: AP: 0.5284
+[2026-03-26 18:23:01] INFO: }
+[2026-03-26 18:23:01] INFO: top2_mean {
+[2026-03-26 18:23:01] INFO: ROC-AUC: 0.5934
+[2026-03-26 18:23:01] INFO: AP: 0.5089
+[2026-03-26 18:23:01] INFO: }
+[2026-03-26 18:23:01] INFO: top1_mean {
+[2026-03-26 18:23:01] INFO: ROC-AUC: 0.5531
+[2026-03-26 18:23:01] INFO: AP: 0.4946
+[2026-03-26 18:23:01] INFO: }
+[2026-03-26 18:23:01] INFO: top0.5_mean {
+[2026-03-26 18:23:01] INFO: ROC-AUC: 0.5000
+[2026-03-26 18:23:01] INFO: AP: 0.4737
+[2026-03-26 18:23:01] INFO: [diagnostic] ROC-AUC (flipped): 0.5000
+[2026-03-26 18:23:01] INFO: [diagnostic] AP (flipped): 0.4544
+[2026-03-26 18:23:01] INFO: [diagnostic] good scores: n=26, mean=59.9585, median=59.7737, min=57.1466, max=63.5633
+[2026-03-26 18:23:01] INFO: [diagnostic] defect scores: n=21, mean=60.0389, median=59.7271, min=58.1780, max=63.2087
+[2026-03-26 18:23:01] WARN: Catastrophic failure: ROC-AUC=0.5000, near-chance, no discriminative signal
+[2026-03-26 18:23:01] INFO: }
+[2026-03-26 18:23:01] INFO: top0.1_mean {
+[2026-03-26 18:23:01] INFO: ROC-AUC: 0.3901
+[2026-03-26 18:23:01] INFO: AP: 0.4026
+[2026-03-26 18:23:01] INFO: [diagnostic] ROC-AUC (flipped): 0.6099
+[2026-03-26 18:23:01] INFO: [diagnostic] AP (flipped): 0.5474
+[2026-03-26 18:23:01] INFO: [diagnostic] good scores: n=26, mean=87.5536, median=87.3449, min=82.6150, max=94.6930
+[2026-03-26 18:23:01] INFO: [diagnostic] defect scores: n=21, mean=86.7176, median=85.7969, min=83.6803, max=92.2850
+[2026-03-26 18:23:01] WARN: Suspicious score inversion: ROC-AUC=0.3901, AP corroborates (flipped=0.5474 > raw=0.4026)
+[2026-03-26 18:23:01] INFO: }
+[2026-03-26 18:23:01] INFO: ---VAR---
+[2026-03-26 18:23:01] INFO: ROC-AUC: 0.6172
+[2026-03-26 18:23:01] INFO: AP: 0.5135
+[2026-03-26 18:23:01] INFO: ---STD---
+[2026-03-26 18:23:01] INFO: ROC-AUC: 0.6172
+[2026-03-26 18:23:01] INFO: AP: 0.5135
+[2026-03-26 18:23:01] INFO: Experiment end
+[2026-03-26 18:23:01] INFO: Experiment Start - Run 4/7
+[2026-03-26 18:26:12] INFO: ---Anomaly Scores---
+[2026-03-26 18:26:12] INFO: ---MSE---
+[2026-03-26 18:26:12] INFO: ROC-AUC: 0.6557
+[2026-03-26 18:26:12] INFO: AP: 0.5200
+[2026-03-26 18:26:12] INFO: ---MAX---
+[2026-03-26 18:26:12] INFO: ROC-AUC: 0.4780
+[2026-03-26 18:26:12] INFO: AP: 0.4472
+[2026-03-26 18:26:12] INFO: [diagnostic] ROC-AUC (flipped): 0.5220
+[2026-03-26 18:26:12] INFO: [diagnostic] AP (flipped): 0.4371
+[2026-03-26 18:26:12] INFO: [diagnostic] good scores: n=26, mean=16.3554, median=16.1918, min=12.4714, max=23.1617
+[2026-03-26 18:26:12] INFO: [diagnostic] defect scores: n=21, mean=16.0720, median=15.3243, min=13.2027, max=24.8024
+[2026-03-26 18:26:12] WARN: Catastrophic failure: ROC-AUC=0.4780, near-chance, no discriminative signal
+[2026-03-26 18:26:12] INFO: ---TOPK---
+[2026-03-26 18:26:12] INFO: top5_mean {
+[2026-03-26 18:26:12] INFO: ROC-AUC: 0.6374
+[2026-03-26 18:26:12] INFO: AP: 0.5190
+[2026-03-26 18:26:12] INFO: }
+[2026-03-26 18:26:12] INFO: top2_mean {
+[2026-03-26 18:26:12] INFO: ROC-AUC: 0.5897
+[2026-03-26 18:26:12] INFO: AP: 0.5147
+[2026-03-26 18:26:12] INFO: }
+[2026-03-26 18:26:12] INFO: top1_mean {
+[2026-03-26 18:26:12] INFO: ROC-AUC: 0.5531
+[2026-03-26 18:26:12] INFO: AP: 0.5242
+[2026-03-26 18:26:12] INFO: }
+[2026-03-26 18:26:12] INFO: top0.5_mean {
+[2026-03-26 18:26:12] INFO: ROC-AUC: 0.5147
+[2026-03-26 18:26:12] INFO: AP: 0.4872
+[2026-03-26 18:26:12] INFO: [diagnostic] ROC-AUC (flipped): 0.4853
+[2026-03-26 18:26:12] INFO: [diagnostic] AP (flipped): 0.4571
+[2026-03-26 18:26:12] INFO: [diagnostic] good scores: n=26, mean=59.9570, median=59.9813, min=56.2565, max=63.7290
+[2026-03-26 18:26:12] INFO: [diagnostic] defect scores: n=21, mean=60.1669, median=59.8134, min=57.6478, max=63.4722
+[2026-03-26 18:26:12] WARN: Catastrophic failure: ROC-AUC=0.5147, near-chance, no discriminative signal
+[2026-03-26 18:26:12] INFO: }
+[2026-03-26 18:26:12] INFO: top0.1_mean {
+[2026-03-26 18:26:12] INFO: ROC-AUC: 0.4487
+[2026-03-26 18:26:12] INFO: AP: 0.4404
+[2026-03-26 18:26:12] INFO: [diagnostic] ROC-AUC (flipped): 0.5513
+[2026-03-26 18:26:12] INFO: [diagnostic] AP (flipped): 0.4931
+[2026-03-26 18:26:12] INFO: [diagnostic] good scores: n=26, mean=87.7392, median=87.7360, min=81.8141, max=95.4480
+[2026-03-26 18:26:12] INFO: [diagnostic] defect scores: n=21, mean=87.3269, median=87.1740, min=82.9320, max=92.8096
+[2026-03-26 18:26:12] WARN: Suspicious score inversion: ROC-AUC=0.4487, AP corroborates (flipped=0.4931 > raw=0.4404)
+[2026-03-26 18:26:12] INFO: }
+[2026-03-26 18:26:12] INFO: ---VAR---
+[2026-03-26 18:26:12] INFO: ROC-AUC: 0.5733
+[2026-03-26 18:26:12] INFO: AP: 0.4976
+[2026-03-26 18:26:12] INFO: ---STD---
+[2026-03-26 18:26:12] INFO: ROC-AUC: 0.5733
+[2026-03-26 18:26:12] INFO: AP: 0.4976
+[2026-03-26 18:26:12] INFO: Experiment end
+[2026-03-26 18:26:12] INFO: Experiment Start - Run 5/7
+[2026-03-26 18:29:25] INFO: ---Anomaly Scores---
+[2026-03-26 18:29:25] INFO: ---MSE---
+[2026-03-26 18:29:25] INFO: ROC-AUC: 0.6648
+[2026-03-26 18:29:25] INFO: AP: 0.5252
+[2026-03-26 18:29:25] INFO: ---MAX---
+[2026-03-26 18:29:25] INFO: ROC-AUC: 0.3883
+[2026-03-26 18:29:25] INFO: AP: 0.3957
+[2026-03-26 18:29:25] INFO: [diagnostic] ROC-AUC (flipped): 0.6117
+[2026-03-26 18:29:25] INFO: [diagnostic] AP (flipped): 0.5347
+[2026-03-26 18:29:25] INFO: [diagnostic] good scores: n=26, mean=15.1794, median=14.6105, min=12.1750, max=19.8360
+[2026-03-26 18:29:25] INFO: [diagnostic] defect scores: n=21, mean=14.4999, median=13.9186, min=12.8722, max=17.4209
+[2026-03-26 18:29:25] WARN: Suspicious score inversion: ROC-AUC=0.3883, AP corroborates (flipped=0.5347 > raw=0.3957)
+[2026-03-26 18:29:25] INFO: ---TOPK---
+[2026-03-26 18:29:25] INFO: top5_mean {
+[2026-03-26 18:29:25] INFO: ROC-AUC: 0.6575
+[2026-03-26 18:29:25] INFO: AP: 0.5283
+[2026-03-26 18:29:25] INFO: }
+[2026-03-26 18:29:25] INFO: top2_mean {
+[2026-03-26 18:29:25] INFO: ROC-AUC: 0.5989
+[2026-03-26 18:29:25] INFO: AP: 0.5033
+[2026-03-26 18:29:25] INFO: }
+[2026-03-26 18:29:25] INFO: top1_mean {
+[2026-03-26 18:29:25] INFO: ROC-AUC: 0.5568
+[2026-03-26 18:29:25] INFO: AP: 0.4816
+[2026-03-26 18:29:25] INFO: }
+[2026-03-26 18:29:25] INFO: top0.5_mean {
+[2026-03-26 18:29:25] INFO: ROC-AUC: 0.5293
+[2026-03-26 18:29:25] INFO: AP: 0.4687
+[2026-03-26 18:29:25] INFO: [diagnostic] ROC-AUC (flipped): 0.4707
+[2026-03-26 18:29:25] INFO: [diagnostic] AP (flipped): 0.4309
+[2026-03-26 18:29:25] INFO: [diagnostic] good scores: n=26, mean=59.7205, median=59.6390, min=56.0060, max=64.1275
+[2026-03-26 18:29:25] INFO: [diagnostic] defect scores: n=21, mean=59.9099, median=59.7017, min=57.8576, max=62.5164
+[2026-03-26 18:29:25] WARN: Catastrophic failure: ROC-AUC=0.5293, near-chance, no discriminative signal
+[2026-03-26 18:29:25] INFO: }
+[2026-03-26 18:29:25] INFO: top0.1_mean {
+[2026-03-26 18:29:25] INFO: ROC-AUC: 0.4121
+[2026-03-26 18:29:25] INFO: AP: 0.4147
+[2026-03-26 18:29:25] INFO: [diagnostic] ROC-AUC (flipped): 0.5879
+[2026-03-26 18:29:25] INFO: [diagnostic] AP (flipped): 0.5177
+[2026-03-26 18:29:25] INFO: [diagnostic] good scores: n=26, mean=86.9816, median=86.6833, min=80.6114, max=96.6533
+[2026-03-26 18:29:25] INFO: [diagnostic] defect scores: n=21, mean=86.4066, median=85.6450, min=82.8145, max=91.2498
+[2026-03-26 18:29:25] WARN: Suspicious score inversion: ROC-AUC=0.4121, AP corroborates (flipped=0.5177 > raw=0.4147)
+[2026-03-26 18:29:25] INFO: }
+[2026-03-26 18:29:25] INFO: ---VAR---
+[2026-03-26 18:29:25] INFO: ROC-AUC: 0.6154
+[2026-03-26 18:29:25] INFO: AP: 0.5226
+[2026-03-26 18:29:25] INFO: ---STD---
+[2026-03-26 18:29:25] INFO: ROC-AUC: 0.6154
+[2026-03-26 18:29:25] INFO: AP: 0.5226
+[2026-03-26 18:29:25] INFO: Experiment end
+[2026-03-26 18:29:25] INFO: Running class='pill', defect='crack', runs=5
+[2026-03-26 18:29:25] INFO: Experiment Configurations <pill, crack>
+[2026-03-26 18:29:25] INFO: Experiment Configurations {
+[2026-03-26 18:29:25] INFO: baseline_configs:
+[2026-03-26 18:29:25] INFO:     text_prompt_set: empty
+[2026-03-26 18:29:25] INFO:     use_cfg: False
+[2026-03-26 18:29:25] INFO:     guidance_scale: 1.0
+[2026-03-26 18:29:25] INFO:     image_batch:
+[2026-03-26 18:29:25] INFO:         class_name: pill
+[2026-03-26 18:29:25] INFO:         defect_type: crack
+[2026-03-26 18:29:25] INFO:         image_W: 512
+[2026-03-26 18:29:25] INFO:         image_H: 512
+[2026-03-26 18:29:25] INFO:     patching:
+[2026-03-26 18:29:25] INFO:         patching_enabled: False
+[2026-03-26 18:29:25] INFO:         patch_size: 16
+[2026-03-26 18:29:25] INFO:         patch_stride: 8
+[2026-03-26 18:29:25] INFO:         patch_aggregation: mean
+[2026-03-26 18:29:25] INFO:     batch_size: 26
+[2026-03-26 18:29:25] INFO:     residual_definition_type: default
+[2026-03-26 18:29:25] INFO:     timestep_strategy: TimestepStrategy.DEFAULT
+[2026-03-26 18:29:25] INFO:     timestep_percent: 1.0
+[2026-03-26 18:29:25] INFO:     total_timesteps: 2000
+[2026-03-26 18:29:25] INFO:     sample_interval: 25
+[2026-03-26 18:29:25] INFO:     is_calibrated: False
+[2026-03-26 18:29:25] INFO: }
+[2026-03-26 18:29:25] INFO: Experiment Start - Run 1/7
+[2026-03-26 18:33:22] INFO: ---Anomaly Scores---
+[2026-03-26 18:33:22] INFO: ---MSE---
+[2026-03-26 18:33:22] INFO: ROC-AUC: 0.4675
+[2026-03-26 18:33:22] INFO: AP: 0.4663
+[2026-03-26 18:33:22] INFO: [diagnostic] ROC-AUC (flipped): 0.5325
+[2026-03-26 18:33:22] INFO: [diagnostic] AP (flipped): 0.5587
+[2026-03-26 18:33:22] INFO: [diagnostic] good scores: n=26, mean=0.1247, median=0.1236, min=0.1202, max=0.1327
+[2026-03-26 18:33:22] INFO: [diagnostic] defect scores: n=26, mean=0.1240, median=0.1242, min=0.1201, max=0.1277
+[2026-03-26 18:33:22] WARN: Catastrophic failure: ROC-AUC=0.4675, near-chance, no discriminative signal
+[2026-03-26 18:33:22] INFO: ---MAX---
+[2026-03-26 18:33:22] INFO: ROC-AUC: 0.5740
+[2026-03-26 18:33:22] INFO: AP: 0.5818
+[2026-03-26 18:33:22] INFO: ---TOPK---
+[2026-03-26 18:33:22] INFO: top5_mean {
+[2026-03-26 18:33:22] INFO: ROC-AUC: 0.5325
+[2026-03-26 18:33:22] INFO: AP: 0.5032
+[2026-03-26 18:33:22] INFO: [diagnostic] ROC-AUC (flipped): 0.4675
+[2026-03-26 18:33:22] INFO: [diagnostic] AP (flipped): 0.4898
+[2026-03-26 18:33:22] INFO: [diagnostic] good scores: n=26, mean=30.0316, median=29.8873, min=28.6994, max=31.6904
+[2026-03-26 18:33:22] INFO: [diagnostic] defect scores: n=26, mean=30.0470, median=30.2922, min=29.0263, max=30.9188
+[2026-03-26 18:33:22] WARN: Catastrophic failure: ROC-AUC=0.5325, near-chance, no discriminative signal
+[2026-03-26 18:33:22] INFO: }
+[2026-03-26 18:33:22] INFO: top2_mean {
+[2026-03-26 18:33:22] INFO: ROC-AUC: 0.5592
+[2026-03-26 18:33:22] INFO: AP: 0.5289
+[2026-03-26 18:33:22] INFO: }
+[2026-03-26 18:33:22] INFO: top1_mean {
+[2026-03-26 18:33:22] INFO: ROC-AUC: 0.5888
+[2026-03-26 18:33:22] INFO: AP: 0.5597
+[2026-03-26 18:33:22] INFO: }
+[2026-03-26 18:33:22] INFO: top0.5_mean {
+[2026-03-26 18:33:22] INFO: ROC-AUC: 0.5947
+[2026-03-26 18:33:22] INFO: AP: 0.5690
+[2026-03-26 18:33:22] INFO: }
+[2026-03-26 18:33:22] INFO: top0.1_mean {
+[2026-03-26 18:33:22] INFO: ROC-AUC: 0.5118
+[2026-03-26 18:33:22] INFO: AP: 0.5265
+[2026-03-26 18:33:22] INFO: [diagnostic] ROC-AUC (flipped): 0.4882
+[2026-03-26 18:33:22] INFO: [diagnostic] AP (flipped): 0.5350
+[2026-03-26 18:33:22] INFO: [diagnostic] good scores: n=26, mean=87.6825, median=87.7546, min=82.4303, max=94.4009
+[2026-03-26 18:33:22] INFO: [diagnostic] defect scores: n=26, mean=87.7803, median=87.7525, min=81.3306, max=91.4845
+[2026-03-26 18:33:22] WARN: Catastrophic failure: ROC-AUC=0.5118, near-chance, no discriminative signal
+[2026-03-26 18:33:22] INFO: }
+[2026-03-26 18:33:22] INFO: ---VAR---
+[2026-03-26 18:33:22] INFO: ROC-AUC: 0.3210
+[2026-03-26 18:33:22] INFO: AP: 0.4144
+[2026-03-26 18:33:22] INFO: [diagnostic] ROC-AUC (flipped): 0.6790
+[2026-03-26 18:33:22] INFO: [diagnostic] AP (flipped): 0.7452
+[2026-03-26 18:33:22] INFO: [diagnostic] good scores: n=26, mean=0.0290, median=0.0287, min=0.0281, max=0.0311
+[2026-03-26 18:33:22] INFO: [diagnostic] defect scores: n=26, mean=0.0285, median=0.0285, min=0.0276, max=0.0305
+[2026-03-26 18:33:22] WARN: Suspicious score inversion: ROC-AUC=0.3210, AP corroborates (flipped=0.7452 > raw=0.4144)
+[2026-03-26 18:33:22] INFO: ---STD---
+[2026-03-26 18:33:22] INFO: ROC-AUC: 0.3210
+[2026-03-26 18:33:22] INFO: AP: 0.4144
+[2026-03-26 18:33:22] INFO: [diagnostic] ROC-AUC (flipped): 0.6790
+[2026-03-26 18:33:22] INFO: [diagnostic] AP (flipped): 0.7452
+[2026-03-26 18:33:22] INFO: [diagnostic] good scores: n=26, mean=0.1703, median=0.1694, min=0.1677, max=0.1764
+[2026-03-26 18:33:22] INFO: [diagnostic] defect scores: n=26, mean=0.1689, median=0.1687, min=0.1662, max=0.1745
+[2026-03-26 18:33:22] WARN: Suspicious score inversion: ROC-AUC=0.3210, AP corroborates (flipped=0.7452 > raw=0.4144)
+[2026-03-26 18:33:22] INFO: Experiment end
+[2026-03-26 18:33:22] INFO: Experiment Start - Run 2/7
+[2026-03-26 18:37:20] INFO: ---Anomaly Scores---
+[2026-03-26 18:37:20] INFO: ---MSE---
+[2026-03-26 18:37:20] INFO: ROC-AUC: 0.4778
+[2026-03-26 18:37:20] INFO: AP: 0.4693
+[2026-03-26 18:37:20] INFO: [diagnostic] ROC-AUC (flipped): 0.5222
+[2026-03-26 18:37:20] INFO: [diagnostic] AP (flipped): 0.5383
+[2026-03-26 18:37:20] INFO: [diagnostic] good scores: n=26, mean=0.1249, median=0.1239, min=0.1203, max=0.1324
+[2026-03-26 18:37:20] INFO: [diagnostic] defect scores: n=26, mean=0.1242, median=0.1245, min=0.1200, max=0.1280
+[2026-03-26 18:37:20] WARN: Catastrophic failure: ROC-AUC=0.4778, near-chance, no discriminative signal
+[2026-03-26 18:37:20] INFO: ---MAX---
+[2026-03-26 18:37:20] INFO: ROC-AUC: 0.3476
+[2026-03-26 18:37:20] INFO: AP: 0.4389
+[2026-03-26 18:37:20] INFO: [diagnostic] ROC-AUC (flipped): 0.6524
+[2026-03-26 18:37:20] INFO: [diagnostic] AP (flipped): 0.6342
+[2026-03-26 18:37:20] INFO: [diagnostic] good scores: n=26, mean=16.8925, median=15.9840, min=12.6319, max=21.3341
+[2026-03-26 18:37:20] INFO: [diagnostic] defect scores: n=26, mean=15.7671, median=15.3086, min=13.2973, max=22.4014
+[2026-03-26 18:37:20] WARN: Suspicious score inversion: ROC-AUC=0.3476, AP corroborates (flipped=0.6342 > raw=0.4389)
+[2026-03-26 18:37:20] INFO: ---TOPK---
+[2026-03-26 18:37:20] INFO: top5_mean {
+[2026-03-26 18:37:20] INFO: ROC-AUC: 0.5311
+[2026-03-26 18:37:20] INFO: AP: 0.5015
+[2026-03-26 18:37:20] INFO: [diagnostic] ROC-AUC (flipped): 0.4689
+[2026-03-26 18:37:20] INFO: [diagnostic] AP (flipped): 0.4701
+[2026-03-26 18:37:20] INFO: [diagnostic] good scores: n=26, mean=30.0585, median=29.9470, min=28.8314, max=31.7161
+[2026-03-26 18:37:20] INFO: [diagnostic] defect scores: n=26, mean=30.0963, median=30.2237, min=29.0295, max=31.0066
+[2026-03-26 18:37:20] WARN: Catastrophic failure: ROC-AUC=0.5311, near-chance, no discriminative signal
+[2026-03-26 18:37:20] INFO: }
+[2026-03-26 18:37:20] INFO: top2_mean {
+[2026-03-26 18:37:20] INFO: ROC-AUC: 0.5459
+[2026-03-26 18:37:20] INFO: AP: 0.5276
+[2026-03-26 18:37:20] INFO: [diagnostic] ROC-AUC (flipped): 0.4541
+[2026-03-26 18:37:20] INFO: [diagnostic] AP (flipped): 0.4726
+[2026-03-26 18:37:20] INFO: [diagnostic] good scores: n=26, mean=40.6961, median=40.6238, min=38.8352, max=42.7815
+[2026-03-26 18:37:20] INFO: [diagnostic] defect scores: n=26, mean=40.8477, median=41.1519, min=39.0959, max=42.2691
+[2026-03-26 18:37:20] WARN: Catastrophic failure: ROC-AUC=0.5459, near-chance, no discriminative signal
+[2026-03-26 18:37:20] INFO: }
+[2026-03-26 18:37:20] INFO: top1_mean {
+[2026-03-26 18:37:20] INFO: ROC-AUC: 0.5651
+[2026-03-26 18:37:20] INFO: AP: 0.5489
+[2026-03-26 18:37:20] INFO: }
+[2026-03-26 18:37:20] INFO: top0.5_mean {
+[2026-03-26 18:37:20] INFO: ROC-AUC: 0.5666
+[2026-03-26 18:37:20] INFO: AP: 0.5499
+[2026-03-26 18:37:20] INFO: }
+[2026-03-26 18:37:20] INFO: top0.1_mean {
+[2026-03-26 18:37:20] INFO: ROC-AUC: 0.5163
+[2026-03-26 18:37:20] INFO: AP: 0.5157
+[2026-03-26 18:37:20] INFO: [diagnostic] ROC-AUC (flipped): 0.4837
+[2026-03-26 18:37:20] INFO: [diagnostic] AP (flipped): 0.4984
+[2026-03-26 18:37:20] INFO: [diagnostic] good scores: n=26, mean=87.9774, median=87.6261, min=80.4722, max=96.8608
+[2026-03-26 18:37:20] INFO: [diagnostic] defect scores: n=26, mean=87.9404, median=87.9343, min=82.8197, max=92.3604
+[2026-03-26 18:37:20] WARN: Catastrophic failure: ROC-AUC=0.5163, near-chance, no discriminative signal
+[2026-03-26 18:37:20] INFO: }
+[2026-03-26 18:37:20] INFO: ---VAR---
+[2026-03-26 18:37:20] INFO: ROC-AUC: 0.3432
+[2026-03-26 18:37:20] INFO: AP: 0.4224
+[2026-03-26 18:37:20] INFO: [diagnostic] ROC-AUC (flipped): 0.6568
+[2026-03-26 18:37:20] INFO: [diagnostic] AP (flipped): 0.6986
+[2026-03-26 18:37:20] INFO: [diagnostic] good scores: n=26, mean=0.0293, median=0.0290, min=0.0283, max=0.0311
+[2026-03-26 18:37:20] INFO: [diagnostic] defect scores: n=26, mean=0.0288, median=0.0288, min=0.0277, max=0.0309
+[2026-03-26 18:37:20] WARN: Suspicious score inversion: ROC-AUC=0.3432, AP corroborates (flipped=0.6986 > raw=0.4224)
+[2026-03-26 18:37:20] INFO: ---STD---
+[2026-03-26 18:37:20] INFO: ROC-AUC: 0.3432
+[2026-03-26 18:37:20] INFO: AP: 0.4224
+[2026-03-26 18:37:20] INFO: [diagnostic] ROC-AUC (flipped): 0.6568
+[2026-03-26 18:37:20] INFO: [diagnostic] AP (flipped): 0.6986
+[2026-03-26 18:37:20] INFO: [diagnostic] good scores: n=26, mean=0.1710, median=0.1702, min=0.1682, max=0.1765
+[2026-03-26 18:37:20] INFO: [diagnostic] defect scores: n=26, mean=0.1698, median=0.1698, min=0.1663, max=0.1757
+[2026-03-26 18:37:20] WARN: Suspicious score inversion: ROC-AUC=0.3432, AP corroborates (flipped=0.6986 > raw=0.4224)
+[2026-03-26 18:37:20] INFO: Experiment end
+[2026-03-26 18:37:20] INFO: Experiment Start - Run 3/7
+[2026-03-26 18:41:17] INFO: ---Anomaly Scores---
+[2026-03-26 18:41:17] INFO: ---MSE---
+[2026-03-26 18:41:17] INFO: ROC-AUC: 0.4734
+[2026-03-26 18:41:17] INFO: AP: 0.4664
+[2026-03-26 18:41:17] INFO: [diagnostic] ROC-AUC (flipped): 0.5266
+[2026-03-26 18:41:17] INFO: [diagnostic] AP (flipped): 0.5425
+[2026-03-26 18:41:17] INFO: [diagnostic] good scores: n=26, mean=0.1245, median=0.1236, min=0.1202, max=0.1323
+[2026-03-26 18:41:17] INFO: [diagnostic] defect scores: n=26, mean=0.1238, median=0.1241, min=0.1197, max=0.1272
+[2026-03-26 18:41:17] WARN: Catastrophic failure: ROC-AUC=0.4734, near-chance, no discriminative signal
+[2026-03-26 18:41:17] INFO: ---MAX---
+[2026-03-26 18:41:17] INFO: ROC-AUC: 0.4009
+[2026-03-26 18:41:17] INFO: AP: 0.5158
+[2026-03-26 18:41:17] INFO: [diagnostic] ROC-AUC (flipped): 0.5991
+[2026-03-26 18:41:17] INFO: [diagnostic] AP (flipped): 0.5982
+[2026-03-26 18:41:17] INFO: [diagnostic] good scores: n=26, mean=15.6885, median=15.1283, min=12.1221, max=21.0875
+[2026-03-26 18:41:17] INFO: [diagnostic] defect scores: n=26, mean=15.3790, median=14.5965, min=12.5718, max=22.8558
+[2026-03-26 18:41:17] WARN: Suspicious score inversion: ROC-AUC=0.4009, AP corroborates (flipped=0.5982 > raw=0.5158)
+[2026-03-26 18:41:17] INFO: ---TOPK---
+[2026-03-26 18:41:17] INFO: top5_mean {
+[2026-03-26 18:41:17] INFO: ROC-AUC: 0.5547
+[2026-03-26 18:41:17] INFO: AP: 0.5136
+[2026-03-26 18:41:17] INFO: }
+[2026-03-26 18:41:17] INFO: top2_mean {
+[2026-03-26 18:41:17] INFO: ROC-AUC: 0.5799
+[2026-03-26 18:41:17] INFO: AP: 0.5428
+[2026-03-26 18:41:17] INFO: }
+[2026-03-26 18:41:17] INFO: top1_mean {
+[2026-03-26 18:41:17] INFO: ROC-AUC: 0.5873
+[2026-03-26 18:41:17] INFO: AP: 0.5540
+[2026-03-26 18:41:17] INFO: }
+[2026-03-26 18:41:17] INFO: top0.5_mean {
+[2026-03-26 18:41:17] INFO: ROC-AUC: 0.5991
+[2026-03-26 18:41:17] INFO: AP: 0.5655
+[2026-03-26 18:41:17] INFO: }
+[2026-03-26 18:41:17] INFO: top0.1_mean {
+[2026-03-26 18:41:17] INFO: ROC-AUC: 0.5769
+[2026-03-26 18:41:17] INFO: AP: 0.5427
+[2026-03-26 18:41:17] INFO: }
+[2026-03-26 18:41:17] INFO: ---VAR---
+[2026-03-26 18:41:17] INFO: ROC-AUC: 0.3402
+[2026-03-26 18:41:17] INFO: AP: 0.4166
+[2026-03-26 18:41:17] INFO: [diagnostic] ROC-AUC (flipped): 0.6598
+[2026-03-26 18:41:17] INFO: [diagnostic] AP (flipped): 0.6854
+[2026-03-26 18:41:17] INFO: [diagnostic] good scores: n=26, mean=0.0289, median=0.0286, min=0.0279, max=0.0310
+[2026-03-26 18:41:17] INFO: [diagnostic] defect scores: n=26, mean=0.0285, median=0.0285, min=0.0273, max=0.0302
+[2026-03-26 18:41:17] WARN: Suspicious score inversion: ROC-AUC=0.3402, AP corroborates (flipped=0.6854 > raw=0.4166)
+[2026-03-26 18:41:17] INFO: ---STD---
+[2026-03-26 18:41:17] INFO: ROC-AUC: 0.3402
+[2026-03-26 18:41:17] INFO: AP: 0.4166
+[2026-03-26 18:41:17] INFO: [diagnostic] ROC-AUC (flipped): 0.6598
+[2026-03-26 18:41:17] INFO: [diagnostic] AP (flipped): 0.6854
+[2026-03-26 18:41:17] INFO: [diagnostic] good scores: n=26, mean=0.1700, median=0.1692, min=0.1669, max=0.1761
+[2026-03-26 18:41:17] INFO: [diagnostic] defect scores: n=26, mean=0.1687, median=0.1687, min=0.1653, max=0.1736
+[2026-03-26 18:41:17] WARN: Suspicious score inversion: ROC-AUC=0.3402, AP corroborates (flipped=0.6854 > raw=0.4166)
+[2026-03-26 18:41:17] INFO: Experiment end
+[2026-03-26 18:41:17] INFO: Experiment Start - Run 4/7
+[2026-03-26 18:45:14] INFO: ---Anomaly Scores---
+[2026-03-26 18:45:14] INFO: ---MSE---
+[2026-03-26 18:45:14] INFO: ROC-AUC: 0.4630
+[2026-03-26 18:45:14] INFO: AP: 0.4633
+[2026-03-26 18:45:14] INFO: [diagnostic] ROC-AUC (flipped): 0.5370
+[2026-03-26 18:45:14] INFO: [diagnostic] AP (flipped): 0.5429
+[2026-03-26 18:45:14] INFO: [diagnostic] good scores: n=26, mean=0.1245, median=0.1237, min=0.1196, max=0.1323
+[2026-03-26 18:45:14] INFO: [diagnostic] defect scores: n=26, mean=0.1238, median=0.1240, min=0.1202, max=0.1273
+[2026-03-26 18:45:14] WARN: Catastrophic failure: ROC-AUC=0.4630, near-chance, no discriminative signal
+[2026-03-26 18:45:14] INFO: ---MAX---
+[2026-03-26 18:45:14] INFO: ROC-AUC: 0.4689
+[2026-03-26 18:45:14] INFO: AP: 0.4696
+[2026-03-26 18:45:14] INFO: [diagnostic] ROC-AUC (flipped): 0.5311
+[2026-03-26 18:45:14] INFO: [diagnostic] AP (flipped): 0.5185
+[2026-03-26 18:45:14] INFO: [diagnostic] good scores: n=26, mean=16.3554, median=16.1918, min=12.4714, max=23.1617
+[2026-03-26 18:45:14] INFO: [diagnostic] defect scores: n=26, mean=16.0181, median=15.3411, min=12.1245, max=21.1197
+[2026-03-26 18:45:14] WARN: Catastrophic failure: ROC-AUC=0.4689, near-chance, no discriminative signal
+[2026-03-26 18:45:14] INFO: ---TOPK---
+[2026-03-26 18:45:14] INFO: top5_mean {
+[2026-03-26 18:45:14] INFO: ROC-AUC: 0.5385
+[2026-03-26 18:45:14] INFO: AP: 0.5103
+[2026-03-26 18:45:14] INFO: [diagnostic] ROC-AUC (flipped): 0.4615
+[2026-03-26 18:45:14] INFO: [diagnostic] AP (flipped): 0.4712
+[2026-03-26 18:45:14] INFO: [diagnostic] good scores: n=26, mean=29.9925, median=29.8858, min=28.5702, max=31.6832
+[2026-03-26 18:45:14] INFO: [diagnostic] defect scores: n=26, mean=30.0404, median=30.1585, min=29.0619, max=31.0122
+[2026-03-26 18:45:14] WARN: Catastrophic failure: ROC-AUC=0.5385, near-chance, no discriminative signal
+[2026-03-26 18:45:14] INFO: }
+[2026-03-26 18:45:14] INFO: top2_mean {
+[2026-03-26 18:45:14] INFO: ROC-AUC: 0.5769
+[2026-03-26 18:45:14] INFO: AP: 0.5486
+[2026-03-26 18:45:14] INFO: }
+[2026-03-26 18:45:14] INFO: top1_mean {
+[2026-03-26 18:45:14] INFO: ROC-AUC: 0.5873
+[2026-03-26 18:45:14] INFO: AP: 0.5600
+[2026-03-26 18:45:14] INFO: }
+[2026-03-26 18:45:14] INFO: top0.5_mean {
+[2026-03-26 18:45:14] INFO: ROC-AUC: 0.5902
+[2026-03-26 18:45:14] INFO: AP: 0.5610
+[2026-03-26 18:45:14] INFO: }
+[2026-03-26 18:45:14] INFO: top0.1_mean {
+[2026-03-26 18:45:14] INFO: ROC-AUC: 0.5473
+[2026-03-26 18:45:14] INFO: AP: 0.5140
+[2026-03-26 18:45:14] INFO: [diagnostic] ROC-AUC (flipped): 0.4527
+[2026-03-26 18:45:14] INFO: [diagnostic] AP (flipped): 0.4671
+[2026-03-26 18:45:14] INFO: [diagnostic] good scores: n=26, mean=87.7392, median=87.7360, min=81.8141, max=95.4480
+[2026-03-26 18:45:14] INFO: [diagnostic] defect scores: n=26, mean=87.9533, median=88.0551, min=83.0989, max=92.2210
+[2026-03-26 18:45:14] WARN: Catastrophic failure: ROC-AUC=0.5473, near-chance, no discriminative signal
+[2026-03-26 18:45:14] INFO: }
+[2026-03-26 18:45:14] INFO: ---VAR---
+[2026-03-26 18:45:14] INFO: ROC-AUC: 0.3195
+[2026-03-26 18:45:14] INFO: AP: 0.4139
+[2026-03-26 18:45:14] INFO: [diagnostic] ROC-AUC (flipped): 0.6805
+[2026-03-26 18:45:14] INFO: [diagnostic] AP (flipped): 0.7105
+[2026-03-26 18:45:14] INFO: [diagnostic] good scores: n=26, mean=0.0288, median=0.0285, min=0.0275, max=0.0306
+[2026-03-26 18:45:14] INFO: [diagnostic] defect scores: n=26, mean=0.0283, median=0.0282, min=0.0274, max=0.0299
+[2026-03-26 18:45:14] WARN: Suspicious score inversion: ROC-AUC=0.3195, AP corroborates (flipped=0.7105 > raw=0.4139)
+[2026-03-26 18:45:14] INFO: ---STD---
+[2026-03-26 18:45:14] INFO: ROC-AUC: 0.3195
+[2026-03-26 18:45:14] INFO: AP: 0.4139
+[2026-03-26 18:45:14] INFO: [diagnostic] ROC-AUC (flipped): 0.6805
+[2026-03-26 18:45:14] INFO: [diagnostic] AP (flipped): 0.7105
+[2026-03-26 18:45:14] INFO: [diagnostic] good scores: n=26, mean=0.1697, median=0.1690, min=0.1659, max=0.1750
+[2026-03-26 18:45:14] INFO: [diagnostic] defect scores: n=26, mean=0.1683, median=0.1680, min=0.1656, max=0.1729
+[2026-03-26 18:45:14] WARN: Suspicious score inversion: ROC-AUC=0.3195, AP corroborates (flipped=0.7105 > raw=0.4139)
+[2026-03-26 18:45:14] INFO: Experiment end
+[2026-03-26 18:45:14] INFO: Experiment Start - Run 5/7
+[2026-03-26 18:49:11] INFO: ---Anomaly Scores---
+[2026-03-26 18:49:11] INFO: ---MSE---
+[2026-03-26 18:49:11] INFO: ROC-AUC: 0.4763
+[2026-03-26 18:49:11] INFO: AP: 0.4707
+[2026-03-26 18:49:11] INFO: [diagnostic] ROC-AUC (flipped): 0.5237
+[2026-03-26 18:49:11] INFO: [diagnostic] AP (flipped): 0.5281
+[2026-03-26 18:49:11] INFO: [diagnostic] good scores: n=26, mean=0.1242, median=0.1233, min=0.1196, max=0.1318
+[2026-03-26 18:49:11] INFO: [diagnostic] defect scores: n=26, mean=0.1237, median=0.1238, min=0.1199, max=0.1271
+[2026-03-26 18:49:11] WARN: Catastrophic failure: ROC-AUC=0.4763, near-chance, no discriminative signal
+[2026-03-26 18:49:11] INFO: ---MAX---
+[2026-03-26 18:49:11] INFO: ROC-AUC: 0.5237
+[2026-03-26 18:49:11] INFO: AP: 0.4954
+[2026-03-26 18:49:11] INFO: [diagnostic] ROC-AUC (flipped): 0.4763
+[2026-03-26 18:49:11] INFO: [diagnostic] AP (flipped): 0.5206
+[2026-03-26 18:49:11] INFO: [diagnostic] good scores: n=26, mean=15.1794, median=14.6105, min=12.1750, max=19.8360
+[2026-03-26 18:49:11] INFO: [diagnostic] defect scores: n=26, mean=14.9584, median=15.2491, min=11.6612, max=17.4934
+[2026-03-26 18:49:11] WARN: Catastrophic failure: ROC-AUC=0.5237, near-chance, no discriminative signal
+[2026-03-26 18:49:11] INFO: ---TOPK---
+[2026-03-26 18:49:11] INFO: top5_mean {
+[2026-03-26 18:49:11] INFO: ROC-AUC: 0.5296
+[2026-03-26 18:49:11] INFO: AP: 0.5057
+[2026-03-26 18:49:11] INFO: [diagnostic] ROC-AUC (flipped): 0.4704
+[2026-03-26 18:49:11] INFO: [diagnostic] AP (flipped): 0.4760
+[2026-03-26 18:49:11] INFO: [diagnostic] good scores: n=26, mean=29.9161, median=29.7957, min=28.5548, max=31.5971
+[2026-03-26 18:49:11] INFO: [diagnostic] defect scores: n=26, mean=29.9562, median=30.1291, min=29.0223, max=30.8313
+[2026-03-26 18:49:11] WARN: Catastrophic failure: ROC-AUC=0.5296, near-chance, no discriminative signal
+[2026-03-26 18:49:11] INFO: }
+[2026-03-26 18:49:11] INFO: top2_mean {
+[2026-03-26 18:49:11] INFO: ROC-AUC: 0.5784
+[2026-03-26 18:49:11] INFO: AP: 0.5495
+[2026-03-26 18:49:11] INFO: }
+[2026-03-26 18:49:11] INFO: top1_mean {
+[2026-03-26 18:49:11] INFO: ROC-AUC: 0.5888
+[2026-03-26 18:49:11] INFO: AP: 0.5576
+[2026-03-26 18:49:11] INFO: }
+[2026-03-26 18:49:11] INFO: top0.5_mean {
+[2026-03-26 18:49:11] INFO: ROC-AUC: 0.5814
+[2026-03-26 18:49:11] INFO: AP: 0.5505
+[2026-03-26 18:49:11] INFO: }
+[2026-03-26 18:49:11] INFO: top0.1_mean {
+[2026-03-26 18:49:11] INFO: ROC-AUC: 0.5385
+[2026-03-26 18:49:11] INFO: AP: 0.5251
+[2026-03-26 18:49:11] INFO: [diagnostic] ROC-AUC (flipped): 0.4615
+[2026-03-26 18:49:11] INFO: [diagnostic] AP (flipped): 0.4756
+[2026-03-26 18:49:11] INFO: [diagnostic] good scores: n=26, mean=86.9816, median=86.6833, min=80.6114, max=96.6533
+[2026-03-26 18:49:11] INFO: [diagnostic] defect scores: n=26, mean=87.2153, median=86.9981, min=82.4433, max=90.3662
+[2026-03-26 18:49:11] WARN: Catastrophic failure: ROC-AUC=0.5385, near-chance, no discriminative signal
+[2026-03-26 18:49:11] INFO: }
+[2026-03-26 18:49:11] INFO: ---VAR---
+[2026-03-26 18:49:11] INFO: ROC-AUC: 0.3373
+[2026-03-26 18:49:11] INFO: AP: 0.4162
+[2026-03-26 18:49:11] INFO: [diagnostic] ROC-AUC (flipped): 0.6627
+[2026-03-26 18:49:11] INFO: [diagnostic] AP (flipped): 0.6947
+[2026-03-26 18:49:11] INFO: [diagnostic] good scores: n=26, mean=0.0287, median=0.0285, min=0.0278, max=0.0305
+[2026-03-26 18:49:11] INFO: [diagnostic] defect scores: n=26, mean=0.0283, median=0.0283, min=0.0275, max=0.0301
+[2026-03-26 18:49:11] WARN: Suspicious score inversion: ROC-AUC=0.3373, AP corroborates (flipped=0.6947 > raw=0.4162)
+[2026-03-26 18:49:11] INFO: ---STD---
+[2026-03-26 18:49:11] INFO: ROC-AUC: 0.3373
+[2026-03-26 18:49:11] INFO: AP: 0.4162
+[2026-03-26 18:49:11] INFO: [diagnostic] ROC-AUC (flipped): 0.6627
+[2026-03-26 18:49:11] INFO: [diagnostic] AP (flipped): 0.6947
+[2026-03-26 18:49:11] INFO: [diagnostic] good scores: n=26, mean=0.1693, median=0.1688, min=0.1666, max=0.1747
+[2026-03-26 18:49:11] INFO: [diagnostic] defect scores: n=26, mean=0.1683, median=0.1682, min=0.1660, max=0.1735
+[2026-03-26 18:49:11] WARN: Suspicious score inversion: ROC-AUC=0.3373, AP corroborates (flipped=0.6947 > raw=0.4162)
+[2026-03-26 18:49:11] INFO: Experiment end
+[2026-03-26 18:49:11] INFO: Running class='pill', defect='faulty_imprint', runs=5
+[2026-03-26 18:49:11] INFO: Experiment Configurations <pill, faulty_imprint>
+[2026-03-26 18:49:11] INFO: Experiment Configurations {
+[2026-03-26 18:49:11] INFO: baseline_configs:
+[2026-03-26 18:49:11] INFO:     text_prompt_set: empty
+[2026-03-26 18:49:11] INFO:     use_cfg: False
+[2026-03-26 18:49:11] INFO:     guidance_scale: 1.0
+[2026-03-26 18:49:11] INFO:     image_batch:
+[2026-03-26 18:49:11] INFO:         class_name: pill
+[2026-03-26 18:49:11] INFO:         defect_type: faulty_imprint
+[2026-03-26 18:49:11] INFO:         image_W: 512
+[2026-03-26 18:49:11] INFO:         image_H: 512
+[2026-03-26 18:49:11] INFO:     patching:
+[2026-03-26 18:49:11] INFO:         patching_enabled: False
+[2026-03-26 18:49:11] INFO:         patch_size: 16
+[2026-03-26 18:49:11] INFO:         patch_stride: 8
+[2026-03-26 18:49:11] INFO:         patch_aggregation: mean
+[2026-03-26 18:49:11] INFO:     batch_size: 19
+[2026-03-26 18:49:11] INFO:     residual_definition_type: default
+[2026-03-26 18:49:11] INFO:     timestep_strategy: TimestepStrategy.DEFAULT
+[2026-03-26 18:49:11] INFO:     timestep_percent: 1.0
+[2026-03-26 18:49:11] INFO:     total_timesteps: 2000
+[2026-03-26 18:49:11] INFO:     sample_interval: 25
+[2026-03-26 18:49:11] INFO:     is_calibrated: False
+[2026-03-26 18:49:11] INFO: }
+[2026-03-26 18:49:11] INFO: Experiment Start - Run 1/7
+[2026-03-26 18:52:05] INFO: ---Anomaly Scores---
+[2026-03-26 18:52:05] INFO: ---MSE---
+[2026-03-26 18:52:05] INFO: ROC-AUC: 0.7267
+[2026-03-26 18:52:05] INFO: AP: 0.6200
+[2026-03-26 18:52:05] INFO: ---MAX---
+[2026-03-26 18:52:05] INFO: ROC-AUC: 0.5628
+[2026-03-26 18:52:05] INFO: AP: 0.6213
+[2026-03-26 18:52:05] INFO: ---TOPK---
+[2026-03-26 18:52:05] INFO: top5_mean {
+[2026-03-26 18:52:05] INFO: ROC-AUC: 0.7449
+[2026-03-26 18:52:05] INFO: AP: 0.6270
+[2026-03-26 18:52:05] INFO: }
+[2026-03-26 18:52:05] INFO: top2_mean {
+[2026-03-26 18:52:05] INFO: ROC-AUC: 0.7470
+[2026-03-26 18:52:05] INFO: AP: 0.6095
+[2026-03-26 18:52:05] INFO: }
+[2026-03-26 18:52:05] INFO: top1_mean {
+[2026-03-26 18:52:05] INFO: ROC-AUC: 0.7429
+[2026-03-26 18:52:05] INFO: AP: 0.5961
+[2026-03-26 18:52:05] INFO: }
+[2026-03-26 18:52:05] INFO: top0.5_mean {
+[2026-03-26 18:52:05] INFO: ROC-AUC: 0.7126
+[2026-03-26 18:52:05] INFO: AP: 0.5723
+[2026-03-26 18:52:05] INFO: }
+[2026-03-26 18:52:05] INFO: top0.1_mean {
+[2026-03-26 18:52:05] INFO: ROC-AUC: 0.6134
+[2026-03-26 18:52:05] INFO: AP: 0.5131
+[2026-03-26 18:52:05] INFO: }
+[2026-03-26 18:52:05] INFO: ---VAR---
+[2026-03-26 18:52:05] INFO: ROC-AUC: 0.6964
+[2026-03-26 18:52:05] INFO: AP: 0.6496
+[2026-03-26 18:52:05] INFO: ---STD---
+[2026-03-26 18:52:05] INFO: ROC-AUC: 0.6964
+[2026-03-26 18:52:05] INFO: AP: 0.6496
+[2026-03-26 18:52:05] INFO: Experiment end
+[2026-03-26 18:52:05] INFO: Experiment Start - Run 2/7
+[2026-03-26 18:54:59] INFO: ---Anomaly Scores---
+[2026-03-26 18:54:59] INFO: ---MSE---
+[2026-03-26 18:54:59] INFO: ROC-AUC: 0.7267
+[2026-03-26 18:54:59] INFO: AP: 0.6448
+[2026-03-26 18:54:59] INFO: ---MAX---
+[2026-03-26 18:54:59] INFO: ROC-AUC: 0.5101
+[2026-03-26 18:54:59] INFO: AP: 0.4634
+[2026-03-26 18:54:59] INFO: [diagnostic] ROC-AUC (flipped): 0.4899
+[2026-03-26 18:54:59] INFO: [diagnostic] AP (flipped): 0.4325
+[2026-03-26 18:54:59] INFO: [diagnostic] good scores: n=26, mean=16.8925, median=15.9840, min=12.6319, max=21.3341
+[2026-03-26 18:54:59] INFO: [diagnostic] defect scores: n=19, mean=17.1020, median=16.7089, min=13.7915, max=24.2041
+[2026-03-26 18:54:59] WARN: Catastrophic failure: ROC-AUC=0.5101, near-chance, no discriminative signal
+[2026-03-26 18:54:59] INFO: ---TOPK---
+[2026-03-26 18:54:59] INFO: top5_mean {
+[2026-03-26 18:54:59] INFO: ROC-AUC: 0.7490
+[2026-03-26 18:54:59] INFO: AP: 0.6308
+[2026-03-26 18:54:59] INFO: }
+[2026-03-26 18:54:59] INFO: top2_mean {
+[2026-03-26 18:54:59] INFO: ROC-AUC: 0.7449
+[2026-03-26 18:54:59] INFO: AP: 0.6050
+[2026-03-26 18:54:59] INFO: }
+[2026-03-26 18:54:59] INFO: top1_mean {
+[2026-03-26 18:54:59] INFO: ROC-AUC: 0.7126
+[2026-03-26 18:54:59] INFO: AP: 0.5730
+[2026-03-26 18:54:59] INFO: }
+[2026-03-26 18:54:59] INFO: top0.5_mean {
+[2026-03-26 18:54:59] INFO: ROC-AUC: 0.6781
+[2026-03-26 18:54:59] INFO: AP: 0.5500
+[2026-03-26 18:54:59] INFO: }
+[2026-03-26 18:54:59] INFO: top0.1_mean {
+[2026-03-26 18:54:59] INFO: ROC-AUC: 0.5688
+[2026-03-26 18:54:59] INFO: AP: 0.4838
+[2026-03-26 18:54:59] INFO: }
+[2026-03-26 18:54:59] INFO: ---VAR---
+[2026-03-26 18:54:59] INFO: ROC-AUC: 0.7004
+[2026-03-26 18:54:59] INFO: AP: 0.6770
+[2026-03-26 18:54:59] INFO: ---STD---
+[2026-03-26 18:54:59] INFO: ROC-AUC: 0.7004
+[2026-03-26 18:54:59] INFO: AP: 0.6770
+[2026-03-26 18:54:59] INFO: Experiment end
+[2026-03-26 18:54:59] INFO: Experiment Start - Run 3/7
+[2026-03-26 18:57:53] INFO: ---Anomaly Scores---
+[2026-03-26 18:57:53] INFO: ---MSE---
+[2026-03-26 18:57:53] INFO: ROC-AUC: 0.7308
+[2026-03-26 18:57:53] INFO: AP: 0.6264
+[2026-03-26 18:57:53] INFO: ---MAX---
+[2026-03-26 18:57:53] INFO: ROC-AUC: 0.4352
+[2026-03-26 18:57:53] INFO: AP: 0.3991
+[2026-03-26 18:57:53] INFO: [diagnostic] ROC-AUC (flipped): 0.5648
+[2026-03-26 18:57:53] INFO: [diagnostic] AP (flipped): 0.4987
+[2026-03-26 18:57:53] INFO: [diagnostic] good scores: n=26, mean=15.6885, median=15.1283, min=12.1221, max=21.0875
+[2026-03-26 18:57:53] INFO: [diagnostic] defect scores: n=19, mean=15.1841, median=15.0014, min=12.6269, max=18.8961
+[2026-03-26 18:57:53] WARN: Suspicious score inversion: ROC-AUC=0.4352, AP corroborates (flipped=0.4987 > raw=0.3991)
+[2026-03-26 18:57:53] INFO: ---TOPK---
+[2026-03-26 18:57:53] INFO: top5_mean {
+[2026-03-26 18:57:53] INFO: ROC-AUC: 0.7713
+[2026-03-26 18:57:53] INFO: AP: 0.6646
+[2026-03-26 18:57:53] INFO: }
+[2026-03-26 18:57:53] INFO: top2_mean {
+[2026-03-26 18:57:53] INFO: ROC-AUC: 0.7611
+[2026-03-26 18:57:53] INFO: AP: 0.6469
+[2026-03-26 18:57:53] INFO: }
+[2026-03-26 18:57:53] INFO: top1_mean {
+[2026-03-26 18:57:53] INFO: ROC-AUC: 0.7287
+[2026-03-26 18:57:53] INFO: AP: 0.5995
+[2026-03-26 18:57:53] INFO: }
+[2026-03-26 18:57:53] INFO: top0.5_mean {
+[2026-03-26 18:57:53] INFO: ROC-AUC: 0.6883
+[2026-03-26 18:57:53] INFO: AP: 0.5930
+[2026-03-26 18:57:53] INFO: }
+[2026-03-26 18:57:53] INFO: top0.1_mean {
+[2026-03-26 18:57:53] INFO: ROC-AUC: 0.6073
+[2026-03-26 18:57:53] INFO: AP: 0.5072
+[2026-03-26 18:57:53] INFO: }
+[2026-03-26 18:57:53] INFO: ---VAR---
+[2026-03-26 18:57:53] INFO: ROC-AUC: 0.7206
+[2026-03-26 18:57:53] INFO: AP: 0.6814
+[2026-03-26 18:57:53] INFO: ---STD---
+[2026-03-26 18:57:53] INFO: ROC-AUC: 0.7206
+[2026-03-26 18:57:53] INFO: AP: 0.6814
+[2026-03-26 18:57:53] INFO: Experiment end
+[2026-03-26 18:57:53] INFO: Experiment Start - Run 4/7
+[2026-03-26 19:00:47] INFO: ---Anomaly Scores---
+[2026-03-26 19:00:47] INFO: ---MSE---
+[2026-03-26 19:00:47] INFO: ROC-AUC: 0.7267
+[2026-03-26 19:00:47] INFO: AP: 0.6464
+[2026-03-26 19:00:47] INFO: ---MAX---
+[2026-03-26 19:00:47] INFO: ROC-AUC: 0.5263
+[2026-03-26 19:00:47] INFO: AP: 0.4538
+[2026-03-26 19:00:47] INFO: [diagnostic] ROC-AUC (flipped): 0.4737
+[2026-03-26 19:00:47] INFO: [diagnostic] AP (flipped): 0.3912
+[2026-03-26 19:00:47] INFO: [diagnostic] good scores: n=26, mean=16.3554, median=16.1918, min=12.4714, max=23.1617
+[2026-03-26 19:00:47] INFO: [diagnostic] defect scores: n=19, mean=16.6381, median=16.6942, min=13.1130, max=23.4806
+[2026-03-26 19:00:47] WARN: Catastrophic failure: ROC-AUC=0.5263, near-chance, no discriminative signal
+[2026-03-26 19:00:47] INFO: ---TOPK---
+[2026-03-26 19:00:47] INFO: top5_mean {
+[2026-03-26 19:00:47] INFO: ROC-AUC: 0.7470
+[2026-03-26 19:00:47] INFO: AP: 0.6355
+[2026-03-26 19:00:47] INFO: }
+[2026-03-26 19:00:47] INFO: top2_mean {
+[2026-03-26 19:00:47] INFO: ROC-AUC: 0.7652
+[2026-03-26 19:00:47] INFO: AP: 0.6800
+[2026-03-26 19:00:47] INFO: }
+[2026-03-26 19:00:47] INFO: top1_mean {
+[2026-03-26 19:00:47] INFO: ROC-AUC: 0.7530
+[2026-03-26 19:00:47] INFO: AP: 0.6201
+[2026-03-26 19:00:47] INFO: }
+[2026-03-26 19:00:47] INFO: top0.5_mean {
+[2026-03-26 19:00:47] INFO: ROC-AUC: 0.7085
+[2026-03-26 19:00:47] INFO: AP: 0.5722
+[2026-03-26 19:00:47] INFO: }
+[2026-03-26 19:00:47] INFO: top0.1_mean {
+[2026-03-26 19:00:47] INFO: ROC-AUC: 0.5931
+[2026-03-26 19:00:47] INFO: AP: 0.4829
+[2026-03-26 19:00:47] INFO: }
+[2026-03-26 19:00:47] INFO: ---VAR---
+[2026-03-26 19:00:47] INFO: ROC-AUC: 0.6883
+[2026-03-26 19:00:47] INFO: AP: 0.6780
+[2026-03-26 19:00:47] INFO: ---STD---
+[2026-03-26 19:00:47] INFO: ROC-AUC: 0.6883
+[2026-03-26 19:00:47] INFO: AP: 0.6780
+[2026-03-26 19:00:47] INFO: Experiment end
+[2026-03-26 19:00:47] INFO: Experiment Start - Run 5/7
+[2026-03-26 19:03:40] INFO: ---Anomaly Scores---
+[2026-03-26 19:03:40] INFO: ---MSE---
+[2026-03-26 19:03:40] INFO: ROC-AUC: 0.7368
+[2026-03-26 19:03:40] INFO: AP: 0.6321
+[2026-03-26 19:03:40] INFO: ---MAX---
+[2026-03-26 19:03:40] INFO: ROC-AUC: 0.4312
+[2026-03-26 19:03:40] INFO: AP: 0.3905
+[2026-03-26 19:03:40] INFO: [diagnostic] ROC-AUC (flipped): 0.5688
+[2026-03-26 19:03:40] INFO: [diagnostic] AP (flipped): 0.5189
+[2026-03-26 19:03:40] INFO: [diagnostic] good scores: n=26, mean=15.1794, median=14.6105, min=12.1750, max=19.8360
+[2026-03-26 19:03:40] INFO: [diagnostic] defect scores: n=19, mean=14.6464, median=14.3678, min=11.8687, max=17.5704
+[2026-03-26 19:03:40] WARN: Suspicious score inversion: ROC-AUC=0.4312, AP corroborates (flipped=0.5189 > raw=0.3905)
+[2026-03-26 19:03:40] INFO: ---TOPK---
+[2026-03-26 19:03:40] INFO: top5_mean {
+[2026-03-26 19:03:40] INFO: ROC-AUC: 0.7591
+[2026-03-26 19:03:40] INFO: AP: 0.6336
+[2026-03-26 19:03:40] INFO: }
+[2026-03-26 19:03:40] INFO: top2_mean {
+[2026-03-26 19:03:40] INFO: ROC-AUC: 0.7571
+[2026-03-26 19:03:40] INFO: AP: 0.6194
+[2026-03-26 19:03:40] INFO: }
+[2026-03-26 19:03:40] INFO: top1_mean {
+[2026-03-26 19:03:40] INFO: ROC-AUC: 0.7389
+[2026-03-26 19:03:40] INFO: AP: 0.5906
+[2026-03-26 19:03:40] INFO: }
+[2026-03-26 19:03:40] INFO: top0.5_mean {
+[2026-03-26 19:03:40] INFO: ROC-AUC: 0.7287
+[2026-03-26 19:03:40] INFO: AP: 0.5792
+[2026-03-26 19:03:40] INFO: }
+[2026-03-26 19:03:40] INFO: top0.1_mean {
+[2026-03-26 19:03:40] INFO: ROC-AUC: 0.5992
+[2026-03-26 19:03:40] INFO: AP: 0.5074
+[2026-03-26 19:03:40] INFO: }
+[2026-03-26 19:03:40] INFO: ---VAR---
+[2026-03-26 19:03:40] INFO: ROC-AUC: 0.7186
+[2026-03-26 19:03:40] INFO: AP: 0.6866
+[2026-03-26 19:03:40] INFO: ---STD---
+[2026-03-26 19:03:40] INFO: ROC-AUC: 0.7186
+[2026-03-26 19:03:40] INFO: AP: 0.6866
+[2026-03-26 19:03:40] INFO: Experiment end
+[2026-03-26 19:03:40] INFO: Running class='pill', defect='pill_type', runs=5
+[2026-03-26 19:03:40] INFO: Experiment Configurations <pill, pill_type>
+[2026-03-26 19:03:40] INFO: Experiment Configurations {
+[2026-03-26 19:03:40] INFO: baseline_configs:
+[2026-03-26 19:03:40] INFO:     text_prompt_set: empty
+[2026-03-26 19:03:40] INFO:     use_cfg: False
+[2026-03-26 19:03:40] INFO:     guidance_scale: 1.0
+[2026-03-26 19:03:40] INFO:     image_batch:
+[2026-03-26 19:03:40] INFO:         class_name: pill
+[2026-03-26 19:03:40] INFO:         defect_type: pill_type
+[2026-03-26 19:03:40] INFO:         image_W: 512
+[2026-03-26 19:03:40] INFO:         image_H: 512
+[2026-03-26 19:03:40] INFO:     patching:
+[2026-03-26 19:03:40] INFO:         patching_enabled: False
+[2026-03-26 19:03:40] INFO:         patch_size: 16
+[2026-03-26 19:03:40] INFO:         patch_stride: 8
+[2026-03-26 19:03:40] INFO:         patch_aggregation: mean
+[2026-03-26 19:03:40] INFO:     batch_size: 9
+[2026-03-26 19:03:40] INFO:     residual_definition_type: default
+[2026-03-26 19:03:40] INFO:     timestep_strategy: TimestepStrategy.DEFAULT
+[2026-03-26 19:03:40] INFO:     timestep_percent: 1.0
+[2026-03-26 19:03:40] INFO:     total_timesteps: 2000
+[2026-03-26 19:03:40] INFO:     sample_interval: 25
+[2026-03-26 19:03:40] INFO:     is_calibrated: False
+[2026-03-26 19:03:40] INFO: }
+[2026-03-26 19:03:40] INFO: Experiment Start - Run 1/7
+[2026-03-26 19:05:03] INFO: ---Anomaly Scores---
+[2026-03-26 19:05:03] INFO: ---MSE---
+[2026-03-26 19:05:03] INFO: ROC-AUC: 0.9872
+[2026-03-26 19:05:03] INFO: AP: 0.9627
+[2026-03-26 19:05:03] INFO: ---MAX---
+[2026-03-26 19:05:03] INFO: ROC-AUC: 0.5812
+[2026-03-26 19:05:03] INFO: AP: 0.3971
+[2026-03-26 19:05:03] INFO: ---TOPK---
+[2026-03-26 19:05:03] INFO: top5_mean {
+[2026-03-26 19:05:03] INFO: ROC-AUC: 0.9744
+[2026-03-26 19:05:03] INFO: AP: 0.9361
+[2026-03-26 19:05:03] INFO: }
+[2026-03-26 19:05:03] INFO: top2_mean {
+[2026-03-26 19:05:03] INFO: ROC-AUC: 0.9658
+[2026-03-26 19:05:03] INFO: AP: 0.9216
+[2026-03-26 19:05:03] INFO: }
+[2026-03-26 19:05:03] INFO: top1_mean {
+[2026-03-26 19:05:03] INFO: ROC-AUC: 0.9316
+[2026-03-26 19:05:03] INFO: AP: 0.8741
+[2026-03-26 19:05:03] INFO: }
+[2026-03-26 19:05:03] INFO: top0.5_mean {
+[2026-03-26 19:05:03] INFO: ROC-AUC: 0.8974
+[2026-03-26 19:05:03] INFO: AP: 0.8496
+[2026-03-26 19:05:03] INFO: }
+[2026-03-26 19:05:03] INFO: top0.1_mean {
+[2026-03-26 19:05:03] INFO: ROC-AUC: 0.8034
+[2026-03-26 19:05:03] INFO: AP: 0.7517
+[2026-03-26 19:05:03] INFO: }
+[2026-03-26 19:05:03] INFO: ---VAR---
+[2026-03-26 19:05:03] INFO: ROC-AUC: 0.9872
+[2026-03-26 19:05:03] INFO: AP: 0.9722
+[2026-03-26 19:05:03] INFO: ---STD---
+[2026-03-26 19:05:03] INFO: ROC-AUC: 0.9872
+[2026-03-26 19:05:03] INFO: AP: 0.9722
+[2026-03-26 19:05:03] INFO: Experiment end
+[2026-03-26 19:05:03] INFO: Experiment Start - Run 2/7
+[2026-03-26 19:06:27] INFO: ---Anomaly Scores---
+[2026-03-26 19:06:27] INFO: ---MSE---
+[2026-03-26 19:06:27] INFO: ROC-AUC: 0.9872
+[2026-03-26 19:06:27] INFO: AP: 0.9627
+[2026-03-26 19:06:27] INFO: ---MAX---
+[2026-03-26 19:06:27] INFO: ROC-AUC: 0.3761
+[2026-03-26 19:06:27] INFO: AP: 0.2224
+[2026-03-26 19:06:27] INFO: [diagnostic] ROC-AUC (flipped): 0.6239
+[2026-03-26 19:06:27] INFO: [diagnostic] AP (flipped): 0.4054
+[2026-03-26 19:06:27] INFO: [diagnostic] good scores: n=26, mean=16.8925, median=15.9840, min=12.6319, max=21.3341
+[2026-03-26 19:06:27] INFO: [diagnostic] defect scores: n=9, mean=15.7734, median=16.0187, min=14.0169, max=18.6150
+[2026-03-26 19:06:27] WARN: Suspicious score inversion: ROC-AUC=0.3761, AP corroborates (flipped=0.4054 > raw=0.2224)
+[2026-03-26 19:06:27] INFO: ---TOPK---
+[2026-03-26 19:06:27] INFO: top5_mean {
+[2026-03-26 19:06:27] INFO: ROC-AUC: 0.9701
+[2026-03-26 19:06:27] INFO: AP: 0.9280
+[2026-03-26 19:06:27] INFO: }
+[2026-03-26 19:06:27] INFO: top2_mean {
+[2026-03-26 19:06:27] INFO: ROC-AUC: 0.9615
+[2026-03-26 19:06:27] INFO: AP: 0.9233
+[2026-03-26 19:06:27] INFO: }
+[2026-03-26 19:06:27] INFO: top1_mean {
+[2026-03-26 19:06:27] INFO: ROC-AUC: 0.9188
+[2026-03-26 19:06:27] INFO: AP: 0.8721
+[2026-03-26 19:06:27] INFO: }
+[2026-03-26 19:06:27] INFO: top0.5_mean {
+[2026-03-26 19:06:27] INFO: ROC-AUC: 0.8590
+[2026-03-26 19:06:27] INFO: AP: 0.8109
+[2026-03-26 19:06:27] INFO: }
+[2026-03-26 19:06:27] INFO: top0.1_mean {
+[2026-03-26 19:06:27] INFO: ROC-AUC: 0.7692
+[2026-03-26 19:06:27] INFO: AP: 0.7206
+[2026-03-26 19:06:27] INFO: }
+[2026-03-26 19:06:27] INFO: ---VAR---
+[2026-03-26 19:06:27] INFO: ROC-AUC: 0.9957
+[2026-03-26 19:06:27] INFO: AP: 0.9889
+[2026-03-26 19:06:27] INFO: ---STD---
+[2026-03-26 19:06:27] INFO: ROC-AUC: 0.9957
+[2026-03-26 19:06:27] INFO: AP: 0.9889
+[2026-03-26 19:06:27] INFO: Experiment end
+[2026-03-26 19:06:27] INFO: Experiment Start - Run 3/7
+[2026-03-26 19:07:49] INFO: ---Anomaly Scores---
+[2026-03-26 19:07:49] INFO: ---MSE---
+[2026-03-26 19:07:49] INFO: ROC-AUC: 0.9872
+[2026-03-26 19:07:49] INFO: AP: 0.9627
+[2026-03-26 19:07:49] INFO: ---MAX---
+[2026-03-26 19:07:49] INFO: ROC-AUC: 0.7607
+[2026-03-26 19:07:49] INFO: AP: 0.6253
+[2026-03-26 19:07:49] INFO: ---TOPK---
+[2026-03-26 19:07:49] INFO: top5_mean {
+[2026-03-26 19:07:49] INFO: ROC-AUC: 0.9829
+[2026-03-26 19:07:49] INFO: AP: 0.9536
+[2026-03-26 19:07:49] INFO: }
+[2026-03-26 19:07:49] INFO: top2_mean {
+[2026-03-26 19:07:49] INFO: ROC-AUC: 0.9701
+[2026-03-26 19:07:49] INFO: AP: 0.9280
+[2026-03-26 19:07:49] INFO: }
+[2026-03-26 19:07:49] INFO: top1_mean {
+[2026-03-26 19:07:49] INFO: ROC-AUC: 0.9359
+[2026-03-26 19:07:49] INFO: AP: 0.8753
+[2026-03-26 19:07:49] INFO: }
+[2026-03-26 19:07:49] INFO: top0.5_mean {
+[2026-03-26 19:07:49] INFO: ROC-AUC: 0.9145
+[2026-03-26 19:07:49] INFO: AP: 0.8579
+[2026-03-26 19:07:49] INFO: }
+[2026-03-26 19:07:49] INFO: top0.1_mean {
+[2026-03-26 19:07:49] INFO: ROC-AUC: 0.8462
+[2026-03-26 19:07:49] INFO: AP: 0.7544
+[2026-03-26 19:07:49] INFO: }
+[2026-03-26 19:07:49] INFO: ---VAR---
+[2026-03-26 19:07:49] INFO: ROC-AUC: 0.9915
+[2026-03-26 19:07:49] INFO: AP: 0.9798
+[2026-03-26 19:07:49] INFO: ---STD---
+[2026-03-26 19:07:49] INFO: ROC-AUC: 0.9915
+[2026-03-26 19:07:49] INFO: AP: 0.9798
+[2026-03-26 19:07:49] INFO: Experiment end
+[2026-03-26 19:07:49] INFO: Experiment Start - Run 4/7
+[2026-03-26 19:09:12] INFO: ---Anomaly Scores---
+[2026-03-26 19:09:12] INFO: ---MSE---
+[2026-03-26 19:09:12] INFO: ROC-AUC: 0.9872
+[2026-03-26 19:09:12] INFO: AP: 0.9627
+[2026-03-26 19:09:12] INFO: ---MAX---
+[2026-03-26 19:09:12] INFO: ROC-AUC: 0.6624
+[2026-03-26 19:09:12] INFO: AP: 0.3800
+[2026-03-26 19:09:12] INFO: ---TOPK---
+[2026-03-26 19:09:12] INFO: top5_mean {
+[2026-03-26 19:09:12] INFO: ROC-AUC: 0.9786
+[2026-03-26 19:09:12] INFO: AP: 0.9460
+[2026-03-26 19:09:12] INFO: }
+[2026-03-26 19:09:12] INFO: top2_mean {
+[2026-03-26 19:09:12] INFO: ROC-AUC: 0.9615
+[2026-03-26 19:09:12] INFO: AP: 0.9253
+[2026-03-26 19:09:12] INFO: }
+[2026-03-26 19:09:12] INFO: top1_mean {
+[2026-03-26 19:09:12] INFO: ROC-AUC: 0.9359
+[2026-03-26 19:09:12] INFO: AP: 0.8862
+[2026-03-26 19:09:12] INFO: }
+[2026-03-26 19:09:12] INFO: top0.5_mean {
+[2026-03-26 19:09:12] INFO: ROC-AUC: 0.9017
+[2026-03-26 19:09:12] INFO: AP: 0.8582
+[2026-03-26 19:09:12] INFO: }
+[2026-03-26 19:09:12] INFO: top0.1_mean {
+[2026-03-26 19:09:12] INFO: ROC-AUC: 0.7906
+[2026-03-26 19:09:12] INFO: AP: 0.7328
+[2026-03-26 19:09:12] INFO: }
+[2026-03-26 19:09:12] INFO: ---VAR---
+[2026-03-26 19:09:12] INFO: ROC-AUC: 0.9957
+[2026-03-26 19:09:12] INFO: AP: 0.9889
+[2026-03-26 19:09:12] INFO: ---STD---
+[2026-03-26 19:09:12] INFO: ROC-AUC: 0.9957
+[2026-03-26 19:09:12] INFO: AP: 0.9889
+[2026-03-26 19:09:12] INFO: Experiment end
+[2026-03-26 19:09:12] INFO: Experiment Start - Run 5/7
+[2026-03-26 19:10:35] INFO: ---Anomaly Scores---
+[2026-03-26 19:10:35] INFO: ---MSE---
+[2026-03-26 19:10:35] INFO: ROC-AUC: 0.9872
+[2026-03-26 19:10:35] INFO: AP: 0.9627
+[2026-03-26 19:10:35] INFO: ---MAX---
+[2026-03-26 19:10:35] INFO: ROC-AUC: 0.5000
+[2026-03-26 19:10:35] INFO: AP: 0.3781
+[2026-03-26 19:10:35] INFO: [diagnostic] ROC-AUC (flipped): 0.5000
+[2026-03-26 19:10:35] INFO: [diagnostic] AP (flipped): 0.2881
+[2026-03-26 19:10:35] INFO: [diagnostic] good scores: n=26, mean=15.1794, median=14.6105, min=12.1750, max=19.8360
+[2026-03-26 19:10:35] INFO: [diagnostic] defect scores: n=9, mean=15.5827, median=14.6032, min=12.8185, max=21.0170
+[2026-03-26 19:10:35] WARN: Catastrophic failure: ROC-AUC=0.5000, near-chance, no discriminative signal
+[2026-03-26 19:10:35] INFO: ---TOPK---
+[2026-03-26 19:10:35] INFO: top5_mean {
+[2026-03-26 19:10:35] INFO: ROC-AUC: 0.9744
+[2026-03-26 19:10:35] INFO: AP: 0.9361
+[2026-03-26 19:10:35] INFO: }
+[2026-03-26 19:10:35] INFO: top2_mean {
+[2026-03-26 19:10:35] INFO: ROC-AUC: 0.9573
+[2026-03-26 19:10:35] INFO: AP: 0.9094
+[2026-03-26 19:10:35] INFO: }
+[2026-03-26 19:10:35] INFO: top1_mean {
+[2026-03-26 19:10:35] INFO: ROC-AUC: 0.9274
+[2026-03-26 19:10:35] INFO: AP: 0.8684
+[2026-03-26 19:10:35] INFO: }
+[2026-03-26 19:10:35] INFO: top0.5_mean {
+[2026-03-26 19:10:35] INFO: ROC-AUC: 0.8590
+[2026-03-26 19:10:35] INFO: AP: 0.8115
+[2026-03-26 19:10:35] INFO: }
+[2026-03-26 19:10:35] INFO: top0.1_mean {
+[2026-03-26 19:10:35] INFO: ROC-AUC: 0.7863
+[2026-03-26 19:10:35] INFO: AP: 0.7418
+[2026-03-26 19:10:35] INFO: }
+[2026-03-26 19:10:35] INFO: ---VAR---
+[2026-03-26 19:10:35] INFO: ROC-AUC: 0.9872
+[2026-03-26 19:10:35] INFO: AP: 0.9722
+[2026-03-26 19:10:35] INFO: ---STD---
+[2026-03-26 19:10:35] INFO: ROC-AUC: 0.9872
+[2026-03-26 19:10:35] INFO: AP: 0.9722
+[2026-03-26 19:10:35] INFO: Experiment end
+[2026-03-26 19:10:35] INFO: Running class='pill', defect='scratch', runs=5
+[2026-03-26 19:10:35] INFO: Experiment Configurations <pill, scratch>
+[2026-03-26 19:10:35] INFO: Experiment Configurations {
+[2026-03-26 19:10:35] INFO: baseline_configs:
+[2026-03-26 19:10:35] INFO:     text_prompt_set: empty
+[2026-03-26 19:10:35] INFO:     use_cfg: False
+[2026-03-26 19:10:35] INFO:     guidance_scale: 1.0
+[2026-03-26 19:10:35] INFO:     image_batch:
+[2026-03-26 19:10:35] INFO:         class_name: pill
+[2026-03-26 19:10:35] INFO:         defect_type: scratch
+[2026-03-26 19:10:35] INFO:         image_W: 512
+[2026-03-26 19:10:35] INFO:         image_H: 512
+[2026-03-26 19:10:35] INFO:     patching:
+[2026-03-26 19:10:35] INFO:         patching_enabled: False
+[2026-03-26 19:10:35] INFO:         patch_size: 16
+[2026-03-26 19:10:35] INFO:         patch_stride: 8
+[2026-03-26 19:10:35] INFO:         patch_aggregation: mean
+[2026-03-26 19:10:35] INFO:     batch_size: 24
+[2026-03-26 19:10:35] INFO:     residual_definition_type: default
+[2026-03-26 19:10:35] INFO:     timestep_strategy: TimestepStrategy.DEFAULT
+[2026-03-26 19:10:35] INFO:     timestep_percent: 1.0
+[2026-03-26 19:10:35] INFO:     total_timesteps: 2000
+[2026-03-26 19:10:35] INFO:     sample_interval: 25
+[2026-03-26 19:10:35] INFO:     is_calibrated: False
+[2026-03-26 19:10:35] INFO: }
+[2026-03-26 19:10:35] INFO: Experiment Start - Run 1/7
+[2026-03-26 19:14:14] INFO: ---Anomaly Scores---
+[2026-03-26 19:14:14] INFO: ---MSE---
+[2026-03-26 19:14:14] INFO: ROC-AUC: 0.7580
+[2026-03-26 19:14:14] INFO: AP: 0.6550
+[2026-03-26 19:14:14] INFO: ---MAX---
+[2026-03-26 19:14:14] INFO: ROC-AUC: 0.5962
+[2026-03-26 19:14:14] INFO: AP: 0.6179
+[2026-03-26 19:14:14] INFO: ---TOPK---
+[2026-03-26 19:14:14] INFO: top5_mean {
+[2026-03-26 19:14:14] INFO: ROC-AUC: 0.7917
+[2026-03-26 19:14:14] INFO: AP: 0.7016
+[2026-03-26 19:14:14] INFO: }
+[2026-03-26 19:14:14] INFO: top2_mean {
+[2026-03-26 19:14:14] INFO: ROC-AUC: 0.7997
+[2026-03-26 19:14:14] INFO: AP: 0.7156
+[2026-03-26 19:14:14] INFO: }
+[2026-03-26 19:14:14] INFO: top1_mean {
+[2026-03-26 19:14:14] INFO: ROC-AUC: 0.8045
+[2026-03-26 19:14:14] INFO: AP: 0.7228
+[2026-03-26 19:14:14] INFO: }
+[2026-03-26 19:14:14] INFO: top0.5_mean {
+[2026-03-26 19:14:14] INFO: ROC-AUC: 0.7901
+[2026-03-26 19:14:14] INFO: AP: 0.7047
+[2026-03-26 19:14:14] INFO: }
+[2026-03-26 19:14:14] INFO: top0.1_mean {
+[2026-03-26 19:14:14] INFO: ROC-AUC: 0.7564
+[2026-03-26 19:14:14] INFO: AP: 0.6581
+[2026-03-26 19:14:14] INFO: }
+[2026-03-26 19:14:14] INFO: ---VAR---
+[2026-03-26 19:14:14] INFO: ROC-AUC: 0.7003
+[2026-03-26 19:14:14] INFO: AP: 0.6137
+[2026-03-26 19:14:14] INFO: ---STD---
+[2026-03-26 19:14:14] INFO: ROC-AUC: 0.7003
+[2026-03-26 19:14:14] INFO: AP: 0.6137
+[2026-03-26 19:14:14] INFO: Experiment end
+[2026-03-26 19:14:14] INFO: Experiment Start - Run 2/7
+[2026-03-26 19:17:52] INFO: ---Anomaly Scores---
+[2026-03-26 19:17:52] INFO: ---MSE---
+[2026-03-26 19:17:52] INFO: ROC-AUC: 0.7580
+[2026-03-26 19:17:52] INFO: AP: 0.6671
+[2026-03-26 19:17:52] INFO: ---MAX---
+[2026-03-26 19:17:52] INFO: ROC-AUC: 0.2997
+[2026-03-26 19:17:52] INFO: AP: 0.3742
+[2026-03-26 19:17:52] INFO: [diagnostic] ROC-AUC (flipped): 0.7003
+[2026-03-26 19:17:52] INFO: [diagnostic] AP (flipped): 0.6854
+[2026-03-26 19:17:52] INFO: [diagnostic] good scores: n=26, mean=16.8925, median=15.9840, min=12.6319, max=21.3341
+[2026-03-26 19:17:52] INFO: [diagnostic] defect scores: n=24, mean=15.1337, median=15.0584, min=11.8363, max=18.9634
+[2026-03-26 19:17:52] WARN: Strong score inversion: ROC-AUC=0.2997, flipped=0.7003, AP flipped=0.6854 > raw=0.3742
+[2026-03-26 19:17:52] INFO: ---TOPK---
+[2026-03-26 19:17:52] INFO: top5_mean {
+[2026-03-26 19:17:52] INFO: ROC-AUC: 0.7821
+[2026-03-26 19:17:52] INFO: AP: 0.6925
+[2026-03-26 19:17:52] INFO: }
+[2026-03-26 19:17:52] INFO: top2_mean {
+[2026-03-26 19:17:52] INFO: ROC-AUC: 0.7788
+[2026-03-26 19:17:52] INFO: AP: 0.6780
+[2026-03-26 19:17:52] INFO: }
+[2026-03-26 19:17:52] INFO: top1_mean {
+[2026-03-26 19:17:52] INFO: ROC-AUC: 0.7821
+[2026-03-26 19:17:52] INFO: AP: 0.6784
+[2026-03-26 19:17:52] INFO: }
+[2026-03-26 19:17:52] INFO: top0.5_mean {
+[2026-03-26 19:17:52] INFO: ROC-AUC: 0.7596
+[2026-03-26 19:17:52] INFO: AP: 0.6502
+[2026-03-26 19:17:52] INFO: }
+[2026-03-26 19:17:52] INFO: top0.1_mean {
+[2026-03-26 19:17:52] INFO: ROC-AUC: 0.6939
+[2026-03-26 19:17:52] INFO: AP: 0.6128
+[2026-03-26 19:17:52] INFO: }
+[2026-03-26 19:17:52] INFO: ---VAR---
+[2026-03-26 19:17:52] INFO: ROC-AUC: 0.6811
+[2026-03-26 19:17:52] INFO: AP: 0.6345
+[2026-03-26 19:17:52] INFO: ---STD---
+[2026-03-26 19:17:52] INFO: ROC-AUC: 0.6811
+[2026-03-26 19:17:52] INFO: AP: 0.6345
+[2026-03-26 19:17:52] INFO: Experiment end
+[2026-03-26 19:17:52] INFO: Experiment Start - Run 3/7
+[2026-03-26 19:21:31] INFO: ---Anomaly Scores---
+[2026-03-26 19:21:31] INFO: ---MSE---
+[2026-03-26 19:21:31] INFO: ROC-AUC: 0.7548
+[2026-03-26 19:21:31] INFO: AP: 0.6564
+[2026-03-26 19:21:31] INFO: ---MAX---
+[2026-03-26 19:21:31] INFO: ROC-AUC: 0.4599
+[2026-03-26 19:21:31] INFO: AP: 0.5104
+[2026-03-26 19:21:31] INFO: [diagnostic] ROC-AUC (flipped): 0.5401
+[2026-03-26 19:21:31] INFO: [diagnostic] AP (flipped): 0.5545
+[2026-03-26 19:21:31] INFO: [diagnostic] good scores: n=26, mean=15.6885, median=15.1283, min=12.1221, max=21.0875
+[2026-03-26 19:21:31] INFO: [diagnostic] defect scores: n=24, mean=15.6930, median=15.1361, min=12.1632, max=22.0037
+[2026-03-26 19:21:31] WARN: Catastrophic failure: ROC-AUC=0.4599, near-chance, no discriminative signal
+[2026-03-26 19:21:31] INFO: ---TOPK---
+[2026-03-26 19:21:31] INFO: top5_mean {
+[2026-03-26 19:21:31] INFO: ROC-AUC: 0.7949
+[2026-03-26 19:21:31] INFO: AP: 0.7044
+[2026-03-26 19:21:31] INFO: }
+[2026-03-26 19:21:31] INFO: top2_mean {
+[2026-03-26 19:21:31] INFO: ROC-AUC: 0.8029
+[2026-03-26 19:21:31] INFO: AP: 0.7208
+[2026-03-26 19:21:31] INFO: }
+[2026-03-26 19:21:31] INFO: top1_mean {
+[2026-03-26 19:21:31] INFO: ROC-AUC: 0.7965
+[2026-03-26 19:21:31] INFO: AP: 0.7068
+[2026-03-26 19:21:31] INFO: }
+[2026-03-26 19:21:31] INFO: top0.5_mean {
+[2026-03-26 19:21:31] INFO: ROC-AUC: 0.7837
+[2026-03-26 19:21:31] INFO: AP: 0.6999
+[2026-03-26 19:21:31] INFO: }
+[2026-03-26 19:21:31] INFO: top0.1_mean {
+[2026-03-26 19:21:31] INFO: ROC-AUC: 0.7548
+[2026-03-26 19:21:31] INFO: AP: 0.6459
+[2026-03-26 19:21:31] INFO: }
+[2026-03-26 19:21:31] INFO: ---VAR---
+[2026-03-26 19:21:31] INFO: ROC-AUC: 0.6955
+[2026-03-26 19:21:31] INFO: AP: 0.6218
+[2026-03-26 19:21:31] INFO: ---STD---
+[2026-03-26 19:21:31] INFO: ROC-AUC: 0.6955
+[2026-03-26 19:21:31] INFO: AP: 0.6218
+[2026-03-26 19:21:31] INFO: Experiment end
+[2026-03-26 19:21:31] INFO: Experiment Start - Run 4/7
+[2026-03-26 19:25:10] INFO: ---Anomaly Scores---
+[2026-03-26 19:25:10] INFO: ---MSE---
+[2026-03-26 19:25:10] INFO: ROC-AUC: 0.7548
+[2026-03-26 19:25:10] INFO: AP: 0.6584
+[2026-03-26 19:25:10] INFO: ---MAX---
+[2026-03-26 19:25:10] INFO: ROC-AUC: 0.4744
+[2026-03-26 19:25:10] INFO: AP: 0.4682
+[2026-03-26 19:25:10] INFO: [diagnostic] ROC-AUC (flipped): 0.5256
+[2026-03-26 19:25:10] INFO: [diagnostic] AP (flipped): 0.5318
+[2026-03-26 19:25:10] INFO: [diagnostic] good scores: n=26, mean=16.3554, median=16.1918, min=12.4714, max=23.1617
+[2026-03-26 19:25:10] INFO: [diagnostic] defect scores: n=24, mean=15.9763, median=15.7963, min=11.6349, max=22.7541
+[2026-03-26 19:25:10] WARN: Catastrophic failure: ROC-AUC=0.4744, near-chance, no discriminative signal
+[2026-03-26 19:25:10] INFO: ---TOPK---
+[2026-03-26 19:25:10] INFO: top5_mean {
+[2026-03-26 19:25:10] INFO: ROC-AUC: 0.8061
+[2026-03-26 19:25:10] INFO: AP: 0.7151
+[2026-03-26 19:25:10] INFO: }
+[2026-03-26 19:25:10] INFO: top2_mean {
+[2026-03-26 19:25:10] INFO: ROC-AUC: 0.8173
+[2026-03-26 19:25:10] INFO: AP: 0.7301
+[2026-03-26 19:25:10] INFO: }
+[2026-03-26 19:25:10] INFO: top1_mean {
+[2026-03-26 19:25:10] INFO: ROC-AUC: 0.8029
+[2026-03-26 19:25:10] INFO: AP: 0.7302
+[2026-03-26 19:25:10] INFO: }
+[2026-03-26 19:25:10] INFO: top0.5_mean {
+[2026-03-26 19:25:10] INFO: ROC-AUC: 0.7869
+[2026-03-26 19:25:10] INFO: AP: 0.6990
+[2026-03-26 19:25:10] INFO: }
+[2026-03-26 19:25:10] INFO: top0.1_mean {
+[2026-03-26 19:25:10] INFO: ROC-AUC: 0.7196
+[2026-03-26 19:25:10] INFO: AP: 0.6206
+[2026-03-26 19:25:10] INFO: }
+[2026-03-26 19:25:10] INFO: ---VAR---
+[2026-03-26 19:25:10] INFO: ROC-AUC: 0.6779
+[2026-03-26 19:25:10] INFO: AP: 0.6442
+[2026-03-26 19:25:10] INFO: ---STD---
+[2026-03-26 19:25:10] INFO: ROC-AUC: 0.6779
+[2026-03-26 19:25:10] INFO: AP: 0.6442
+[2026-03-26 19:25:10] INFO: Experiment end
+[2026-03-26 19:25:10] INFO: Experiment Start - Run 5/7
+[2026-03-26 19:28:50] INFO: ---Anomaly Scores---
+[2026-03-26 19:28:50] INFO: ---MSE---
+[2026-03-26 19:28:50] INFO: ROC-AUC: 0.7660
+[2026-03-26 19:28:50] INFO: AP: 0.6721
+[2026-03-26 19:28:50] INFO: ---MAX---
+[2026-03-26 19:28:50] INFO: ROC-AUC: 0.5304
+[2026-03-26 19:28:50] INFO: AP: 0.5220
+[2026-03-26 19:28:50] INFO: [diagnostic] ROC-AUC (flipped): 0.4696
+[2026-03-26 19:28:50] INFO: [diagnostic] AP (flipped): 0.4679
+[2026-03-26 19:28:50] INFO: [diagnostic] good scores: n=26, mean=15.1794, median=14.6105, min=12.1750, max=19.8360
+[2026-03-26 19:28:50] INFO: [diagnostic] defect scores: n=24, mean=15.3323, median=15.1375, min=12.4997, max=20.4764
+[2026-03-26 19:28:50] WARN: Catastrophic failure: ROC-AUC=0.5304, near-chance, no discriminative signal
+[2026-03-26 19:28:50] INFO: ---TOPK---
+[2026-03-26 19:28:50] INFO: top5_mean {
+[2026-03-26 19:28:50] INFO: ROC-AUC: 0.8029
+[2026-03-26 19:28:50] INFO: AP: 0.7093
+[2026-03-26 19:28:50] INFO: }
+[2026-03-26 19:28:50] INFO: top2_mean {
+[2026-03-26 19:28:50] INFO: ROC-AUC: 0.7933
+[2026-03-26 19:28:50] INFO: AP: 0.6866
+[2026-03-26 19:28:50] INFO: }
+[2026-03-26 19:28:50] INFO: top1_mean {
+[2026-03-26 19:28:50] INFO: ROC-AUC: 0.7949
+[2026-03-26 19:28:50] INFO: AP: 0.6858
+[2026-03-26 19:28:50] INFO: }
+[2026-03-26 19:28:50] INFO: top0.5_mean {
+[2026-03-26 19:28:50] INFO: ROC-AUC: 0.7788
+[2026-03-26 19:28:50] INFO: AP: 0.6679
+[2026-03-26 19:28:50] INFO: }
+[2026-03-26 19:28:50] INFO: top0.1_mean {
+[2026-03-26 19:28:50] INFO: ROC-AUC: 0.7179
+[2026-03-26 19:28:50] INFO: AP: 0.6274
+[2026-03-26 19:28:50] INFO: }
+[2026-03-26 19:28:50] INFO: ---VAR---
+[2026-03-26 19:28:50] INFO: ROC-AUC: 0.6939
+[2026-03-26 19:28:50] INFO: AP: 0.6509
+[2026-03-26 19:28:50] INFO: ---STD---
+[2026-03-26 19:28:50] INFO: ROC-AUC: 0.6939
+[2026-03-26 19:28:50] INFO: AP: 0.6509
+[2026-03-26 19:28:50] INFO: Experiment end
+[2026-03-26 19:28:50] INFO: ---mse---
+[2026-03-26 19:28:50] INFO: ROC-AUC: 0.6810
+[2026-03-26 19:28:50] INFO: AP: 0.6625
+[2026-03-26 19:28:50] INFO: [all] n=271 std=0.0049834 var=2.48343e-05
+[2026-03-26 19:28:50] INFO: [good] n=130 std=0.00302303 var=9.13868e-06
+[2026-03-26 19:28:50] INFO: [defect] n=141 std=0.00602824 var=3.63397e-05
+[2026-03-26 19:28:50] INFO: ---max---
+[2026-03-26 19:28:50] INFO: ROC-AUC: 0.3663
+[2026-03-26 19:28:50] INFO: AP: 0.4246
+[2026-03-26 19:28:50] INFO: [diagnostic] ROC-AUC (flipped): 0.6337
+[2026-03-26 19:28:50] INFO: [diagnostic] AP (flipped): 0.6069
+[2026-03-26 19:28:50] INFO: [diagnostic] good scores: n=130, mean=15.8889, median=15.4682, min=12.1221, max=23.1617
+[2026-03-26 19:28:50] INFO: [diagnostic] defect scores: n=141, mean=14.8599, median=14.6032, min=11.6612, max=21.0170
+[2026-03-26 19:28:50] WARN: Suspicious score inversion: ROC-AUC=0.3663, AP corroborates (flipped=0.6069 > raw=0.4246)
+[2026-03-26 19:28:50] INFO: [all] n=271 std=2.0918 var=4.37563
+[2026-03-26 19:28:50] INFO: [good] n=130 std=2.34446 var=5.49649
+[2026-03-26 19:28:50] INFO: [defect] n=141 std=1.69188 var=2.86247
+[2026-03-26 19:28:50] INFO: ---var---
+[2026-03-26 19:28:50] INFO: ROC-AUC: 0.5436
+[2026-03-26 19:28:50] INFO: AP: 0.5953
+[2026-03-26 19:28:50] INFO: [diagnostic] ROC-AUC (flipped): 0.4564
+[2026-03-26 19:28:50] INFO: [diagnostic] AP (flipped): 0.5337
+[2026-03-26 19:28:50] INFO: [diagnostic] good scores: n=130, mean=0.0289, median=0.0287, min=0.0275, max=0.0311
+[2026-03-26 19:28:50] INFO: [diagnostic] defect scores: n=141, mean=0.0293, median=0.0289, min=0.0272, max=0.0390
+[2026-03-26 19:28:50] WARN: Catastrophic failure: ROC-AUC=0.5436, near-chance, no discriminative signal
+[2026-03-26 19:28:50] INFO: [all] n=271 std=0.00137339 var=1.88619e-06
+[2026-03-26 19:28:50] INFO: [good] n=130 std=0.000799162 var=6.3866e-07
+[2026-03-26 19:28:50] INFO: [defect] n=141 std=0.00172784 var=2.98544e-06
+[2026-03-26 19:28:50] INFO: ---std---
+[2026-03-26 19:28:50] INFO: ROC-AUC: 0.5436
+[2026-03-26 19:28:50] INFO: AP: 0.5953
+[2026-03-26 19:28:50] INFO: [diagnostic] ROC-AUC (flipped): 0.4564
+[2026-03-26 19:28:50] INFO: [diagnostic] AP (flipped): 0.5337
+[2026-03-26 19:28:50] INFO: [diagnostic] good scores: n=130, mean=0.1701, median=0.1695, min=0.1659, max=0.1765
+[2026-03-26 19:28:50] INFO: [diagnostic] defect scores: n=141, mean=0.1711, median=0.1699, min=0.1649, max=0.1975
+[2026-03-26 19:28:50] WARN: Catastrophic failure: ROC-AUC=0.5436, near-chance, no discriminative signal
+[2026-03-26 19:28:50] INFO: [all] n=271 std=0.00387281 var=1.49987e-05
+[2026-03-26 19:28:50] INFO: [good] n=130 std=0.00233412 var=5.44813e-06
+[2026-03-26 19:28:50] INFO: [defect] n=141 std=0.00483848 var=2.34109e-05
+[2026-03-26 19:28:50] INFO: ---TOPK---
+[2026-03-26 19:28:50] INFO: top5_mean {
+[2026-03-26 19:28:50] INFO: ROC-AUC: 0.7079
+[2026-03-26 19:28:50] INFO: AP: 0.6959
+[2026-03-26 19:28:50] INFO: [all] n=271 std=1.27631 var=1.62896
+[2026-03-26 19:28:50] INFO: [good] n=130 std=0.732582 var=0.536676
+[2026-03-26 19:28:50] INFO: [defect] n=141 std=1.53968 var=2.37063
+[2026-03-26 19:28:50] INFO: }
+[2026-03-26 19:28:50] INFO: top2_mean {
+[2026-03-26 19:28:50] INFO: ROC-AUC: 0.7080
+[2026-03-26 19:28:50] INFO: AP: 0.7023
+[2026-03-26 19:28:50] INFO: [all] n=271 std=1.74733 var=3.05316
+[2026-03-26 19:28:50] INFO: [good] n=130 std=1.04007 var=1.08174
+[2026-03-26 19:28:50] INFO: [defect] n=141 std=2.08638 var=4.35299
+[2026-03-26 19:28:50] INFO: }
+[2026-03-26 19:28:50] INFO: top1_mean {
+[2026-03-26 19:28:50] INFO: ROC-AUC: 0.6944
+[2026-03-26 19:28:50] INFO: AP: 0.6903
+[2026-03-26 19:28:50] INFO: [all] n=271 std=2.13942 var=4.57712
+[2026-03-26 19:28:50] INFO: [good] n=130 std=1.36207 var=1.85524
+[2026-03-26 19:28:50] INFO: [defect] n=141 std=2.52093 var=6.3551
+[2026-03-26 19:28:50] INFO: }
+[2026-03-26 19:28:50] INFO: top0.5_mean {
+[2026-03-26 19:28:50] INFO: ROC-AUC: 0.6696
+[2026-03-26 19:28:50] INFO: AP: 0.6632
+[2026-03-26 19:28:50] INFO: [all] n=271 std=2.54828 var=6.49374
+[2026-03-26 19:28:50] INFO: [good] n=130 std=1.77147 var=3.1381
+[2026-03-26 19:28:50] INFO: [defect] n=141 std=2.95432 var=8.72799
+[2026-03-26 19:28:50] INFO: }
+[2026-03-26 19:28:50] INFO: top0.1_mean {
+[2026-03-26 19:28:50] INFO: ROC-AUC: 0.5812
+[2026-03-26 19:28:50] INFO: AP: 0.5893
+[2026-03-26 19:28:50] INFO: [all] n=271 std=3.79223 var=14.381
+[2026-03-26 19:28:50] INFO: [good] n=130 std=3.17721 var=10.0947
+[2026-03-26 19:28:50] INFO: [defect] n=141 std=4.22295 var=17.8333
+[2026-03-26 19:28:50] INFO: }
+[2026-03-26 19:28:50] INFO: Program end

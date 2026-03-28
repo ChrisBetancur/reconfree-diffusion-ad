@@ -1,0 +1,29 @@
+
+baseline_configs:
+  text_prompt_set: empty
+  guidance_scale: 1.0
+  use_cfg: false
+
+  prompt_config: experiments/detailed_prompts.json
+
+  # WILL IMPLEMENT DIFF TYPES OF IMAGES
+  image_batch:
+    image_W: 512
+    image_H: 512
+  
+  limiter: -1
+
+  patching:
+    patching_enabled: false
+    patch_size: 16
+    patch_stride: 8
+    patch_aggregation: mean
+    
+  residual_definition_type: default
+  
+  timestep_strategy: exponential
+  sample_interval: 25
+  timestep_percent: 1.0
+  total_timesteps: 1000
+
+  calibration: false
