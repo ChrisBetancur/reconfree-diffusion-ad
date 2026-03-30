@@ -1,0 +1,93 @@
+\begin{longtable}{lllrrrr}
+\caption{Strong score suspicion cases extracted from the experiment log.} \label{tab:strong-score-suspicion-cases} \\
+\toprule
+class & defect & aggregation & flipped ROC-AUC & median(good) & median(defect) & Δmedian = median(defect) - median(good) \\
+\midrule
+\endfirsthead
+\caption[]{Strong score suspicion cases extracted from the experiment log.} \\
+\toprule
+class & defect & aggregation & flipped ROC-AUC & median(good) & median(defect) & Δmedian = median(defect) - median(good) \\
+\midrule
+\endhead
+\midrule
+\multicolumn{7}{r}{Continued on next page} \\
+\midrule
+\endfoot
+\bottomrule
+\endlastfoot
+cable & combined & top5\_mean & 0.727300 & 35.725100 & 34.785800 & -0.939300 \\
+cable & combined & top2\_mean & 0.774300 & 49.797000 & 48.317600 & -1.479400 \\
+cable & combined & top1\_mean & 0.791500 & 62.129400 & 60.443300 & -1.686100 \\
+cable & combined & top0.5\_mean & 0.791500 & 76.560900 & 74.432200 & -2.128700 \\
+cable & combined & top0.1\_mean & 0.738200 & 117.835700 & 114.213400 & -3.622300 \\
+cable & cut\_outer\_insulation & top0.5\_mean & 0.722400 & 76.560900 & 75.331000 & -1.229900 \\
+cable & cut\_outer\_insulation & top0.1\_mean & 0.908600 & 117.835700 & 112.505700 & -5.330000 \\
+cable & missing\_cable & mse & 0.829000 & 0.134800 & 0.128500 & -0.006300 \\
+cable & missing\_cable & top5\_mean & 0.840500 & 35.725100 & 33.949900 & -1.775200 \\
+cable & missing\_cable & top2\_mean & 0.882200 & 49.797000 & 47.039300 & -2.757700 \\
+cable & missing\_cable & top1\_mean & 0.905200 & 62.129400 & 58.446400 & -3.683000 \\
+cable & missing\_cable & top0.5\_mean & 0.910900 & 76.560900 & 71.480200 & -5.080700 \\
+cable & missing\_cable & top0.1\_mean & 0.918100 & 117.835700 & 107.914900 & -9.920800 \\
+cable & missing\_cable & var & 0.866400 & 0.027800 & 0.026000 & -0.001800 \\
+cable & missing\_cable & std & 0.866400 & 0.166800 & 0.161300 & -0.005500 \\
+cable & missing\_wire & top5\_mean & 0.713800 & 35.725100 & 35.046400 & -0.678700 \\
+cable & missing\_wire & top2\_mean & 0.789700 & 49.797000 & 48.516900 & -1.280100 \\
+cable & missing\_wire & top1\_mean & 0.813800 & 62.129400 & 60.301900 & -1.827500 \\
+cable & missing\_wire & top0.5\_mean & 0.829300 & 76.560900 & 74.052500 & -2.508400 \\
+cable & missing\_wire & top0.1\_mean & 0.836200 & 117.835700 & 112.430800 & -5.404900 \\
+carpet & metal\_contamination & mse & 0.831900 & 0.153400 & 0.152000 & -0.001400 \\
+carpet & metal\_contamination & max & 0.733200 & 16.948500 & 15.559000 & -1.389500 \\
+carpet & metal\_contamination & top5\_mean & 0.913900 & 36.920500 & 36.370200 & -0.550300 \\
+carpet & metal\_contamination & top2\_mean & 0.909700 & 49.425100 & 48.731300 & -0.693800 \\
+carpet & metal\_contamination & top1\_mean & 0.890800 & 59.811300 & 59.089600 & -0.721700 \\
+carpet & metal\_contamination & top0.5\_mean & 0.842400 & 71.228000 & 70.366400 & -0.861600 \\
+carpet & metal\_contamination & var & 0.861300 & 0.030000 & 0.029700 & -0.000300 \\
+carpet & metal\_contamination & std & 0.861300 & 0.173300 & 0.172300 & -0.001000 \\
+leather & cut & mse & 0.870100 & 0.160400 & 0.157500 & -0.002900 \\
+leather & cut & top5\_mean & 0.865100 & 37.556100 & 36.593300 & -0.962800 \\
+leather & cut & top2\_mean & 0.870100 & 49.880200 & 48.395700 & -1.484500 \\
+leather & cut & top1\_mean & 0.865100 & 59.967700 & 57.980000 & -1.987700 \\
+leather & cut & top0.5\_mean & 0.863500 & 70.856900 & 68.278700 & -2.578200 \\
+leather & cut & top0.1\_mean & 0.833900 & 105.150800 & 96.825800 & -8.325000 \\
+leather & glue & mse & 0.776300 & 0.160400 & 0.156600 & -0.003800 \\
+leather & glue & top5\_mean & 0.778000 & 37.556100 & 36.754000 & -0.802100 \\
+leather & glue & top2\_mean & 0.799300 & 49.880200 & 48.654200 & -1.226000 \\
+leather & glue & top1\_mean & 0.832200 & 59.967700 & 58.688400 & -1.279300 \\
+leather & glue & top0.5\_mean & 0.861800 & 70.856900 & 69.376000 & -1.480900 \\
+leather & glue & top0.1\_mean & 0.815800 & 105.150800 & 98.505000 & -6.645800 \\
+leather & poke & top1\_mean & 0.718800 & 59.967700 & 59.142100 & -0.825600 \\
+leather & poke & top0.5\_mean & 0.798600 & 70.856900 & 69.408600 & -1.448300 \\
+leather & poke & top0.1\_mean & 0.836800 & 105.150800 & 96.917500 & -8.233300 \\
+leather & poke & top0.5\_mean & 0.733000 & 70.856900 & 69.595400 & -1.261500 \\
+leather & poke & top0.1\_mean & 0.762900 & 105.150800 & 98.403800 & -6.747000 \\
+metal\_nut & bent & top0.1\_mean & 0.725500 & 105.650200 & 102.196400 & -3.453800 \\
+metal\_nut & color & var & 0.729300 & 0.029400 & 0.028900 & -0.000500 \\
+metal\_nut & color & std & 0.729300 & 0.171400 & 0.170000 & -0.001400 \\
+metal\_nut & flip & mse & 1.000000 & 0.135600 & 0.111300 & -0.024300 \\
+metal\_nut & flip & max & 0.739100 & 15.684000 & 14.488900 & -1.195100 \\
+metal\_nut & flip & top5\_mean & 1.000000 & 35.225800 & 27.916000 & -7.309800 \\
+metal\_nut & flip & top2\_mean & 1.000000 & 48.438600 & 38.402000 & -10.036600 \\
+metal\_nut & flip & top1\_mean & 1.000000 & 59.716000 & 47.716300 & -11.999700 \\
+metal\_nut & flip & top0.5\_mean & 1.000000 & 72.115800 & 58.420100 & -13.695700 \\
+metal\_nut & flip & top0.1\_mean & 0.996000 & 105.650200 & 88.669800 & -16.980400 \\
+metal\_nut & flip & var & 1.000000 & 0.029400 & 0.022800 & -0.006600 \\
+metal\_nut & flip & std & 1.000000 & 0.171400 & 0.150900 & -0.020500 \\
+metal\_nut & scratch & mse & 0.792500 & 0.135600 & 0.133700 & -0.001900 \\
+metal\_nut & scratch & top5\_mean & 0.782600 & 35.225800 & 34.221800 & -1.004000 \\
+metal\_nut & scratch & top2\_mean & 0.770800 & 48.438600 & 46.709400 & -1.729200 \\
+metal\_nut & scratch & top1\_mean & 0.766800 & 59.716000 & 57.312800 & -2.403200 \\
+metal\_nut & scratch & top0.5\_mean & 0.760900 & 72.115800 & 68.961400 & -3.154400 \\
+metal\_nut & scratch & top0.1\_mean & 0.741100 & 105.650200 & 101.567900 & -4.082300 \\
+metal\_nut & scratch & var & 0.739100 & 0.029400 & 0.028900 & -0.000500 \\
+metal\_nut & scratch & std & 0.739100 & 0.171400 & 0.169900 & -0.001500 \\
+metal\_nut & scratch & std & 0.758600 & 0.135600 & 0.134100 & -0.001500 \\
+metal\_nut & scratch & std & 0.784500 & 0.029400 & 0.028700 & -0.000700 \\
+metal\_nut & scratch & std & 0.784500 & 0.171400 & 0.169500 & -0.001900 \\
+metal\_nut & scratch & top5\_mean & 0.755100 & 35.225800 & 34.312000 & -0.913800 \\
+metal\_nut & scratch & top2\_mean & 0.753200 & 48.438600 & 46.888300 & -1.550300 \\
+metal\_nut & scratch & top1\_mean & 0.755600 & 59.716000 & 57.481900 & -2.234100 \\
+metal\_nut & scratch & top0.5\_mean & 0.760500 & 72.115800 & 69.060200 & -3.055600 \\
+metal\_nut & scratch & top0.1\_mean & 0.769300 & 105.650200 & 101.567900 & -4.082300 \\
+wood & color & var & 0.710500 & 0.034100 & 0.031800 & -0.002300 \\
+wood & color & std & 0.710500 & 0.184600 & 0.178400 & -0.006200 \\
+\end{longtable}

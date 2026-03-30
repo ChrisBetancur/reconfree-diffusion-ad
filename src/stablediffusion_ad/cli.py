@@ -81,7 +81,7 @@ def main() -> int:
         log.info("Program start")
 
         # --baseline_exp.yaml--
-        run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/baseline_exp.yaml", class_name="bottle", batch_size=2, runs_per_defect=1, write_history=True, measure_performance=True)
+        '''run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/baseline_exp.yaml", class_name="bottle", batch_size=2, runs_per_defect=1, write_history=True, measure_performance=True)
         run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/baseline_exp.yaml", class_name="cable", batch_size=2, runs_per_defect=1, write_history=True, measure_performance=True)
         run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/baseline_exp.yaml", class_name="capsule", batch_size=2, runs_per_defect=1, write_history=True, measure_performance=True)
         run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/baseline_exp.yaml", class_name="carpet", batch_size=2, runs_per_defect=1, write_history=True, measure_performance=True)
@@ -95,7 +95,7 @@ def main() -> int:
         run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/baseline_exp.yaml", class_name="toothbrush", batch_size=2, runs_per_defect=1, write_history=True, measure_performance=True)
         run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/baseline_exp.yaml", class_name="transistor", batch_size=2, runs_per_defect=1, write_history=True, measure_performance=True)
         run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/baseline_exp.yaml", class_name="wood", batch_size=2, runs_per_defect=1, write_history=True, measure_performance=True)
-        run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/baseline_exp.yaml", class_name="zipper", batch_size=2, runs_per_defect=1, write_history=True, measure_performance=True)
+        run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/baseline_exp.yaml", class_name="zipper", batch_size=2, runs_per_defect=1, write_history=True, measure_performance=True)'''
 
         # --phase_1a1_exp.yaml--
         # run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/phase_1a1_exp.yaml", class_name="capsule", batch_size=2, runs_per_defect=2, write_history=True, measure_performance=True)
@@ -128,8 +128,8 @@ def main() -> int:
         run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/phase_1a6_exp.yaml", class_name="metal_nut", batch_size=2, runs_per_defect=2, write_history=True, measure_performance=True)'''
 
         # --phase_1b1_exp.yaml--        
-        '''run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/baseline_exp.yaml", class_name="bottle", batch_size=2, runs_per_defect=1, write_history=True, measure_performance=True)
-        run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/phase_1b1_exp.yaml", class_name="cable", batch_size=2, runs_per_defect=1, write_history=True, measure_performance=True)
+        run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/phase_1b1_exp.yaml", class_name="bottle", batch_size=2, runs_per_defect=1, write_history=True, measure_performance=True)
+        '''run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/phase_1b1_exp.yaml", class_name="cable", batch_size=2, runs_per_defect=1, write_history=True, measure_performance=True)
         run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/phase_1b1_exp.yaml", class_name="capsule", batch_size=2, runs_per_defect=1, write_history=True, measure_performance=True)
         run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/phase_1b1_exp.yaml", class_name="carpet", batch_size=2, runs_per_defect=1, write_history=True, measure_performance=True)
         run_mvtec_class(log, config_path="config.yaml", exp_yaml_path="experiments/phase_1b1_exp.yaml", class_name="grid", batch_size=2, runs_per_defect=1, write_history=True, measure_performance=True)
